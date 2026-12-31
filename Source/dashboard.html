@@ -1,0 +1,425 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101013;color:#f1f1f6;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}main{max-width:970px;margin:auto;padding:24px 32px}header,.row,.line{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:20px}b{font-weight:600}small,.sub{color:#aaabb7;font-size:13px}h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:15px;margin:21px 0 9px}.brand{letter-spacing:3px;font-size:12px;color:#aca7ff;font-weight:700}
+section{background:#1b1b20;border:1px solid #2c2c34;border-radius:13px;overflow:hidden}.row{padding:13px 17px}.row+.row{border-top:1px solid #303037}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.sub{display:block;margin-top:3px}button,input{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:#303038;color:white}button{cursor:pointer;font-weight:600;font-size:13px}button:hover{filter:brightness(1.22)}input{background:#101014;border:1px solid #383841;width:100%;min-width:50px}button:focus-visible,input:focus{outline:2px solid #bab6ff}.blue{background:#6056df}.switch{padding:3px;width:42px;height:24px;border-radius:20px;flex-shrink:0;background:#474751}.switch:after{content:'';display:block;width:18px;height:18px;border-radius:100%;background:white;transition:.15s}.switch[aria-checked=true]{background:#7065ff}.switch[aria-checked=true]:after{transform:translateX(18px)}
+#now{background:linear-gradient(104deg,#292644,#1b1b22);padding:20px}.cover{width:62px;height:62px;background:#a49cff;color:#1c1743;border-radius:14px;display:grid;place-items:center;flex:none}.tag{color:#c3bfff;font-size:11px;font-weight:700;letter-spacing:1.6px}#song{font-size:20px;font-weight:650;margin:2px 0}.state{display:flex;align-items:center;gap:7px;color:#e8bc83;font-size:12px}.state:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.good{color:#78dbb5}.icon{width:34px;height:34px;border-radius:9px;background:#2e2e39;color:#b8b3ff;display:grid;place-items:center;flex-shrink:0}.icon svg{width:20px;height:20px}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.line{flex-wrap:wrap}.config{padding:14px 17px;border-top:1px solid #303037}.config input{flex:1;min-width:145px}summary{cursor:pointer;color:#bbb6ff;font-size:13px;margin:0}details[open] summary{margin-bottom:10px}#error{color:#ffc792}#sources .row{padding:10px 17px;font-size:13px}#sources .row span:last-child{color:#c4c0ff}.hint{margin:12px 0;font-size:12px;color:#a6a6b0}#pause{flex-shrink:0}#ack{color:#85dfbb} @media(max-width:640px){main{padding:14px}.icon,.cover{display:none}.row{flex-wrap:wrap;gap:8px}.state{font-size:11px}.grow{min-width:130px}header{flex-wrap:wrap}}
+[hidden]{display:none!important}.cover{position:relative;width:86px;height:86px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.row{padding:12px 16px}.time{display:flex;align-items:center;gap:10px;color:#c6c3e1;font:12px 'Segoe UI';font-variant-numeric:tabular-nums;margin-top:8px}progress{flex:1;min-width:30px;height:6px;appearance:none}progress::-webkit-progress-bar{background:#49475d;border-radius:4px}progress::-webkit-progress-value{background:#b3aaff;border-radius:4px}
+nav{display:flex;gap:4px;margin:17px 0 12px;border-bottom:1px solid #303037}nav button{background:transparent;color:#aaa9b7;border-radius:0;border-bottom:2px solid transparent}nav .current{color:#d2ceff;border-color:#aea5ff}#note{color:#ffcb98;margin:6px 0}#meter{margin-left:auto}#listen{background:#dfdcff;color:#282044}.line button{white-space:nowrap}h2{display:flex;align-items:center}.sub{line-height:1.35}.switch[disabled]{opacity:.4}
+:root{--bg:#11101b;--panel:#1e1c2c;--fg:#f6f4ff;--sub:#bdb8d0;--accent:#aa94ff;--mark:#c8baff;--line:#393447;--ink:#000;--radius:15px;--control:#333143;--soft:#302940;--hero:#302940}
+body{background:var(--bg);color:var(--fg)}
+section{background:var(--panel);border-color:var(--line);border-radius:var(--radius)}
+small,.sub,.hint,.time,nav button,p{color:var(--sub)}
+button,input,#skip,#pause{background:var(--control);color:var(--fg);border-color:var(--line)}
+input{background:var(--bg)}
+button:hover{filter:none;box-shadow:inset 0 0 0 1px var(--mark)}
+button:focus-visible,input:focus-visible,input:focus{outline:2px solid var(--mark);outline-offset:2px}
+.blue,#pause.blue,#listen,#yes,.apply,.cover,.switch[aria-checked=true]{background:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--border)}
+.switch{background:var(--sub)}
+.switch:after{background:var(--bg)}
+.switch[aria-checked=true]:after{background:var(--ink)}
+.brand,.tag,summary,.icon,nav .current,.popup header{color:var(--mark)}
+.icon{background:var(--soft)}
+#now{background:linear-gradient(112deg,var(--hero),var(--panel));border-color:var(--line)}
+nav,.row+.row,.config{border-color:var(--line)}
+nav button{background:transparent;color:var(--sub);border-color:transparent}
+nav .current{border-color:var(--mark)}
+nav{flex-wrap:wrap}
+.state,#error,#note{color:var(--warn)}
+.state.good,#ack{color:var(--success)}
+progress{accent-color:var(--mark)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--mark)}
+#ask{border-color:var(--mark)!important}
+#appearance{padding:18px}
+.themeList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 20px}
+.preset{padding:6px;background:var(--pbg);color:var(--pfg);border:1px solid var(--pline);border-radius:calc(var(--pr) + 5px);position:relative}
+.preset[aria-pressed=true]{outline:2px solid var(--mark);outline-offset:2px}
+.sample{display:grid;gap:4px;padding:4px}
+.mini,.minirow{display:block;background:var(--ppanel);border-radius:var(--pr);position:relative}
+.mini{height:44px;background:linear-gradient(108deg,var(--pline),var(--ppanel))}
+.mini i,.mini b,.mini em,.minirow:after,.minirow:before{content:'';position:absolute;display:block;border-radius:4px}
+.mini i{top:9px;left:7%;height:26px;width:23%;background:var(--pc);border:1px solid var(--pline)}
+.mini b,.mini em{height:4px;left:37%;background:var(--pfg);top:15px;width:42%}
+.mini em{top:26px;width:54%;background:var(--pc)}
+.minirow{height:18px}
+.minirow:after{width:16px;height:8px;top:5px;right:7%;background:var(--pc)}
+.minirow:before{top:8px;left:8%;width:43%;height:3px;background:var(--pfg);opacity:.5}
+.themeName{display:block;padding:5px 0;font-size:13px}
+.preset[aria-pressed=true] .themeName:before{content:'✓ ';font-weight:bold}
+.colorControls,.pickerLabel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pickerLabel{cursor:pointer;font-size:14px;font-weight:600}
+input[type=color]{height:38px;width:48px;min-width:0;padding:2px;cursor:pointer}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:4px}
+.colorControls .hex{width:108px;letter-spacing:1px;font-family:Consolas,monospace}
+.feedback{color:var(--mark);font-size:13px;min-height:20px;margin-top:8px}
+[data-theme="3"] .brand,[data-theme="3"] .tag,[data-theme="3"] .time{font-family:Consolas,monospace}
+[data-theme="3"] .icon,[data-theme="3"] .cover{border-radius:4px}
+[data-theme="4"] section{box-shadow:0 3px 12px #24396d0a}
+@media(max-width:680px){.themeList{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:12px;padding:8px}.colorControls{gap:7px}}
+.popup section{background:transparent;border-radius:0}
+.popup details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.popup summary{cursor:pointer}
+.popup .themeList{display:flex;gap:7px;justify-content:space-between;margin:9px 0 12px;padding:3px}
+.popup .preset{margin:0;padding:3px;min-width:0}
+.popup .minirow,.popup .mini b,.popup .mini em{display:none}
+.popup .sample{padding:1px}
+.popup .mini{height:22px}
+.popup .mini i{inset:4px;width:auto;height:auto}
+.popup .themeName{font-size:10px}
+.popup .themeName:before{display:none}
+.popup .colorControls input,.popup .colorControls button{margin:0}
+.popup .colorControls button{width:auto;font-size:12px}
+.popup .colorControls{justify-content:space-between}
+.popup #yes{background:var(--accent);color:var(--ink)}
+
+body{padding-left:198px;font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:198px;display:flex;flex-direction:column;padding:25px 13px;background:var(--panel);border-right:1px solid var(--line);overflow:auto}
+.word{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:700;letter-spacing:-.7px;padding-left:13px}
+.word svg{color:var(--mark);stroke-width:2.4}
+nav{display:grid;gap:6px;border:0;margin:36px 0}
+nav button{display:flex;align-items:center;gap:13px;font-size:14px;padding:13px;text-align:left;border:0;border-radius:10px;font-weight:500}
+nav button.current{background:var(--soft);color:var(--mark);font-weight:650}
+.sidefoot{margin-top:auto;padding:17px 12px 0;border-top:1px solid var(--line)}
+.sidefoot small{display:block;margin-top:8px;font-size:12px}
+h1{font-size:26px;letter-spacing:-.55px}
+h2{font-size:16px;justify-content:space-between}
+#allLogs{background:transparent;color:var(--mark);padding:4px 0}
+#now{margin:0 0 20px;gap:18px;padding:22px}
+#song{font-size:23px}
+#note:empty{display:none}
+#ask{margin-bottom:18px}
+select{max-width:100%;font:inherit;font-weight:500;background:var(--control);color:var(--fg);padding:9px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+select:focus-visible{outline:2px solid var(--mark)}
+.toolbar{flex-wrap:wrap}
+.toolbar input{width:auto;min-width:120px;flex:1}
+#output{background:var(--bg);height:clamp(245px,calc(100vh - 244px),700px);overflow:auto;scrollbar-color:var(--line) transparent;border-block:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:68px 74px 95px 1fr;gap:9px;font:13px/1.5 Consolas,monospace;align-items:baseline;padding:10px 15px;overflow-wrap:anywhere}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry time,.entry .from{color:var(--sub)}
+.badge{font-size:11px;font-weight:bold;letter-spacing:.3px;color:var(--mark)}
+.badge.OK{color:var(--success)}
+.badge.WARN{color:var(--warn)}
+.badge.ERROR{color:#ff858e}
+[data-theme="4"] .badge.ERROR{color:#ad1e3e}
+#recent .entry{font-family:inherit}
+#saveInfo{overflow-wrap:anywhere;color:var(--mark)}
+main{max-width:1100px;padding:25px 30px}
+#prefsView h2:first-child{margin-top:0}
+@media(max-width:900px){body{padding:0}aside{width:auto;position:static;padding:8px 14px;flex-direction:row;align-items:center;gap:18px;border-bottom:1px solid var(--line)}.word{font-size:18px;padding:0;gap:6px}.sidefoot{display:none}nav{display:flex;flex-wrap:nowrap;margin:0}nav button{font-size:13px;padding:10px;gap:5px}main{padding:16px}nav button svg{display:none}}
+@media(max-width:650px){.word{display:none}nav{flex-wrap:wrap;gap:3px}nav button{padding:7px}.entry{grid-template-columns:65px 66px 1fr;font-size:12px}.entry span:last-child{grid-column:1/-1}.row{flex-wrap:wrap}.cover{display:grid;width:56px;height:56px}#now{padding:14px;gap:12px}#song{font-size:18px}}
+.holdTools,#chooseSource{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.holdTools button{padding:7px 10px}.holdTools input{width:90px;padding:7px 9px}
+#chooseSource select{min-width:135px;max-width:100%;flex:1}
+#now{margin-bottom:9px}.chip{font-size:11px;font-weight:650;color:var(--mark);background:var(--soft);border-radius:8px;padding:3px 8px;letter-spacing:.7px}
+</style>
+<aside><div class="word"><img width="34" height="34" alt="" src="data:image/png;base64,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">Pulse</div>
+<nav><button id="mainTab" data-page="mainView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Обзор</button><button id="musicTab" data-page="musicView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>Источники</button><button id="prefsTab" data-page="prefsView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 18h10m5 0h3M3 12h12m5 0h1M8 4h5v4H8zM15 10h5v4h-5zM13 16h5v4h-5z"/></svg>Настройки</button><button id="themeTab" data-page="appearance"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 6l12 12M4 13l9-9 7 7-9 9H4zm13 7h4"/></svg>Оформление</button><button id="logTab" data-page="logView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7"/></svg>Консоль</button></nav><div class="sidefoot"><span class="state" id="sideStatus">Подключение</span><small>Windows  ·  5.1.1 Beta</small><small>© MrPank0</small></div></aside>
+<main><header><h1 id="pageName">Обзор</h1><div class="line"><button id="tray">В трей</button><button id="pause">Скрыть в Discord</button></div></header>
+<div id="chooseSource"><b>Источник</b><span class="chip">БЕТА</span>
+<select id="method" aria-label="Способ отслеживания"><option value="windows">1 · Карточка Windows</option><option value="browser">2 · Расширение браузера</option><option value="app">3 · Выбрать приложение</option></select>
+<select id="device" aria-label="Приложение" hidden></select></div>
+<section class="row" id="now"><div class="cover"><img hidden id="art" referrerpolicy="no-referrer" alt=""><svg width="40" height="40" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></div>
+<div class="grow"><div class="tag" id="label">СЕЙЧАС ИГРАЕТ</div><div id="song">Ищу источники…</div><div class="sub" id="artist"></div><div class="time" id="timeline" hidden><span id="elapsed"></span><progress id="progress"></progress><span id="duration"></span></div></div><button hidden id="listen"></button></section>
+<div id="ignoreNow" class="holdTools" hidden></div><div id="note" role="status"></div>
+<section id="ask" hidden style="padding:16px;border-color:#857bd4;margin-top:12px">
+<b style="font-size:17px">Это музыка?</b>
+<div class="sub" id="why"></div><div class="line" style="margin:12px 0"><input style="flex:1;min-width:145px" id="songName" aria-label="Название трека" placeholder="Название трека" maxlength="120"><input style="flex:1;min-width:145px" id="singer" aria-label="Исполнитель" placeholder="Исполнитель" maxlength="120"></div>
+<div class="line"><button class="blue" id="yes">Да, показать трек</button><button id="no">Нет, пропустить</button><small>Проверь данные перед показом</small></div><div class="holdTools" id="ignoreAsk"></div></section>
+<section id="appearance" hidden><b>Тема интерфейса</b><p class="hint">Выбранная тема применяется к Pulse и расширению браузера.</p><div id="palette"></div>
+<p class="hint">У каждой темы свой цвет кнопок и индикаторов. Выбери оттенок в палитре или введи HEX-код и нажми «Применить».</p></section>
+<div id="mainView"><h2>Подключения</h2>
+
+<section>
+<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></div><div class="grow"><b>Медиаплееры Windows</b><span class="sub">Треки из системных медиасеансов</span></div><span class="state" id="win"></span><button class="switch" role="switch" id="system" aria-label="Использовать данные Windows"></button></div>
+<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg></div><div class="grow"><b>Расширение браузера</b><span class="sub" id="web"></span></div><button id="ext">Папка</button><span class="state" id="browser"></span><button class="switch" role="switch" id="browserBtn" aria-label="Использовать вкладки"></button></div>
+<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM8 10h.1m3.9 0h.1m3.9 0h.1"/></svg></div><div class="grow"><b>Discord Rich Presence</b><span class="sub" id="status"></span><span class="sub" id="ack"></span></div><span class="state" id="linked"></span></div>
+<details class="config" id="config"><summary>Настроить Discord</summary><div class="line"><button id="openPortal">Создать приложение ↗</button><input id="app" placeholder="Application ID" maxlength="20" aria-label="Application ID"><button class="blue" id="save">Подключить</button></div><div id="error"></div><small>Скопируй Application ID из General Information. Без ID работает локальный просмотр.</small></details>
+</section>
+<h2>Последние события <button id="allLogs">Открыть консоль →</button></h2>
+<section id="recent"></section></div>
+<div id="prefsView" hidden>
+<h2>Автозагрузка</h2><section>
+<div class="row"><div class="grow"><b>Когда запускать Pulse</b><span class="sub" id="bootInfo"></span></div>
+<select id="boot" aria-label="Когда запускать Pulse"><option value="old" disabled hidden>Старая версия</option><option value="off">Вручную</option><option value="windows">При входе в Windows</option><option value="discord">Вместе с Discord</option></select></div>
+<div class="row"><div class="grow"><b>Свернуть в трей при автозагрузке</b><span class="sub">При первом подключении Discord окно останется открытым.</span></div><button class="switch" id="toTray" aria-label="Сворачивать в трей" role="switch"></button></div>
+<div class="row"><div class="grow"><b>Скрывать музыку при запуске</b><span class="sub">Включай показ в Discord вручную после каждого запуска.</span></div><button class="switch" id="startPaused" aria-label="Скрывать музыку при запуске" role="switch"></button></div>
+</section>
+<h2>Только музыка</h2><section>
+<div class="row"><div class="grow"><b>Похожие названия</b> <span class="chip">БЕТА</span><span class="sub">Сверять похожие названия с исполнителем и длительностью. Запоминать твои подтверждения до выхода.</span></div><button class="switch" id="beta" role="switch" aria-label="Похожие названия"></button></div>
+<div class="row"><div class="grow"><b>Проверять треки в Deezer</b><span class="sub">Отправлять название и исполнителя для проверки видео и поиска обложек. Если совпадения нет, Pulse спросит тебя.</span></div><button class="switch" id="catalog" role="switch" aria-label="Проверять треки в Deezer"></button></div>
+<div class="row"><div class="grow"><b>Только активная вкладка</b><span class="sub">Выключи, чтобы показывать и фоновую музыку.</span></div><button class="switch" id="focusOnly" role="switch" aria-label="Только активная вкладка"></button></div>
+</section>
+<h2>Журнал событий</h2><section><div class="row"><div class="grow"><b>Показывать названия треков в консоли</b><span class="sub">При отключении журнал очищается. Уже сохранённые TXT остаются на диске.</span></div><button class="switch" role="switch" aria-label="Названия в журнале" id="logTitles"></button></div></section>
+<h2>О программе</h2><section><div class="row"><div class="grow"><b>Pulse 5.1.1 Beta</b><span class="sub">Автор и издатель — MrPank0</span></div></div></section>
+</div>
+<div id="logView" hidden>
+<section class="terminal">
+<div class="row toolbar"><select id="level" aria-label="Уровень события"><option value="all">Все события</option><option value="WARN">Предупреждения</option><option value="ERROR">Ошибки</option><option value="OK">Успешные</option><option value="INFO">Информация</option></select><input id="search" type="search" placeholder="Поиск в журнале" aria-label="Поиск в журнале"><button id="freeze">Пауза</button></div>
+<div id="output" role="log" tabindex="0"></div>
+<div class="row"><small id="count" class="grow"></small><button id="wipe">Очистить</button><button class="blue" id="dump">Сохранить TXT</button></div></section>
+<p class="hint">В памяти хранятся последние 300 событий. Пауза останавливает прокрутку и обновление экрана. В TXT сохраняется весь текущий журнал.</p><div role="status" id="saveInfo"></div>
+</div>
+<div id="musicView" hidden><h2>Временно скрытые треки</h2><section id="ignored"></section>
+<p class="hint">Выбирай сайты и приложения для статуса. В режиме Windows доступна системная карточка Brave без расширения. В режиме приложения выбирай плеер, в котором уже идёт звук. До подтверждения видео не появится в Discord.</p>
+<h2>Браузер</h2><section id="sites"></section>
+<h2>Приложения Windows</h2><section id="apps"></section>
+<h2>Микшер Windows <span class="state" id="meter"></span></h2><section id="sounds"></section>
+<p class="hint">Микшер показывает, где есть звук. Заголовок окна может попасть в статус только после твоего подтверждения.</p></div></main>
+<script>
+function paletteUI(container,write){
+ const themes=[
+ ['Орбита','#11101B','#1E1C2C','#AA94FF','#F6F4FF','#BDB8D0','#383547',15],
+ ['Лагуна','#071E20','#102E30','#45E1C3','#E7FCF9','#ABCFCA','#26494A',21],
+ ['Закат','#27151B','#392129','#FF996E','#FFF7EE','#E1BCC3','#573740',12],
+ ['Графит','#0B0D0E','#171A1D','#C0F16D','#F3F6F8','#B5BDC5','#34393D',5],
+ ['Снег','#F1F4FB','#FFFFFF','#315AD6','#18213C','#505F76','#D6DEED',16]]
+ const root=document.documentElement
+ function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
+ function blend(a,b,f){return '#'+rgb(a).map((v,i)=>Math.round(v*(1-f)+rgb(b)[i]*f).toString(16).padStart(2,'0')).join('')}
+ function lum(c){const v=rgb(c).map(n=>n/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722}
+ function ratio(a,b){const x=lum(a)+.05,y=lum(b)+.05;return Math.max(x/y,y/x)}
+ function safe(c,bg,end){for(let i=0;i<20&&ratio(c,bg)<5;i++)c=blend(c,end,.11);return c}
+ const valid=c=>/^#[0-9a-f]{6}$/i.test(c||'')
+ const find=s=>container.querySelector(s)
+ let current=0,colors=[],stamp='',dirty=false,saving=false
+ container.innerHTML='<div class="themeList"></div><div class="colorControls"><label class="pickerLabel">Свой цвет <input type="color" aria-label="Выбрать цвет"></label><input class="hex" aria-label="HEX-код" spellcheck="false" maxlength="7" placeholder="#AA94FF"><button class="apply">Применить</button><button class="reset">Сбросить цвет</button></div><div class="feedback" role="status"></div>'
+ const color=find('[type=color]'),hex=find('.hex'),feedback=find('.feedback')
+ const buttons=themes.map(([name,bg,panel,accent,fg,sub,line,radius],i)=>{
+ const btn=document.createElement('button')
+ btn.className='preset'
+ btn.style.cssText='--pbg:'+bg+';--ppanel:'+panel+';--pfg:'+fg+';--pr:'+radius/2+'px;--pline:'+line
+ btn.innerHTML='<span class="sample"><span class="mini"><i></i><b></b><em></em></span><span class="minirow"></span><span class="minirow"></span></span><span class="themeName">'+name+'</span>'
+ btn.onclick=()=>commit(i,colors[i]||'')
+ find('.themeList').append(btn);return btn
+ })
+ function paint(c){
+ const [name,bg,panel,accent,fg,sub,line,radius]=themes[current],light=current===4,end=light?'#000000':'#ffffff'
+ const hero=blend(panel,c,light?.08:.105)
+ const values={bg,panel,fg,sub,line,hero,radius:radius+'px',accent:c,ink:lum(c)>.179?'#000000':'#ffffff',mark:safe(c,hero,end),soft:blend(panel,c,.125),control:blend(panel,fg,light?.08:.105),success:light?'#067049':'#80E7BC',warn:light?'#984B04':'#FFD196',border:safe(c,panel,end)}
+ root.style.colorScheme=light?'light':'dark'
+ root.dataset.theme=current
+ for(const [k,v] of Object.entries(values))root.style.setProperty('--'+k,v)
+ buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===current));b.style.setProperty('--pc',i===current?c:colors[i]||themes[i][3])})
+ }
+ function draw(){
+ const c=colors[current]||themes[current][3]
+ color.value=c;hex.value=c.toUpperCase();paint(c);dirty=false
+ }
+ async function commit(i,c){
+ if(saving)return
+ if(c&&!valid(c)){feedback.textContent='Введи шесть цифр HEX, например #56B4FF';return}
+ saving=true
+ try{
+ const e=await write(i,c)
+ if(e){feedback.textContent=e;return}
+ colors[i]=c.toUpperCase();current=i;draw()
+ feedback.textContent='Сохранено · '+themes[i][0]
+ }catch{feedback.textContent='Для сохранения запусти Pulse на ПК.'}
+ finally{saving=false}
+ }
+ color.oninput=()=>{dirty=true;hex.value=color.value.toUpperCase();paint(color.value);feedback.textContent='Предпросмотр'}
+ hex.oninput=()=>{dirty=true;const c='#'+hex.value.replace(/^#/,'');feedback.textContent=valid(c)?'Предпросмотр':'Формат цвета — #RRGGBB';if(valid(c)){color.value=c;paint(c)}}
+ find('.apply').onclick=()=>commit(current,'#'+hex.value.replace(/^#/,''))
+ hex.onkeydown=e=>{if(e.key==='Enter')find('.apply').click();if(e.key==='Escape'){draw();feedback.textContent=''}}
+ find('.reset').onclick=()=>commit(current,'')
+ draw()
+ return a=>{
+ if(!a||dirty||saving||stamp===JSON.stringify(a))return
+ stamp=JSON.stringify(a)
+ current=Number.isInteger(a.Theme)&&themes[a.Theme]?a.Theme:0
+ colors=themes.map((_,i)=>valid(a.Colors?.[i])?a.Colors[i]:'')
+ draw()
+ }
+}
+
+const $=id=>document.getElementById(id)
+const put=(id,t)=>$(id).textContent=t
+function state(id,on,yes,no){put(id,on?yes:no);$(id).classList.toggle('good',on)}
+let first=true
+const timecode=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')
+const syncTheme=paletteUI($('palette'),(i,c)=>window.saveAppearance(i,c))
+let shownID='',pendingSource=false
+function timerTools(id,getID){
+ const box=$(id)
+ box.innerHTML='<small>Игнорировать</small><button data-m="30">30 мин</button><button data-m="60">60 мин</button><input type="number" step="1" min="1" max="525600" aria-label="Своё время в минутах" placeholder="Минуты"><button data-m="0">Задать</button>'
+ for(const btn of box.querySelectorAll('button'))btn.onclick=async()=>{
+ const minutes=Number(btn.dataset.m)||Number(box.querySelector('input').value)
+ if(!Number.isInteger(minutes)||minutes<1||minutes>525600){put('note','Укажи целое число минут от 1 до 525600');return}
+ const e=await window.ignoreTrack(getID(),minutes)
+ put('note',e||'Трек скрыт на '+minutes+' мин. Отменить можно в «Источниках».')
+ update()
+ }
+}
+timerTools('ignoreNow',()=>shownID)
+timerTools('ignoreAsk',()=>'q'+requestID)
+async function selectDevice(){
+ const mode=$('method').value, device=$('device').value
+ $('device').hidden=mode!=='app'
+ pendingSource=mode==='app'&&!device
+ if(pendingSource){put('note','Выбери приложение. Пока оно не выбрано, действует прежний режим.');return}
+ put('note',await window.pickSource(mode,device));update()
+}
+$('device').onchange=$('method').onchange=selectDevice
+$('beta').onclick=()=>flip('beta')
+function updateMode(s){
+ const m=s.options.Mode||'windows', device=$('device')
+ if(!pendingSource)$('method').value=m
+ device.hidden=$('method').value!=='app'
+ const names=s.appsList||[],stamp=JSON.stringify(names)
+ if(device.dataset.stamp!==stamp){
+ device.dataset.stamp=stamp;device.replaceChildren(new Option(names.length?'Выбери приложение':'Включи звук в приложении',''))
+ for(const n of names)device.add(new Option(n,n))
+ }
+ if(!pendingSource)device.value=s.options.Target||''
+ $('beta').setAttribute('aria-checked',String(!!s.options.Beta))
+ shownID=s.displayID||''
+ $('ignoreNow').hidden=$('now').hidden||!shownID
+ const items=s.options.Skips||[],list=$('ignored')
+ if(list.dataset.stamp===JSON.stringify(items))return
+ list.dataset.stamp=JSON.stringify(items);list.replaceChildren()
+ if(!items.length){const el=document.createElement('div');el.className='row sub';el.textContent='Все треки разрешены';list.append(el)}
+ for(const item of items){
+ const row=document.createElement('div');row.className='row'
+ const d=document.createElement('div');d.className='grow';d.textContent=item.Label
+ const info=document.createElement('small');info.className='sub';info.textContent='Скрыт до '+new Date(item.Until*1000).toLocaleString('ru-RU')
+ const btn=document.createElement('button');btn.textContent='Вернуть'
+ btn.onclick=async()=>{put('note',await window.cancelSkip(item.ID));update()}
+ d.append(info);row.append(d,btn);list.append(row)
+ }
+}
+const pages=[...document.querySelectorAll('nav button')]
+function page(btn){
+ for(const b of pages){$(b.dataset.page).hidden=b!==btn;b.classList.toggle('current',b===btn)}
+ put('pageName',btn.textContent)
+ $('now').hidden=['prefsView','logView'].includes(btn.dataset.page)
+ $('chooseSource').hidden=!['mainView','musicView'].includes(btn.dataset.page)
+ $('ignoreNow').hidden=$('now').hidden||!shownID
+ put('note','')
+ if(btn.id==='logTab')renderLog(true)
+ if(btn.id==='prefsTab')bootState()
+ window.scrollTo(0,0)
+}
+let revision=-1,lines=[],frozen=false
+const logRow=x=>{
+ const row=document.createElement('div');row.className='entry'
+ for(const [cls,text] of [['time',x.At],['badge '+x.Level,x.Level],['from',x.Source],['msg',x.Text]]){
+ const part=document.createElement(cls==='time'?'time':'span');part.className=cls;part.textContent=text;row.append(part)
+ }
+ return row
+}
+function drawList(box,list){
+ if(list.length)box.replaceChildren(...list.map(logRow))
+ else{const div=document.createElement('div');div.className='row sub';div.textContent='Нет событий';box.replaceChildren(div)}
+}
+function renderLog(force=false){
+ const box=$('output'),query=$('search').value.trim().toLowerCase(),level=$('level').value
+ const list=lines.filter(x=>(level==='all'||x.Level===level)&&[x.At,x.Text,x.Source].join(' ').toLowerCase().includes(query))
+ const follow=force||box.scrollTop+box.clientHeight>=box.scrollHeight-32
+ drawList(box,list)
+ if(follow)box.scrollTop=box.scrollHeight
+ put('count',(frozen?'Пауза · ':'')+list.length+' из '+lines.length)
+}
+async function refreshLog(){
+ if(frozen)return
+ const l=await window.readConsole(revision)
+ if(!l||frozen)return
+ revision=l.revision;lines=l.lines
+ drawList($('recent'),lines.slice(-3).reverse())
+ if(!$('logView').hidden)renderLog()
+}
+$('freeze').onclick=()=>{frozen=!frozen;put('freeze',frozen?'Продолжить':'Пауза');renderLog(!frozen);refreshLog()}
+$('level').onchange=$('search').oninput=()=>renderLog(true)
+$('wipe').onclick=async()=>{await window.clearConsole();lines=[];revision=-1;renderLog();drawList($('recent'),[]);put('saveInfo','Журнал очищен')}
+$('dump').onclick=async()=>put('saveInfo',await window.exportConsole())
+$('allLogs').onclick=()=>page($('logTab'))
+for(const b of pages)b.onclick=()=>page(b)
+page($('mainTab'))
+async function bootState(){
+ const mode=await window.autoState()
+ $('boot').value=mode
+ put('bootInfo',({off:'Только при открытии Pulse.exe.',windows:'Pulse откроется после входа в систему.',discord:'При входе в Windows Pulse дождётся запуска Discord.',old:'Найдена старая запись. Выбери новый режим.'})[mode]||'')
+ $('toTray').disabled=!['windows','discord'].includes(mode)
+}
+$('boot').onchange=async()=>{const result=await window.autoSet($('boot').value);put('note',result);await bootState()}
+for(const [id,k] of [['toTray','showOnLogin'],['startPaused','startPaused'],['logTitles','logTitles']])$(id).onclick=async()=>{if(id==='logTitles'&&frozen)$('freeze').click();await flip(k)}
+$('tray').onclick=async()=>{if(!await window.minimizePulse())put('note','Системный трей недоступен')}
+$('listen').onclick=()=>window.listen()
+async function flip(k){put('note',await window.settings(k));update()}
+$('catalog').onclick=()=>flip('catalog')
+$('focusOnly').onclick=()=>flip('focus')
+$('art').onload=()=>$('art').hidden=false
+$('art').onerror=()=>$('art').hidden=true
+function renderSources(s){
+ const groups={apps:[],sites:[],sounds:[]},keys=new Set()
+ for(const a of s.sources||[]){
+ const mix=a.State==='Sound',site=a.Player.startsWith('Вкладка · ')
+ const k=site?a.Player:'ПК · '+a.Player
+ if(!mix)keys.add(k)
+ groups[mix?'sounds':site?'sites':'apps'].push({...a,k})
+ }
+ for(const k of Object.keys(s.options.Muted||{}))if(!keys.has(k))groups[k.startsWith('ПК · ')?'apps':'sites'].push({k,Player:k,State:'Off'})
+ for(const [id,rows] of Object.entries(groups)){
+ const list=$(id)
+ const stamp=JSON.stringify([rows.map(x=>[x.k,x.Title,x.State,x.Artist,x.Kind]),s.options.Muted])
+ if(stamp===list.dataset.stamp)continue
+ list.dataset.stamp=stamp;list.replaceChildren()
+ if(!rows.length){const el=document.createElement('div');el.className='row sub';el.textContent='Пока нет источников';list.append(el)}
+ for(const a of rows){
+ const row=document.createElement('div');row.className='row'
+ const d=document.createElement('div');d.className='grow';d.textContent=a.Player.replace(/^(Вкладка|ПК) · /,'')
+ const title=document.createElement('small');title.className='sub';title.textContent=[a.Title,a.Artist].filter(Boolean).join(' · ')
+ d.append(title)
+ const status=document.createElement('small');status.textContent=({Sound:'Есть звук',Playing:a.Kind==='video'?'Видео':'Воспроизведение',Background:'Фоновая вкладка',Paused:'Пауза',Stopped:'Остановлено',Error:'Ошибка данных',Off:'Нет связи'})[a.State]||'Ожидание'
+ row.append(d,status)
+ if(id!=='sounds'){const btn=document.createElement('button');btn.className='switch';btn.setAttribute('role','switch');btn.setAttribute('aria-label',a.Player);btn.setAttribute('aria-checked',String(!s.options.Muted[a.k]));btn.onclick=()=>flip(a.k);row.append(btn)}
+ list.append(row)
+ }
+ }
+}
+let requestID=''
+async function decide(v){put('note',await window.answerTrack(requestID,v,$('songName').value,$('singer').value));update()}
+$('yes').onclick=()=>decide(true);$('no').onclick=()=>decide(false)
+async function update(){
+ const s=await window.snapshot(), t=s.track
+ syncTheme(s.options.Appearance);updateMode(s)
+ if(first){$('app').value=s.id;$('config').open=!s.id;first=false}
+ put('pause',s.paused?'Включить показ':'Скрыть в Discord')
+ $('pause').classList.toggle('blue',s.paused)
+ put('label',s.paused?'ПОКАЗ СКРЫТ':s.idle?'Ⅱ  ПАУЗА  ·  ПОСЛЕДНИЙ ТРЕК':!s.id?'ЛОКАЛЬНЫЙ ПРОСМОТР':t.source?.startsWith('Заголовок')?t.source.toUpperCase():'СЕЙЧАС ИГРАЕТ')
+ put('song',t.title||'Нет данных о треке')
+ const q=s.question||{}
+ $('ask').hidden=!q.ID
+ if(requestID!==q.ID){
+ requestID=q.ID
+ if(q.ID){put('why',q.Source+' · '+q.Reason+'. Проверь название перед публикацией.');$('songName').value=q.Title;$('singer').value=q.Artist}
+ }
+ const r=s.rich
+ put('artist',t.title?[t.artist,r.service||t.player||t.source,s.idle?'Воспроизведение остановлено':s.reason].filter(Boolean).join('  ·  '):s.reason||'Включи трек на ПК или в браузере')
+ $('art').hidden=!r.cover||$('art').dataset.url!==r.cover||!$('art').naturalWidth
+ if($('art').dataset.url!==r.cover){$('art').dataset.url=r.cover;if(r.cover)$('art').src=r.cover;else $('art').removeAttribute('src')}
+ $('listen').hidden=!r.label;put('listen',r.label+' ↗︎')
+ $('timeline').hidden=!t.title||!(t.duration>0&&t.duration<86400)
+ if(!$('timeline').hidden){const pos=Math.max(0,Math.min(r.position,t.duration));$('progress').max=t.duration;$('progress').value=pos;put('elapsed',timecode(pos));put('duration',timecode(t.duration))}
+ $('catalog').setAttribute('aria-checked',String(s.options.Catalog));$('focusOnly').setAttribute('aria-checked',String(s.options.ActiveOnly))
+ state('win',s.win,'На связи','Нет данных')
+ state('meter',s.meter,'Микшер доступен','Нет данных')
+ state('browser',s.browser,'На связи','Нет связи')
+ state('linked',s.linked,'Подключён','Не подключён')
+ put('web',s.browser?'Вкладок с музыкой — '+s.tabs:'Открой расширение или подожди 30 секунд')
+ put('status',s.status)
+ put('ack',s.accepted?'Последнее подтверждение — «'+s.accepted+'»':'')
+ $('browserBtn').disabled=s.options.Mode!=='browser';$('system').disabled=s.options.Mode!=='windows'
+ for(const [id,val] of [['system',s.systemOn],['browserBtn',s.browserOn]])$(id).setAttribute('aria-checked',String(val))
+ state('sideStatus',s.linked&&!s.paused,'Discord на связи',s.paused?'Показ скрыт':'Нет связи с Discord')
+ for(const [id,value] of [['toTray',!s.options.ShowOnLogin],['startPaused',s.options.StartPaused],['logTitles',s.options.LogTitles]])$(id).setAttribute('aria-checked',String(!!value))
+ renderSources(s)
+ await refreshLog()
+}
+$('save').onclick=async()=>{const e=await window.configure($('app').value);put('error',e);if(!e)$('config').open=false;update()}
+$('pause').onclick=async()=>{await window.toggle();update()}
+$('ext').onclick=()=>window.folder()
+$('openPortal').onclick=()=>window.portal()
+for(const id of ['system','browserBtn'])$(id).onclick=async()=>{await window.switchSource(id==='browserBtn'?'browser':id);update()}
+update();setInterval(update,900)
+</script></html>
