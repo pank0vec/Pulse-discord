@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -16,11 +17,12 @@ import (
 )
 
 type result struct {
-	ID       int64
-	Title    string
-	Duration float64
-	Artist   struct{ Name string }
-	Album    struct {
+	ID                   int64
+	Provider, ExternalID string
+	Title                string
+	Duration             float64
+	Artist               struct{ Name string }
+	Album                struct {
 		Cover string `json:"cover_medium"`
 	}
 }
@@ -30,20 +32,35 @@ type entry struct {
 	Until time.Time
 }
 type prefs struct {
-	Mode, Target                         string
-	Beta                                 bool
-	Skips                                []Skip
-	LogTitles, StartPaused, ShowOnLogin  bool
-	Appearance                           Appearance
-	Catalog, ActiveOnly, NoBrowser, NoPC bool
-	Muted                                map[string]bool
+	VisualStyle                                                                string
+	AdvancedLog, MasterMode, MotionOff                                         bool
+	Mode, Target                                                               string
+	Beta, VideoFilterBeta, TitleCheckBeta, SongQuestionBeta, MelodyBeta        bool
+	Skips                                                                      []Skip
+	LogTitles, StartPaused, ShowOnLogin                                        bool
+	Appearance                                                                 Appearance
+	Catalog, ActiveOnly, NoBrowser, NoPC                                       bool
+	BackgroundReaction, BackgroundPrefsV1                                      bool
+	Muted                                                                      map[string]bool
+	NoWarnings, ConfirmedOnly, ExtendedRecognition, ReplacePaused, AutoUpdates bool
+	Cards                                                                      []IdleCard
+	ActiveCard                                                                 string
 }
 
-var options = prefs{ActiveOnly: true, Muted: map[string]bool{}}
+var options = prefs{BackgroundReaction: true, BackgroundPrefsV1: true, Muted: map[string]bool{}}
 var settingsFile string
 var cache = map[string]entry{}
 var lastSearch time.Time
 var inFlight bool
+var recognitionCancel context.CancelFunc
+
+func cancelRecognitionLocked() {
+	if recognitionCancel != nil {
+		recognitionCancel()
+		recognitionCancel = nil
+	}
+}
+
 var reason string
 
 var captions = regexp.MustCompile(`(?i)\s*[\[(]?(official music video|official video|official audio|lyric video|lyrics|music video|video clip|официальный клип|официальное видео|клип|текст песни|премьера клипа|премьера трека|hd|4k)[\])]?$|(?i)\s+-\s+(topic|youtube)$`)
@@ -60,6 +77,9 @@ func norm(s string) string {
 }
 func query(t Track) string {
 	title := strip(t.Title)
+	if titleSearch(t) {
+		return title
+	}
 	a := strip(t.Artist)
 	if strings.Contains(norm(title), norm(a)) || strings.Contains(title, " - ") || strings.Contains(title, " — ") {
 		return title
@@ -80,25 +100,39 @@ func match(t Track, r result) bool {
 	}
 	return t.Duration <= 0 || math.Abs(t.Duration-r.Duration) <= math.Min(45, math.Max(12, r.Duration*0.14))
 }
-func lookup(t Track) entry { return lookupMode(t, false) }
-func lookupMode(t Track, beta bool) entry {
+func lookup(t Track) entry                { return lookupMode(t, false) }
+func lookupMode(t Track, beta bool) entry { return lookupModeContext(context.Background(), t, beta) }
+func lookupModeContext(ctx context.Context, t Track, beta bool) entry {
 	fail := entry{Info: "Каталог недоступен", Until: time.Now().Add(2 * time.Minute)}
 	client := http.Client{Timeout: 7 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	res, e := client.Get("https://api.deezer.com/search/track?limit=15&q=" + url.QueryEscape(query(t)))
+	req, e := http.NewRequestWithContext(ctx, "GET", "https://api.deezer.com/search/track?limit=15&q="+url.QueryEscape(query(t)), nil)
 	if e != nil {
+		return fail
+	}
+	res, e := client.Do(req)
+	if e != nil {
+		fault("Deezer", "Не удалось проверить трек", e)
 		return fail
 	}
 	defer res.Body.Close()
 	var data struct{ Data []result }
-	if res.StatusCode != 200 || json.NewDecoder(io.LimitReader(res.Body, 1024*1024)).Decode(&data) != nil || data.Data == nil {
+	trace("Deezer", res.Status)
+	if res.StatusCode != 200 {
+		diagnostic("ERROR", "Deezer", "Каталог недоступен", res.Status)
 		return fail
 	}
-	for _, song := range data.Data {
-		if match(t, song) {
-			return entry{song, "Подтверждено в Deezer", time.Now().Add(6 * time.Hour)}
-		}
+	if err := json.NewDecoder(io.LimitReader(res.Body, 1024*1024)).Decode(&data); err != nil {
+		fault("Deezer", "Не удалось прочитать ответ", err)
+		return fail
 	}
-	if beta {
+	if data.Data == nil {
+		diagnostic("ERROR", "Deezer", "Каталог не вернул данные", "Отсутствует поле data")
+		return fail
+	}
+	if song := selectRecording(t, data.Data); foundResult(song) {
+		return entry{song, "Подтверждено в Deezer", time.Now().Add(6 * time.Hour)}
+	}
+	if beta && !titleSearch(t) {
 		var hit result
 		for _, song := range data.Data {
 			if similar(t, song) {
@@ -118,31 +152,43 @@ func lookupMode(t Track, beta bool) entry {
 	return entry{Info: "Совпадение не найдено", Until: time.Now().Add(20 * time.Minute)}
 }
 func key(t Track) string {
-	return fmt.Sprintf("%s\n%s\n%d", norm(t.Title), norm(t.Artist), int(t.Duration))
+	return fmt.Sprintf("%s\n%s\n%g\n%t", norm(t.Title), norm(t.Artist), t.Duration, titleSearch(t))
 }
 func search(t Track) entry {
 	beta := options.Beta
-	k := key(t)
-	if beta {
-		k = "beta/" + k
-	}
+	deezer, extended := options.Catalog, options.ExtendedRecognition
+	k := currentRecognitionKey(t)
 	if v, ok := cache[k]; ok && time.Now().Before(v.Until) {
 		return v
 	}
 	if !paused && !inFlight && time.Since(lastSearch) >= 3*time.Second && query(t) != "" {
 		lastSearch = time.Now()
 		inFlight = true
+		ctx, cancel := context.WithCancel(context.Background())
+		recognitionCancel = cancel
 		go func() {
-			v := lookupMode(t, beta)
+			defer cancel()
+			v := cascade(t, deezer, extended, beta,
+				func(t Track, b bool) entry { return lookupModeContext(ctx, t, b) },
+				func(c *http.Client, t Track) (result, error) { return youtubeLookupContext(ctx, c, t) },
+				func(c *http.Client, t Track) (result, error) { return internetLookupContext(ctx, c, t) })
+			if ctx.Err() != nil {
+				mu.Lock()
+				inFlight = false
+				recognitionCancel = nil
+				mu.Unlock()
+				return
+			}
 			level := "OK"
-			if v.Song.ID == 0 {
+			if !foundResult(v.Song) {
 				level = "WARN"
 			}
-			logEvent(level, "Deezer", v.Info)
+			logEvent(level, "Распознавание", v.Info)
 			mu.Lock()
 			defer mu.Unlock()
 			inFlight = false
-			if options.Catalog {
+			recognitionCancel = nil
+			if ctx.Err() == nil && options.Catalog == deezer && options.ExtendedRecognition == extended && (deezer || extended) {
 				if len(cache) > 256 {
 					cache = map[string]entry{}
 				}
@@ -172,13 +218,36 @@ func choose(t Track) (Track, string) {
 		return Track{}, "Трек временно исключён"
 	}
 	if t.Kind == "podcast" || t.Kind == "ad" {
+		if videoGuardActive() {
+			return Track{}, videoFilterPrefix + "Реклама или подкаст скрыты"
+		}
 		return Track{}, "Пропущено"
+	}
+	if c, ok := decisions[playback(t)]; ok && !c.Yes {
+		if videoGuardActive() {
+			return Track{}, songQuestionPrefix + "Скрыто по твоему выбору"
+		}
+		return manually(t, c)
+	}
+	if tr, why, handled := chooseBetaVideo(t); handled {
+		if tr.Title != "" {
+			if c, ok := decisions[playback(t)]; ok {
+				return manually(t, c)
+			}
+		}
+		return tr, why
 	}
 	if c, ok := decisions[playback(t)]; ok {
 		return manually(t, c)
 	}
 	if t.Kind == "window" || t.Title == "" {
-		return uncertain(t, "Плеер не передал данные трека. Укажи название вручную")
+		return uncertain(t, "Проверь название из окна плеера или укажи его вручную")
+	}
+	if why := videoReason(t); why != "" {
+		if options.NoWarnings {
+			return Track{}, why
+		}
+		return uncertain(t, why)
 	}
 	if options.Beta {
 		for _, old := range approved {
@@ -195,29 +264,33 @@ func choose(t Track) (Track, string) {
 	if t.Kind == "video" || service == "youtube.com" || (t.Source == "Windows" && t.Kind != "music" && service == "") {
 		known = false
 	}
-	if !options.Catalog {
+	display, why := musicVideo(t)
+	if why != "" {
+		known = true
+	} else {
+		why = "Данные музыкального плеера"
+	}
+	if !options.Catalog && !options.ExtendedRecognition {
 		if known {
-			return t, "Данные музыкального плеера"
+			return display, why
 		}
 		return uncertain(t, "Проверка по каталогу выключена")
 	}
-	if known && artwork(t) != "" {
-		return t, "Данные музыкального плеера"
+	verifyVideo := t.Kind == "video" || service == "youtube.com"
+	if known && !verifyVideo && artwork(t) != "" {
+		return display, why
 	}
 	e := search(t)
-	if e.Song.ID > 0 {
-		t.Title = clean(e.Song.Title)
-		t.Artist = clean(e.Song.Artist.Name)
-		t.CatalogID = e.Song.ID
-		if coverFormat.MatchString(e.Song.Album.Cover) {
-			t.Cover = e.Song.Album.Cover
+	if foundResult(e.Song) {
+		return resolvedRecording(t, e.Song), e.Info
+	}
+	if known && !verifyVideo {
+		return display, why + " · " + e.Info
+	}
+	if e.Info == lookupPending {
+		if options.NoWarnings && !options.ConfirmedOnly {
+			return uncertain(t, e.Info)
 		}
-		return t, e.Info
-	}
-	if known {
-		return t, "Музыка · " + e.Info
-	}
-	if e.Info == "Проверка по каталогу…" {
 		return Track{}, e.Info
 	}
 	return uncertain(t, e.Info)
@@ -235,9 +308,13 @@ func filtered() Track {
 	prune()
 	list := candidates()
 	reason = ""
+	filteredVideo := false
 	for _, c := range list {
 		t, why := choose(c)
-		if reason == "" {
+		if videoFilterReason(why) {
+			filteredVideo = true
+		}
+		if reason == "" || videoFilterReason(why) && !videoFilterReason(reason) {
 			reason = why
 		}
 		if t.Title != "" {
@@ -250,6 +327,9 @@ func filtered() Track {
 			return t
 		}
 	}
+	if filteredVideo {
+		forgetHeld()
+	} // an excluded video must never resurrect the previous presence
 	return Track{}
 }
 func savePrefs() string {
@@ -264,8 +344,7 @@ func savePrefs() string {
 }
 func loadPrefs() {
 	b, e := os.ReadFile(settingsFile)
-	options.Mode = "windows"
-	options.Beta = true
+	options = prefs{Mode: "windows", Beta: true, BackgroundReaction: true, StartPaused: true, Muted: map[string]bool{}}
 	if e == nil {
 		json.Unmarshal(b, &options)
 	}
@@ -277,6 +356,14 @@ func loadPrefs() {
 	}
 	systemOn = !options.NoPC
 	browserOn = !options.NoBrowser
+	if !options.BackgroundPrefsV1 {
+		options.ActiveOnly = false
+		options.BackgroundReaction = true
+		options.BackgroundPrefsV1 = true
+		if e == nil {
+			savePrefs()
+		}
+	}
 }
 func settings(k string) string {
 	mu.Lock()
@@ -292,16 +379,87 @@ func settings(k string) string {
 	case "showOnLogin":
 		options.ShowOnLogin = !options.ShowOnLogin
 	case "beta":
+		cancelRecognitionLocked()
 		options.Beta = !options.Beta
+	case "videoFilterBeta", "titleCheckBeta", "songQuestionBeta", "melodyBeta":
+		switch k {
+		case "videoFilterBeta":
+			options.VideoFilterBeta = !options.VideoFilterBeta
+		case "melodyBeta":
+			options.MelodyBeta = !options.MelodyBeta
+			if !options.MelodyBeta {
+				melodyToken = ""
+			}
+			melodyResetLocked("")
+		case "titleCheckBeta":
+			options.TitleCheckBeta = !options.TitleCheckBeta
+			if !options.TitleCheckBeta {
+				cancelTitleLookupLocked()
+				titleCache = map[string]entry{}
+			}
+		case "songQuestionBeta":
+			options.SongQuestionBeta = !options.SongQuestionBeta
+			if !options.SongQuestionBeta {
+				for key, c := range decisions {
+					if c.SongApproval {
+						delete(decisions, key)
+					}
+				}
+			}
+		}
+		ask = question{}
+		askKey = ""
+		previousKey = ""
+		forgetHeld() // never keep the old permissive status through a mode change
+	case "advancedLog":
+		options.AdvancedLog = !options.AdvancedLog
+	case "masterMode":
+		options.MasterMode = !options.MasterMode
+	case "motionOff":
+		options.MotionOff = !options.MotionOff
+	case "warnings":
+		options.NoWarnings = !options.NoWarnings
+		ask = question{}
+		askKey = ""
+		previousKey = ""
+	case "confirmedOnly":
+		options.ConfirmedOnly = !options.ConfirmedOnly
+	case "extended":
+		cancelRecognitionLocked()
+		options.ExtendedRecognition = !options.ExtendedRecognition
+		cache = map[string]entry{}
+	case "replacePaused":
+		options.ReplacePaused = !options.ReplacePaused
+	case "autoUpdates":
+		options.AutoUpdates = !options.AutoUpdates
+		if options.AutoUpdates {
+			go manualUpdateCheck()
+		}
 	case "catalog":
+		cancelRecognitionLocked()
 		options.Catalog = !options.Catalog
 		if !options.Catalog {
 			cache = map[string]entry{}
 		}
 	case "focus":
 		options.ActiveOnly = !options.ActiveOnly
+		if options.ActiveOnly {
+			for k, t := range tabs {
+				if !t.Active {
+					delete(tabs, k)
+				}
+			}
+			if rawDisplay.Source == "Браузер" && !rawDisplay.Active {
+				forgetHeld()
+			}
+		}
+	case "backgroundReaction":
+		options.BackgroundReaction = !options.BackgroundReaction
+		if !options.BackgroundReaction {
+			browserBackground = map[string]time.Time{}
+		}
 	default:
-		if len(k) > 512 {
+		if len(k) > 512 || (!strings.HasPrefix(k, "ПК · ") && !strings.HasPrefix(k, "Вкладка · ")) {
 			return "Слишком длинное имя"
 		}
 		if options.Muted[k] {

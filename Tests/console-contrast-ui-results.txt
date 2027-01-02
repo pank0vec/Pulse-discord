@@ -1,0 +1,5 @@
+white page / black panel #pageName=7.11 #modeHint=5.83 #logView>.hint=5.83 #output .msg=7.11 #output .from=5.83 #output time=5.83 #output .badge.ERROR=6.49 #output .badge.WARN=6.28 #count=5.92 #search=7.11 #level=6.17 #freeze=6.17 #dump=5.10
+black page / white panel #pageName=7.46 #modeHint=5.69 #logView>.hint=5.69 #output .msg=7.46 #output .from=5.69 #output time=5.69 #output .badge.ERROR=9.86 #output .badge.WARN=14.81 #count=5.02 #search=7.46 #level=6.31 #freeze=6.31 #dump=5.10
+advanced console #pageName=7.46 #modeHint=5.69 #logView>.hint=5.69 #output .msg=7.46 #output .from=5.69 #output time=5.69 #output .badge.ERROR=9.86 #output .badge.WARN=14.81 #count=5.02 #search=7.46 #level=6.31 #freeze=6.31 #dump=5.10
+mixed mod theme #pageName=7.00 #modeHint=5.83 #logView>.hint=5.83 #output .msg=7.00 #output .from=5.83 #output time=5.83 #output .badge.ERROR=6.49 #output .badge.WARN=6.28 #count=21.00 #search=7.00 #level=6.20 #freeze=6.20 #dump=5.10
+Console contrast, navigation, side-character placement and responsive layout: PASS

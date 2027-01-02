@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pulse • Discord",
-  "version": "5.1.1",
+  "version": "5.15.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzBFc42RR0aPbSd+Xu1qtBQcZpeQ3t0Prd+SO5rzYxvpJ6hJPFD1NQrN03NQGfoAEfMJ5QYhVdhAtCXZdiGb8DJGsfPLk8B/7wwCwy6ps0SplhXYLOWCJQs3reT9JzhLwAnXwc7SLqtbCULlH2cVbSb/kIdXyO8cgQTC8V0wU8hRa6UK1918lRuzCb/CrGQC+sJoTdaT1oprbMyvbqly2YsoG1otG4RHwaJEto5CbmYfsqvGfN7gky+2BXk3K6rOkpOIR+zaGKhXRVAnXPYKUxz5StY22nHThy58azJrbCW3bLyKMokvAWLMpoNlc3HnMdtj9MmPPp4K5sC6jtj4xUQIDAQAB",
   "host_permissions": [
     "http://127.0.0.1/*"
@@ -20,30 +20,10 @@
       "128": "icon128.png"
     }
   },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://*/*",
-        "http://*/*"
-      ],
-      "js": [
-        "relay.js"
-      ],
-      "all_frames": true
-    },
-    {
-      "matches": [
-        "https://*/*",
-        "http://*/*"
-      ],
-      "js": [
-        "player.js"
-      ],
-      "world": "MAIN",
-      "all_frames": true
-    }
-  ],
   "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
     "alarms"
   ],
   "minimum_chrome_version": "120",

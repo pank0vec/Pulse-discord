@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-type Event struct{ At, Level, Source, Text string }
+type Event struct{ At, Level, Source, Text, Detail string }
 
 var journal struct {
 	sync.Mutex
@@ -18,13 +18,7 @@ var journal struct {
 }
 
 func logEvent(level, source, text string) {
-	journal.Lock()
-	defer journal.Unlock()
-	journal.Lines = append(journal.Lines, Event{time.Now().Format("15:04:05"), level, source, text})
-	if len(journal.Lines) > 300 {
-		journal.Lines = journal.Lines[len(journal.Lines)-300:]
-	}
-	journal.Revision++
+	diagnostic(level, source, text, "")
 }
 func getLog(revision int) map[string]any {
 	journal.Lock()
@@ -32,8 +26,14 @@ func getLog(revision int) map[string]any {
 	if revision >= 0 && uint64(revision) == journal.Revision {
 		return nil
 	}
-	lines := append([]Event{}, journal.Lines...)
-	return map[string]any{"revision": journal.Revision, "lines": lines}
+	delta := int(journal.Revision) - revision
+	partial := revision >= 0 && delta > 0 && delta <= len(journal.Lines)
+	start := 0
+	if partial {
+		start = len(journal.Lines) - delta
+	}
+	lines := append([]Event{}, journal.Lines[start:]...)
+	return map[string]any{"revision": journal.Revision, "lines": lines, "partial": partial, "limit": historyLimit}
 }
 func clearLog() bool {
 	journal.Lock()
@@ -50,13 +50,13 @@ func exportLog() string {
 		return "В журнале нет записей"
 	}
 	var s strings.Builder
-	s.WriteString("\ufeffPulse 5.1.1 Beta • " + time.Now().Format("02.01.2006") + "\r\n")
+	s.WriteString("\ufeffPulse 5.15.1 Beta • " + time.Now().Format("02.01.2006") + "\r\n")
 	for _, l := range lines {
-		fmt.Fprintf(&s, "%s  [%s]  %s  %s\r\n", l.At, l.Level, l.Source, l.Text)
+		fmt.Fprintf(&s, "%s  [%s]  %s  %s\r\n", l.At, l.Level, l.Source, strings.TrimSpace(l.Text+" "+l.Detail))
 	}
 	file, e := os.CreateTemp(filepath.Dir(settingsFile), "Pulse-"+time.Now().Format("2006-01-02-150405")+"-*.txt")
 	if e != nil {
-		return "Не удалось создать файл рядом с Pulse.exe"
+		return "Не удалось создать файл в папке профиля"
 	}
 	_, e = file.WriteString(s.String())
 	closed := file.Close()
@@ -69,6 +69,9 @@ func exportLog() string {
 func setPauseLocked() {
 	paused = !paused
 	if paused {
+		cancelRecognitionLocked()
+		cancelTitleLookupLocked()
+		melodyResetLocked("")
 		logEvent("INFO", "Pulse", "Показ в Discord приостановлен")
 	} else {
 		logEvent("INFO", "Pulse", "Показ в Discord возобновлён")

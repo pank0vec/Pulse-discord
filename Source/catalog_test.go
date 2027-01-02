@@ -8,6 +8,9 @@ import (
 )
 
 func TestCatalogAndQuestion(t *testing.T) {
+	oldFocus := options.ActiveOnly
+	options.ActiveOnly = true // Exercise the optional foreground-only filter.
+	defer func() { options.ActiveOnly = oldFocus }()
 	defer func() {
 		tabs = map[string]Track{}
 		pc = Track{}

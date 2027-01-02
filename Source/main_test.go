@@ -12,12 +12,26 @@ import (
 )
 
 func TestPulse(t *testing.T) {
+	oldOpts, oldPair := options, pairCode
+	oldBrowser, oldSystem := browserOn, systemOn
+	defer func() {
+		options, pairCode = oldOpts, oldPair
+		browserOn, systemOn = oldBrowser, oldSystem
+		tabs = map[string]Track{}
+		pc = Track{}
+		forgetHeld()
+		paused = false
+	}()
+	options.Mode = "browser"
+	browserOn = true
+	pairCode = strings.Repeat("a", 32)
 
 	pc = Track{Title: "PC", Source: "Windows", Kind: "music", Artist: "Artist", seen: time.Now()}
 	request := func(o, s string) int {
 		r := httptest.NewRequest("POST", "http://127.0.0.1:39764/pulse", strings.NewReader(s))
 		r.Header.Set("Origin", o)
 		r.Header.Set("X-Pulse", "1")
+		r.Header.Set("X-Pulse-Key", pairCode)
 		w := httptest.NewRecorder()
 		handle(w, r)
 		return w.Code
@@ -25,7 +39,7 @@ func TestPulse(t *testing.T) {
 	if request("https://example.com", "{}") != 403 {
 		t.Fatal()
 	}
-	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"1","title":"  Трек ","artist":"Группа","duration":120,"position":20}`)
+	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"1-0","title":"  Трек ","artist":"Группа","duration":120,"position":20}`)
 	if current().Title != "Трек" {
 		t.Fatal()
 	}
@@ -40,18 +54,27 @@ func TestPulse(t *testing.T) {
 		t.Fatal()
 	}
 	request(origin, `{"action":"toggle"}`)
-	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"2","title":"Другой","artist":"Group"}`)
-	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"1","title":"Трек","artist":"Группа"}`)
+	if !paused {
+		t.Fatal("extension re-enabled publication")
+	}
+	setPauseLocked()
+	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"2-0","title":"Другой","artist":"Group"}`)
+	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"1-0","title":"Трек","artist":"Группа"}`)
 	if current().Title != "Другой" {
 		t.Fatal("unstable tab")
 	}
-	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"2","title":""}`)
+	request(origin, `{"active":true,"kind":"audio","player":"open.spotify.com","tab":"2-0","title":""}`)
 	if current().Title != "Трек" {
 		t.Fatal("fallback")
 	}
-	old := tabs["1"]
+	old := tabs["1-0"]
 	old.seen = time.Now().Add(-12 * time.Second)
-	tabs["1"] = old
+	tabs["1-0"] = old
+	if current().Title != "" {
+		t.Fatal("stale tab")
+	}
+	options.Mode = "windows"
+	systemOn = true
 	if current().Title != "PC" {
 		t.Fatal()
 	}

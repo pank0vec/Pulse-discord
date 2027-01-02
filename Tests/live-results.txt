@@ -1,0 +1,6 @@
+Pulse 5.15.1 Beta (Background Fix).
+Go 1.24.12: 52 tests passed, 2 opt-in network tests skipped.
+Node: extension authentication, frame/privacy gates, foreground/background playback, muted tab, anonymous background reaction, event-driven heartbeat, pause/end/resume/seek, detach, YouTube category fixtures passed.
+Chromium: dashboard with simulated native bridge, two independent switches, both simple/master, active canvas rendering after background reaction enabled, paused rendering on disabled reaction; no JavaScript errors.
+Windows x64 executable cross-compiled from included source and embedded dashboard; PE GUI resource/version and SHA-256 verified.
+Native Windows WASAPI, Discord, real Brave/YouTube playback and OS-level media commands have not been exercised live in this Linux environment. Playback controls still use OS media session when available.

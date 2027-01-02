@@ -1,0 +1,10 @@
+{
+  "api": 1,
+  "id": "example-pulse",
+  "name": "Pulse — пример",
+  "version": "1.0",
+  "author": "Pulse SDK",
+  "description": "Пример маскота и фиолетовой темы. Замени idle.png своим персонажем.",
+  "mascot": {"idle": "idle.png", "reaction": "bounce", "size": 140},
+  "theme": {"bg": "#171222", "panel": "#251B38", "text": "#F8F3FF", "accent": "#B68AFF", "radius": 16}
+}

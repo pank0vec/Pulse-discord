@@ -1,0 +1,424 @@
+{"Time":"2027-01-02T15:28:26.48123823+08:00","Action":"start","Package":"pulse"}
+{"Time":"2027-01-02T15:28:26.488763345+08:00","Action":"run","Package":"pulse","Test":"TestBackgroundPreferencesMigration"}
+{"Time":"2027-01-02T15:28:26.488793886+08:00","Action":"output","Package":"pulse","Test":"TestBackgroundPreferencesMigration","Output":"=== RUN   TestBackgroundPreferencesMigration\n"}
+{"Time":"2027-01-02T15:28:26.489160761+08:00","Action":"output","Package":"pulse","Test":"TestBackgroundPreferencesMigration","Output":"--- PASS: TestBackgroundPreferencesMigration (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.48917939+08:00","Action":"pass","Package":"pulse","Test":"TestBackgroundPreferencesMigration","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.489205924+08:00","Action":"run","Package":"pulse","Test":"TestBackgroundPlaybackAndReaction"}
+{"Time":"2027-01-02T15:28:26.489209103+08:00","Action":"output","Package":"pulse","Test":"TestBackgroundPlaybackAndReaction","Output":"=== RUN   TestBackgroundPlaybackAndReaction\n"}
+{"Time":"2027-01-02T15:28:26.491411066+08:00","Action":"output","Package":"pulse","Test":"TestBackgroundPlaybackAndReaction","Output":"--- PASS: TestBackgroundPlaybackAndReaction (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.491429712+08:00","Action":"pass","Package":"pulse","Test":"TestBackgroundPlaybackAndReaction","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.491435306+08:00","Action":"run","Package":"pulse","Test":"TestBetaSwitchAndHold"}
+{"Time":"2027-01-02T15:28:26.4914388+08:00","Action":"output","Package":"pulse","Test":"TestBetaSwitchAndHold","Output":"=== RUN   TestBetaSwitchAndHold\n"}
+{"Time":"2027-01-02T15:28:26.492739454+08:00","Action":"output","Package":"pulse","Test":"TestBetaSwitchAndHold","Output":"--- PASS: TestBetaSwitchAndHold (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.492758514+08:00","Action":"pass","Package":"pulse","Test":"TestBetaSwitchAndHold","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.492766293+08:00","Action":"run","Package":"pulse","Test":"TestSimilarNames"}
+{"Time":"2027-01-02T15:28:26.492769902+08:00","Action":"output","Package":"pulse","Test":"TestSimilarNames","Output":"=== RUN   TestSimilarNames\n"}
+{"Time":"2027-01-02T15:28:26.493015589+08:00","Action":"output","Package":"pulse","Test":"TestSimilarNames","Output":"--- PASS: TestSimilarNames (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.493021383+08:00","Action":"pass","Package":"pulse","Test":"TestSimilarNames","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.493051379+08:00","Action":"run","Package":"pulse","Test":"TestCatalogAndQuestion"}
+{"Time":"2027-01-02T15:28:26.493054847+08:00","Action":"output","Package":"pulse","Test":"TestCatalogAndQuestion","Output":"=== RUN   TestCatalogAndQuestion\n"}
+{"Time":"2027-01-02T15:28:26.494840873+08:00","Action":"output","Package":"pulse","Test":"TestCatalogAndQuestion","Output":"--- PASS: TestCatalogAndQuestion (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.494856514+08:00","Action":"pass","Package":"pulse","Test":"TestCatalogAndQuestion","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.494862713+08:00","Action":"run","Package":"pulse","Test":"TestLiveMetadata"}
+{"Time":"2027-01-02T15:28:26.494892154+08:00","Action":"output","Package":"pulse","Test":"TestLiveMetadata","Output":"=== RUN   TestLiveMetadata\n"}
+{"Time":"2027-01-02T15:28:26.494896445+08:00","Action":"output","Package":"pulse","Test":"TestLiveMetadata","Output":"    catalog_test.go:94: \n"}
+{"Time":"2027-01-02T15:28:26.49490273+08:00","Action":"output","Package":"pulse","Test":"TestLiveMetadata","Output":"--- SKIP: TestLiveMetadata (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.494930834+08:00","Action":"skip","Package":"pulse","Test":"TestLiveMetadata","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.49493451+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification"}
+{"Time":"2027-01-02T15:28:26.494937604+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification","Output":"=== RUN   TestMediaClassification\n"}
+{"Time":"2027-01-02T15:28:26.494941669+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/audio"}
+{"Time":"2027-01-02T15:28:26.494944414+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/audio","Output":"=== RUN   TestMediaClassification/audio\n"}
+{"Time":"2027-01-02T15:28:26.495163222+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/audio","Output":"--- PASS: TestMediaClassification/audio (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.495170251+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/audio","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.495173762+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/topic"}
+{"Time":"2027-01-02T15:28:26.495176742+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/topic","Output":"=== RUN   TestMediaClassification/topic\n"}
+{"Time":"2027-01-02T15:28:26.495628402+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/topic","Output":"--- PASS: TestMediaClassification/topic (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.495707396+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/topic","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.495715171+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/music"}
+{"Time":"2027-01-02T15:28:26.495718077+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/music","Output":"=== RUN   TestMediaClassification/music\n"}
+{"Time":"2027-01-02T15:28:26.497033772+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/music","Output":"--- PASS: TestMediaClassification/music (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.497054826+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/music","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.497059141+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/category"}
+{"Time":"2027-01-02T15:28:26.497061978+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/category","Output":"=== RUN   TestMediaClassification/category\n"}
+{"Time":"2027-01-02T15:28:26.497661182+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/category","Output":"--- PASS: TestMediaClassification/category (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.497673756+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/category","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.497679177+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/vevo"}
+{"Time":"2027-01-02T15:28:26.497682309+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/vevo","Output":"=== RUN   TestMediaClassification/vevo\n"}
+{"Time":"2027-01-02T15:28:26.499000236+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/vevo","Output":"--- PASS: TestMediaClassification/vevo (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.499009774+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/vevo","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.499013925+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/windows"}
+{"Time":"2027-01-02T15:28:26.49901686+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/windows","Output":"=== RUN   TestMediaClassification/windows\n"}
+{"Time":"2027-01-02T15:28:26.50068337+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/windows","Output":"--- PASS: TestMediaClassification/windows (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.500695497+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/windows","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.500699667+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/reaction"}
+{"Time":"2027-01-02T15:28:26.500702801+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/reaction","Output":"=== RUN   TestMediaClassification/reaction\n"}
+{"Time":"2027-01-02T15:28:26.50193579+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/reaction","Output":"--- PASS: TestMediaClassification/reaction (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.501952867+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/reaction","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.501964542+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/spoken"}
+{"Time":"2027-01-02T15:28:26.501967927+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/spoken","Output":"=== RUN   TestMediaClassification/spoken\n"}
+{"Time":"2027-01-02T15:28:26.502205433+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/spoken","Output":"--- PASS: TestMediaClassification/spoken (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.502212295+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/spoken","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.502216377+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/podcast"}
+{"Time":"2027-01-02T15:28:26.502219355+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/podcast","Output":"=== RUN   TestMediaClassification/podcast\n"}
+{"Time":"2027-01-02T15:28:26.503061841+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/podcast","Output":"--- PASS: TestMediaClassification/podcast (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.503068506+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/podcast","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.503072351+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/review"}
+{"Time":"2027-01-02T15:28:26.503075464+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/review","Output":"=== RUN   TestMediaClassification/review\n"}
+{"Time":"2027-01-02T15:28:26.503265752+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/review","Output":"--- PASS: TestMediaClassification/review (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.503272212+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/review","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.503275784+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/sports"}
+{"Time":"2027-01-02T15:28:26.503278883+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/sports","Output":"=== RUN   TestMediaClassification/sports\n"}
+{"Time":"2027-01-02T15:28:26.504719035+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/sports","Output":"--- PASS: TestMediaClassification/sports (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.504728854+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/sports","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.50473264+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/ambiguous"}
+{"Time":"2027-01-02T15:28:26.504735616+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/ambiguous","Output":"=== RUN   TestMediaClassification/ambiguous\n"}
+{"Time":"2027-01-02T15:28:26.505279627+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/ambiguous","Output":"--- PASS: TestMediaClassification/ambiguous (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.505286111+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/ambiguous","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.505290096+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/untrusted"}
+{"Time":"2027-01-02T15:28:26.505293226+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/untrusted","Output":"=== RUN   TestMediaClassification/untrusted\n"}
+{"Time":"2027-01-02T15:28:26.506061809+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/untrusted","Output":"--- PASS: TestMediaClassification/untrusted (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.506074155+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/untrusted","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.506078101+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/single"}
+{"Time":"2027-01-02T15:28:26.506080806+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/single","Output":"=== RUN   TestMediaClassification/single\n"}
+{"Time":"2027-01-02T15:28:26.507255247+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/single","Output":"--- PASS: TestMediaClassification/single (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.507265369+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/single","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.50733205+08:00","Action":"run","Package":"pulse","Test":"TestMediaClassification/shortword"}
+{"Time":"2027-01-02T15:28:26.5073376+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/shortword","Output":"=== RUN   TestMediaClassification/shortword\n"}
+{"Time":"2027-01-02T15:28:26.508305135+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification/shortword","Output":"--- PASS: TestMediaClassification/shortword (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.508314781+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification/shortword","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.50831979+08:00","Action":"output","Package":"pulse","Test":"TestMediaClassification","Output":"--- PASS: TestMediaClassification (0.01s)\n"}
+{"Time":"2027-01-02T15:28:26.508323709+08:00","Action":"pass","Package":"pulse","Test":"TestMediaClassification","Elapsed":0.01}
+{"Time":"2027-01-02T15:28:26.508356548+08:00","Action":"run","Package":"pulse","Test":"TestVideoAfterSong"}
+{"Time":"2027-01-02T15:28:26.508360353+08:00","Action":"output","Package":"pulse","Test":"TestVideoAfterSong","Output":"=== RUN   TestVideoAfterSong\n"}
+{"Time":"2027-01-02T15:28:26.510989043+08:00","Action":"output","Package":"pulse","Test":"TestVideoAfterSong","Output":"--- PASS: TestVideoAfterSong (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.511006174+08:00","Action":"pass","Package":"pulse","Test":"TestVideoAfterSong","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.511010522+08:00","Action":"run","Package":"pulse","Test":"TestTitleSearch"}
+{"Time":"2027-01-02T15:28:26.511013885+08:00","Action":"output","Package":"pulse","Test":"TestTitleSearch","Output":"=== RUN   TestTitleSearch\n"}
+{"Time":"2027-01-02T15:28:26.513268942+08:00","Action":"output","Package":"pulse","Test":"TestTitleSearch","Output":"--- PASS: TestTitleSearch (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.513277031+08:00","Action":"pass","Package":"pulse","Test":"TestTitleSearch","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.513643852+08:00","Action":"run","Package":"pulse","Test":"TestVerifyClipEvenWithCover"}
+{"Time":"2027-01-02T15:28:26.513652083+08:00","Action":"output","Package":"pulse","Test":"TestVerifyClipEvenWithCover","Output":"=== RUN   TestVerifyClipEvenWithCover\n"}
+{"Time":"2027-01-02T15:28:26.514439189+08:00","Action":"output","Package":"pulse","Test":"TestVerifyClipEvenWithCover","Output":"--- PASS: TestVerifyClipEvenWithCover (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.514444442+08:00","Action":"pass","Package":"pulse","Test":"TestVerifyClipEvenWithCover","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.514447472+08:00","Action":"run","Package":"pulse","Test":"TestJournal"}
+{"Time":"2027-01-02T15:28:26.514449611+08:00","Action":"output","Package":"pulse","Test":"TestJournal","Output":"=== RUN   TestJournal\n"}
+{"Time":"2027-01-02T15:28:26.523107219+08:00","Action":"output","Package":"pulse","Test":"TestJournal","Output":"--- PASS: TestJournal (0.01s)\n"}
+{"Time":"2027-01-02T15:28:26.52312892+08:00","Action":"pass","Package":"pulse","Test":"TestJournal","Elapsed":0.01}
+{"Time":"2027-01-02T15:28:26.523134376+08:00","Action":"run","Package":"pulse","Test":"TestBoot"}
+{"Time":"2027-01-02T15:28:26.523137382+08:00","Action":"output","Package":"pulse","Test":"TestBoot","Output":"=== RUN   TestBoot\n"}
+{"Time":"2027-01-02T15:28:26.523143857+08:00","Action":"output","Package":"pulse","Test":"TestBoot","Output":"--- PASS: TestBoot (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.52314682+08:00","Action":"pass","Package":"pulse","Test":"TestBoot","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.523150109+08:00","Action":"run","Package":"pulse","Test":"TestDiagnosticsPrivacyAndDelta"}
+{"Time":"2027-01-02T15:28:26.523152852+08:00","Action":"output","Package":"pulse","Test":"TestDiagnosticsPrivacyAndDelta","Output":"=== RUN   TestDiagnosticsPrivacyAndDelta\n"}
+{"Time":"2027-01-02T15:28:26.523260678+08:00","Action":"output","Package":"pulse","Test":"TestDiagnosticsPrivacyAndDelta","Output":"--- PASS: TestDiagnosticsPrivacyAndDelta (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.523269397+08:00","Action":"pass","Package":"pulse","Test":"TestDiagnosticsPrivacyAndDelta","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.523272913+08:00","Action":"run","Package":"pulse","Test":"TestPulse"}
+{"Time":"2027-01-02T15:28:26.523275402+08:00","Action":"output","Package":"pulse","Test":"TestPulse","Output":"=== RUN   TestPulse\n"}
+{"Time":"2027-01-02T15:28:26.524485952+08:00","Action":"output","Package":"pulse","Test":"TestPulse","Output":"--- PASS: TestPulse (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.524490552+08:00","Action":"pass","Package":"pulse","Test":"TestPulse","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.524493789+08:00","Action":"run","Package":"pulse","Test":"TestDiagnostics"}
+{"Time":"2027-01-02T15:28:26.524495795+08:00","Action":"output","Package":"pulse","Test":"TestDiagnostics","Output":"=== RUN   TestDiagnostics\n"}
+{"Time":"2027-01-02T15:28:26.524616946+08:00","Action":"output","Package":"pulse","Test":"TestDiagnostics","Output":"--- PASS: TestDiagnostics (0.00s)\n"}
+{"Time":"2027-01-02T15:28:26.524621307+08:00","Action":"pass","Package":"pulse","Test":"TestDiagnostics","Elapsed":0}
+{"Time":"2027-01-02T15:28:26.524623519+08:00","Action":"run","Package":"pulse","Test":"TestLocalDiscord"}
+{"Time":"2027-01-02T15:28:26.524627503+08:00","Action":"output","Package":"pulse","Test":"TestLocalDiscord","Output":"=== RUN   TestLocalDiscord\n"}
+{"Time":"2027-01-02T15:28:30.529650676+08:00","Action":"output","Package":"pulse","Test":"TestLocalDiscord","Output":"--- PASS: TestLocalDiscord (4.00s)\n"}
+{"Time":"2027-01-02T15:28:30.529917945+08:00","Action":"pass","Package":"pulse","Test":"TestLocalDiscord","Elapsed":4}
+{"Time":"2027-01-02T15:28:30.52992632+08:00","Action":"run","Package":"pulse","Test":"TestAcousticLandmarksDifferentOffsetVolumeNoise"}
+{"Time":"2027-01-02T15:28:30.529929756+08:00","Action":"output","Package":"pulse","Test":"TestAcousticLandmarksDifferentOffsetVolumeNoise","Output":"=== RUN   TestAcousticLandmarksDifferentOffsetVolumeNoise\n"}
+{"Time":"2027-01-02T15:28:30.587802185+08:00","Action":"output","Package":"pulse","Test":"TestAcousticLandmarksDifferentOffsetVolumeNoise","Output":"    melody_test.go:63: poly=true match={Votes:380 Anchors:72 Span:142 Score:0.2097130242825607}\n"}
+{"Time":"2027-01-02T15:28:30.62212262+08:00","Action":"output","Package":"pulse","Test":"TestAcousticLandmarksDifferentOffsetVolumeNoise","Output":"--- PASS: TestAcousticLandmarksDifferentOffsetVolumeNoise (0.09s)\n"}
+{"Time":"2027-01-02T15:28:30.622153579+08:00","Action":"pass","Package":"pulse","Test":"TestAcousticLandmarksDifferentOffsetVolumeNoise","Elapsed":0.09}
+{"Time":"2027-01-02T15:28:30.622161384+08:00","Action":"run","Package":"pulse","Test":"TestAcousticMusicLikeAndNoise"}
+{"Time":"2027-01-02T15:28:30.622163878+08:00","Action":"output","Package":"pulse","Test":"TestAcousticMusicLikeAndNoise","Output":"=== RUN   TestAcousticMusicLikeAndNoise\n"}
+{"Time":"2027-01-02T15:28:30.655976001+08:00","Action":"output","Package":"pulse","Test":"TestAcousticMusicLikeAndNoise","Output":"    melody_test.go:82: test tone mix: active 1.00 poly 0.92 stable 0.92 rhythm 0.98\n"}
+{"Time":"2027-01-02T15:28:30.701187742+08:00","Action":"output","Package":"pulse","Test":"TestAcousticMusicLikeAndNoise","Output":"--- PASS: TestAcousticMusicLikeAndNoise (0.08s)\n"}
+{"Time":"2027-01-02T15:28:30.701213916+08:00","Action":"pass","Package":"pulse","Test":"TestAcousticMusicLikeAndNoise","Elapsed":0.08}
+{"Time":"2027-01-02T15:28:30.701220925+08:00","Action":"run","Package":"pulse","Test":"TestMelodySamplerAndWAV"}
+{"Time":"2027-01-02T15:28:30.701227581+08:00","Action":"output","Package":"pulse","Test":"TestMelodySamplerAndWAV","Output":"=== RUN   TestMelodySamplerAndWAV\n"}
+{"Time":"2027-01-02T15:28:30.70871269+08:00","Action":"output","Package":"pulse","Test":"TestMelodySamplerAndWAV","Output":"--- PASS: TestMelodySamplerAndWAV (0.01s)\n"}
+{"Time":"2027-01-02T15:28:30.70873548+08:00","Action":"pass","Package":"pulse","Test":"TestMelodySamplerAndWAV","Elapsed":0.01}
+{"Time":"2027-01-02T15:28:30.70874062+08:00","Action":"run","Package":"pulse","Test":"TestAudDRequestMock"}
+{"Time":"2027-01-02T15:28:30.708743579+08:00","Action":"output","Package":"pulse","Test":"TestAudDRequestMock","Output":"=== RUN   TestAudDRequestMock\n"}
+{"Time":"2027-01-02T15:28:30.731810795+08:00","Action":"output","Package":"pulse","Test":"TestAudDRequestMock","Output":"--- PASS: TestAudDRequestMock (0.02s)\n"}
+{"Time":"2027-01-02T15:28:30.731833384+08:00","Action":"pass","Package":"pulse","Test":"TestAudDRequestMock","Elapsed":0.02}
+{"Time":"2027-01-02T15:28:30.73183944+08:00","Action":"run","Package":"pulse","Test":"TestMelodyGuardAndIsolation"}
+{"Time":"2027-01-02T15:28:30.731842314+08:00","Action":"output","Package":"pulse","Test":"TestMelodyGuardAndIsolation","Output":"=== RUN   TestMelodyGuardAndIsolation\n"}
+{"Time":"2027-01-02T15:28:30.733898629+08:00","Action":"output","Package":"pulse","Test":"TestMelodyGuardAndIsolation","Output":"--- PASS: TestMelodyGuardAndIsolation (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.73391833+08:00","Action":"pass","Package":"pulse","Test":"TestMelodyGuardAndIsolation","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.733924132+08:00","Action":"run","Package":"pulse","Test":"TestMelodyPreferenceAndLearning"}
+{"Time":"2027-01-02T15:28:30.733926758+08:00","Action":"output","Package":"pulse","Test":"TestMelodyPreferenceAndLearning","Output":"=== RUN   TestMelodyPreferenceAndLearning\n"}
+{"Time":"2027-01-02T15:28:30.770892739+08:00","Action":"output","Package":"pulse","Test":"TestMelodyPreferenceAndLearning","Output":"--- PASS: TestMelodyPreferenceAndLearning (0.04s)\n"}
+{"Time":"2027-01-02T15:28:30.770979537+08:00","Action":"pass","Package":"pulse","Test":"TestMelodyPreferenceAndLearning","Elapsed":0.04}
+{"Time":"2027-01-02T15:28:30.770990739+08:00","Action":"run","Package":"pulse","Test":"TestMelodyControllerLearnsAndRecognizesRenamedRecording"}
+{"Time":"2027-01-02T15:28:30.770998078+08:00","Action":"output","Package":"pulse","Test":"TestMelodyControllerLearnsAndRecognizesRenamedRecording","Output":"=== RUN   TestMelodyControllerLearnsAndRecognizesRenamedRecording\n"}
+{"Time":"2027-01-02T15:28:30.855480106+08:00","Action":"output","Package":"pulse","Test":"TestMelodyControllerLearnsAndRecognizesRenamedRecording","Output":"--- PASS: TestMelodyControllerLearnsAndRecognizesRenamedRecording (0.08s)\n"}
+{"Time":"2027-01-02T15:28:30.855503162+08:00","Action":"pass","Package":"pulse","Test":"TestMelodyControllerLearnsAndRecognizesRenamedRecording","Elapsed":0.08}
+{"Time":"2027-01-02T15:28:30.855509306+08:00","Action":"run","Package":"pulse","Test":"TestMelodyTimeoutAndWindowPrivacy"}
+{"Time":"2027-01-02T15:28:30.855511718+08:00","Action":"output","Package":"pulse","Test":"TestMelodyTimeoutAndWindowPrivacy","Output":"=== RUN   TestMelodyTimeoutAndWindowPrivacy\n"}
+{"Time":"2027-01-02T15:28:30.855995641+08:00","Action":"output","Package":"pulse","Test":"TestMelodyTimeoutAndWindowPrivacy","Output":"--- PASS: TestMelodyTimeoutAndWindowPrivacy (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.855998702+08:00","Action":"pass","Package":"pulse","Test":"TestMelodyTimeoutAndWindowPrivacy","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.856002657+08:00","Action":"run","Package":"pulse","Test":"TestModsInstallSelectPersist"}
+{"Time":"2027-01-02T15:28:30.856004659+08:00","Action":"output","Package":"pulse","Test":"TestModsInstallSelectPersist","Output":"=== RUN   TestModsInstallSelectPersist\n"}
+{"Time":"2027-01-02T15:28:30.861691218+08:00","Action":"output","Package":"pulse","Test":"TestModsInstallSelectPersist","Output":"--- PASS: TestModsInstallSelectPersist (0.01s)\n"}
+{"Time":"2027-01-02T15:28:30.861711904+08:00","Action":"pass","Package":"pulse","Test":"TestModsInstallSelectPersist","Elapsed":0.01}
+{"Time":"2027-01-02T15:28:30.861718048+08:00","Action":"run","Package":"pulse","Test":"TestModsRejectUnsafePackages"}
+{"Time":"2027-01-02T15:28:30.861730576+08:00","Action":"output","Package":"pulse","Test":"TestModsRejectUnsafePackages","Output":"=== RUN   TestModsRejectUnsafePackages\n"}
+{"Time":"2027-01-02T15:28:30.865508375+08:00","Action":"output","Package":"pulse","Test":"TestModsRejectUnsafePackages","Output":"--- PASS: TestModsRejectUnsafePackages (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.865535293+08:00","Action":"pass","Package":"pulse","Test":"TestModsRejectUnsafePackages","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.865541828+08:00","Action":"run","Package":"pulse","Test":"TestModsManualFolderAndRecovery"}
+{"Time":"2027-01-02T15:28:30.865545408+08:00","Action":"output","Package":"pulse","Test":"TestModsManualFolderAndRecovery","Output":"=== RUN   TestModsManualFolderAndRecovery\n"}
+{"Time":"2027-01-02T15:28:30.865549871+08:00","Action":"output","Package":"pulse","Test":"TestModsManualFolderAndRecovery","Output":"--- PASS: TestModsManualFolderAndRecovery (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.865553551+08:00","Action":"pass","Package":"pulse","Test":"TestModsManualFolderAndRecovery","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.865556414+08:00","Action":"run","Package":"pulse","Test":"TestModsMascotColorsIndependentAndPersistent"}
+{"Time":"2027-01-02T15:28:30.865559273+08:00","Action":"output","Package":"pulse","Test":"TestModsMascotColorsIndependentAndPersistent","Output":"=== RUN   TestModsMascotColorsIndependentAndPersistent\n"}
+{"Time":"2027-01-02T15:28:30.868064028+08:00","Action":"output","Package":"pulse","Test":"TestModsMascotColorsIndependentAndPersistent","Output":"--- PASS: TestModsMascotColorsIndependentAndPersistent (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.868078139+08:00","Action":"pass","Package":"pulse","Test":"TestModsMascotColorsIndependentAndPersistent","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.868082648+08:00","Action":"run","Package":"pulse","Test":"TestExtensionReply"}
+{"Time":"2027-01-02T15:28:30.868085627+08:00","Action":"output","Package":"pulse","Test":"TestExtensionReply","Output":"=== RUN   TestExtensionReply\n"}
+{"Time":"2027-01-02T15:28:30.868447907+08:00","Action":"output","Package":"pulse","Test":"TestExtensionReply","Output":"--- PASS: TestExtensionReply (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.868451846+08:00","Action":"pass","Package":"pulse","Test":"TestExtensionReply","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.86845431+08:00","Action":"run","Package":"pulse","Test":"TestLiveKeylessMetadata"}
+{"Time":"2027-01-02T15:28:30.86845621+08:00","Action":"output","Package":"pulse","Test":"TestLiveKeylessMetadata","Output":"=== RUN   TestLiveKeylessMetadata\n"}
+{"Time":"2027-01-02T15:28:30.868459317+08:00","Action":"output","Package":"pulse","Test":"TestLiveKeylessMetadata","Output":"    recognition_live_test.go:11: requires external internet access\n"}
+{"Time":"2027-01-02T15:28:30.868462465+08:00","Action":"output","Package":"pulse","Test":"TestLiveKeylessMetadata","Output":"--- SKIP: TestLiveKeylessMetadata (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.868465373+08:00","Action":"skip","Package":"pulse","Test":"TestLiveKeylessMetadata","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.868468241+08:00","Action":"run","Package":"pulse","Test":"TestRhythm"}
+{"Time":"2027-01-02T15:28:30.868470261+08:00","Action":"output","Package":"pulse","Test":"TestRhythm","Output":"=== RUN   TestRhythm\n"}
+{"Time":"2027-01-02T15:28:30.896525744+08:00","Action":"output","Package":"pulse","Test":"TestRhythm","Output":"--- PASS: TestRhythm (0.03s)\n"}
+{"Time":"2027-01-02T15:28:30.896546883+08:00","Action":"pass","Package":"pulse","Test":"TestRhythm","Elapsed":0.03}
+{"Time":"2027-01-02T15:28:30.896551705+08:00","Action":"run","Package":"pulse","Test":"TestAppearance"}
+{"Time":"2027-01-02T15:28:30.896557376+08:00","Action":"output","Package":"pulse","Test":"TestAppearance","Output":"=== RUN   TestAppearance\n"}
+{"Time":"2027-01-02T15:28:30.896734855+08:00","Action":"output","Package":"pulse","Test":"TestAppearance","Output":"--- PASS: TestAppearance (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.896791546+08:00","Action":"pass","Package":"pulse","Test":"TestAppearance","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.89683075+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching"}
+{"Time":"2027-01-02T15:28:30.896833238+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching","Output":"=== RUN   TestTitleLookupStrictMatching\n"}
+{"Time":"2027-01-02T15:28:30.896837584+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching/uploader_is_not_singer"}
+{"Time":"2027-01-02T15:28:30.896839689+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/uploader_is_not_singer","Output":"=== RUN   TestTitleLookupStrictMatching/uploader_is_not_singer\n"}
+{"Time":"2027-01-02T15:28:30.897015677+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/uploader_is_not_singer","Output":"--- PASS: TestTitleLookupStrictMatching/uploader_is_not_singer (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.897021034+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching/uploader_is_not_singer","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.897023625+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching/duration_mismatch"}
+{"Time":"2027-01-02T15:28:30.897025548+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/duration_mismatch","Output":"=== RUN   TestTitleLookupStrictMatching/duration_mismatch\n"}
+{"Time":"2027-01-02T15:28:30.897854636+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/duration_mismatch","Output":"--- PASS: TestTitleLookupStrictMatching/duration_mismatch (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.897895805+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching/duration_mismatch","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.897899306+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching/substring_rejected"}
+{"Time":"2027-01-02T15:28:30.897901166+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/substring_rejected","Output":"=== RUN   TestTitleLookupStrictMatching/substring_rejected\n"}
+{"Time":"2027-01-02T15:28:30.89805581+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/substring_rejected","Output":"--- PASS: TestTitleLookupStrictMatching/substring_rejected (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.898060214+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching/substring_rejected","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.898062409+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching/ambiguous_artists"}
+{"Time":"2027-01-02T15:28:30.898064274+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/ambiguous_artists","Output":"=== RUN   TestTitleLookupStrictMatching/ambiguous_artists\n"}
+{"Time":"2027-01-02T15:28:30.898303653+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/ambiguous_artists","Output":"--- PASS: TestTitleLookupStrictMatching/ambiguous_artists (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.898306762+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching/ambiguous_artists","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.89830915+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching/same_artist_duplicate"}
+{"Time":"2027-01-02T15:28:30.898311437+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/same_artist_duplicate","Output":"=== RUN   TestTitleLookupStrictMatching/same_artist_duplicate\n"}
+{"Time":"2027-01-02T15:28:30.898571114+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/same_artist_duplicate","Output":"--- PASS: TestTitleLookupStrictMatching/same_artist_duplicate (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.898574465+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching/same_artist_duplicate","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.898576579+08:00","Action":"run","Package":"pulse","Test":"TestTitleLookupStrictMatching/case_normalized"}
+{"Time":"2027-01-02T15:28:30.898601534+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/case_normalized","Output":"=== RUN   TestTitleLookupStrictMatching/case_normalized\n"}
+{"Time":"2027-01-02T15:28:30.898823334+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching/case_normalized","Output":"--- PASS: TestTitleLookupStrictMatching/case_normalized (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.898827492+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching/case_normalized","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.899353492+08:00","Action":"output","Package":"pulse","Test":"TestTitleLookupStrictMatching","Output":"--- PASS: TestTitleLookupStrictMatching (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.89935789+08:00","Action":"pass","Package":"pulse","Test":"TestTitleLookupStrictMatching","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.899360365+08:00","Action":"run","Package":"pulse","Test":"TestTitleCheckIndependent"}
+{"Time":"2027-01-02T15:28:30.899362503+08:00","Action":"output","Package":"pulse","Test":"TestTitleCheckIndependent","Output":"=== RUN   TestTitleCheckIndependent\n"}
+{"Time":"2027-01-02T15:28:30.900580714+08:00","Action":"output","Package":"pulse","Test":"TestTitleCheckIndependent","Output":"--- PASS: TestTitleCheckIndependent (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.900583893+08:00","Action":"pass","Package":"pulse","Test":"TestTitleCheckIndependent","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.900586219+08:00","Action":"run","Package":"pulse","Test":"TestSongQuestionAnswers"}
+{"Time":"2027-01-02T15:28:30.900588479+08:00","Action":"output","Package":"pulse","Test":"TestSongQuestionAnswers","Output":"=== RUN   TestSongQuestionAnswers\n"}
+{"Time":"2027-01-02T15:28:30.90235042+08:00","Action":"output","Package":"pulse","Test":"TestSongQuestionAnswers","Output":"--- PASS: TestSongQuestionAnswers (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.90236063+08:00","Action":"pass","Package":"pulse","Test":"TestSongQuestionAnswers","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.90236374+08:00","Action":"run","Package":"pulse","Test":"TestSongQuestionIndependent"}
+{"Time":"2027-01-02T15:28:30.902365816+08:00","Action":"output","Package":"pulse","Test":"TestSongQuestionIndependent","Output":"=== RUN   TestSongQuestionIndependent\n"}
+{"Time":"2027-01-02T15:28:30.902697836+08:00","Action":"output","Package":"pulse","Test":"TestSongQuestionIndependent","Output":"--- PASS: TestSongQuestionIndependent (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.902700776+08:00","Action":"pass","Package":"pulse","Test":"TestSongQuestionIndependent","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.902703743+08:00","Action":"run","Package":"pulse","Test":"TestTitleAndSongPreferences"}
+{"Time":"2027-01-02T15:28:30.902705791+08:00","Action":"output","Package":"pulse","Test":"TestTitleAndSongPreferences","Output":"=== RUN   TestTitleAndSongPreferences\n"}
+{"Time":"2027-01-02T15:28:30.902947826+08:00","Action":"output","Package":"pulse","Test":"TestTitleAndSongPreferences","Output":"--- PASS: TestTitleAndSongPreferences (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.902951397+08:00","Action":"pass","Package":"pulse","Test":"TestTitleAndSongPreferences","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.902954267+08:00","Action":"run","Package":"pulse","Test":"TestTransportTarget"}
+{"Time":"2027-01-02T15:28:30.902956044+08:00","Action":"output","Package":"pulse","Test":"TestTransportTarget","Output":"=== RUN   TestTransportTarget\n"}
+{"Time":"2027-01-02T15:28:30.903001914+08:00","Action":"output","Package":"pulse","Test":"TestTransportTarget","Output":"--- PASS: TestTransportTarget (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.903004593+08:00","Action":"pass","Package":"pulse","Test":"TestTransportTarget","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.903006472+08:00","Action":"run","Package":"pulse","Test":"TestTransportValidation"}
+{"Time":"2027-01-02T15:28:30.903008793+08:00","Action":"output","Package":"pulse","Test":"TestTransportValidation","Output":"=== RUN   TestTransportValidation\n"}
+{"Time":"2027-01-02T15:28:30.903040587+08:00","Action":"output","Package":"pulse","Test":"TestTransportValidation","Output":"--- PASS: TestTransportValidation (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.90304316+08:00","Action":"pass","Package":"pulse","Test":"TestTransportValidation","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.903045026+08:00","Action":"run","Package":"pulse","Test":"TestBassSeparation"}
+{"Time":"2027-01-02T15:28:30.903046675+08:00","Action":"output","Package":"pulse","Test":"TestBassSeparation","Output":"=== RUN   TestBassSeparation\n"}
+{"Time":"2027-01-02T15:28:30.903555267+08:00","Action":"output","Package":"pulse","Test":"TestBassSeparation","Output":"--- PASS: TestBassSeparation (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.903558361+08:00","Action":"pass","Package":"pulse","Test":"TestBassSeparation","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.903560389+08:00","Action":"run","Package":"pulse","Test":"TestUpdateInstallAndTamper"}
+{"Time":"2027-01-02T15:28:30.903585335+08:00","Action":"output","Package":"pulse","Test":"TestUpdateInstallAndTamper","Output":"=== RUN   TestUpdateInstallAndTamper\n"}
+{"Time":"2027-01-02T15:28:30.905154544+08:00","Action":"output","Package":"pulse","Test":"TestUpdateInstallAndTamper","Output":"--- PASS: TestUpdateInstallAndTamper (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.90516585+08:00","Action":"pass","Package":"pulse","Test":"TestUpdateInstallAndTamper","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.905169313+08:00","Action":"run","Package":"pulse","Test":"TestNoQuestionsPlaybackRegression"}
+{"Time":"2027-01-02T15:28:30.905171226+08:00","Action":"output","Package":"pulse","Test":"TestNoQuestionsPlaybackRegression","Output":"=== RUN   TestNoQuestionsPlaybackRegression\n"}
+{"Time":"2027-01-02T15:28:30.906704059+08:00","Action":"output","Package":"pulse","Test":"TestNoQuestionsPlaybackRegression","Output":"--- PASS: TestNoQuestionsPlaybackRegression (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.906708502+08:00","Action":"pass","Package":"pulse","Test":"TestNoQuestionsPlaybackRegression","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.906710868+08:00","Action":"run","Package":"pulse","Test":"TestPairingAndPermissionsUpgrade"}
+{"Time":"2027-01-02T15:28:30.906712754+08:00","Action":"output","Package":"pulse","Test":"TestPairingAndPermissionsUpgrade","Output":"=== RUN   TestPairingAndPermissionsUpgrade\n"}
+{"Time":"2027-01-02T15:28:30.907057076+08:00","Action":"output","Package":"pulse","Test":"TestPairingAndPermissionsUpgrade","Output":"--- PASS: TestPairingAndPermissionsUpgrade (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.907060064+08:00","Action":"pass","Package":"pulse","Test":"TestPairingAndPermissionsUpgrade","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.907062826+08:00","Action":"run","Package":"pulse","Test":"TestRecognitionSequence"}
+{"Time":"2027-01-02T15:28:30.907065095+08:00","Action":"output","Package":"pulse","Test":"TestRecognitionSequence","Output":"=== RUN   TestRecognitionSequence\n"}
+{"Time":"2027-01-02T15:28:30.907068297+08:00","Action":"output","Package":"pulse","Test":"TestRecognitionSequence","Output":"--- PASS: TestRecognitionSequence (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.907089385+08:00","Action":"pass","Package":"pulse","Test":"TestRecognitionSequence","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.907092069+08:00","Action":"run","Package":"pulse","Test":"TestYouTubeMetadataMatching"}
+{"Time":"2027-01-02T15:28:30.907093896+08:00","Action":"output","Package":"pulse","Test":"TestYouTubeMetadataMatching","Output":"=== RUN   TestYouTubeMetadataMatching\n"}
+{"Time":"2027-01-02T15:28:30.908410086+08:00","Action":"output","Package":"pulse","Test":"TestYouTubeMetadataMatching","Output":"--- PASS: TestYouTubeMetadataMatching (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.908413791+08:00","Action":"pass","Package":"pulse","Test":"TestYouTubeMetadataMatching","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.908415864+08:00","Action":"run","Package":"pulse","Test":"TestIdleCardsAndPermanentIgnore"}
+{"Time":"2027-01-02T15:28:30.908417893+08:00","Action":"output","Package":"pulse","Test":"TestIdleCardsAndPermanentIgnore","Output":"=== RUN   TestIdleCardsAndPermanentIgnore\n"}
+{"Time":"2027-01-02T15:28:30.908963422+08:00","Action":"output","Package":"pulse","Test":"TestIdleCardsAndPermanentIgnore","Output":"--- PASS: TestIdleCardsAndPermanentIgnore (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.908968157+08:00","Action":"pass","Package":"pulse","Test":"TestIdleCardsAndPermanentIgnore","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.90897042+08:00","Action":"run","Package":"pulse","Test":"TestUpdateManifestIntegrity"}
+{"Time":"2027-01-02T15:28:30.908972316+08:00","Action":"output","Package":"pulse","Test":"TestUpdateManifestIntegrity","Output":"=== RUN   TestUpdateManifestIntegrity\n"}
+{"Time":"2027-01-02T15:28:30.90899206+08:00","Action":"output","Package":"pulse","Test":"TestUpdateManifestIntegrity","Output":"--- PASS: TestUpdateManifestIntegrity (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.90901035+08:00","Action":"pass","Package":"pulse","Test":"TestUpdateManifestIntegrity","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.909013077+08:00","Action":"run","Package":"pulse","Test":"TestWindowsCardPriorityAndLocalPreview"}
+{"Time":"2027-01-02T15:28:30.909014832+08:00","Action":"output","Package":"pulse","Test":"TestWindowsCardPriorityAndLocalPreview","Output":"=== RUN   TestWindowsCardPriorityAndLocalPreview\n"}
+{"Time":"2027-01-02T15:28:30.910491344+08:00","Action":"output","Package":"pulse","Test":"TestWindowsCardPriorityAndLocalPreview","Output":"--- PASS: TestWindowsCardPriorityAndLocalPreview (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.910497607+08:00","Action":"pass","Package":"pulse","Test":"TestWindowsCardPriorityAndLocalPreview","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.910500832+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta"}
+{"Time":"2027-01-02T15:28:30.910502483+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta","Output":"=== RUN   TestVideoFilterClassificationBeta\n"}
+{"Time":"2027-01-02T15:28:30.91054736+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ordinary_unknown_video"}
+{"Time":"2027-01-02T15:28:30.910549992+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ordinary_unknown_video","Output":"=== RUN   TestVideoFilterClassificationBeta/ordinary_unknown_video\n"}
+{"Time":"2027-01-02T15:28:30.91090896+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ordinary_unknown_video","Output":"--- PASS: TestVideoFilterClassificationBeta/ordinary_unknown_video (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.910914374+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ordinary_unknown_video","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.910917338+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/gaming_category"}
+{"Time":"2027-01-02T15:28:30.910919312+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/gaming_category","Output":"=== RUN   TestVideoFilterClassificationBeta/gaming_category\n"}
+{"Time":"2027-01-02T15:28:30.911027352+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/gaming_category","Output":"--- PASS: TestVideoFilterClassificationBeta/gaming_category (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.911030476+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/gaming_category","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.911032667+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/nonmusic_category"}
+{"Time":"2027-01-02T15:28:30.911034598+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/nonmusic_category","Output":"=== RUN   TestVideoFilterClassificationBeta/nonmusic_category\n"}
+{"Time":"2027-01-02T15:28:30.911156238+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/nonmusic_category","Output":"--- PASS: TestVideoFilterClassificationBeta/nonmusic_category (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.911159095+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/nonmusic_category","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.911191032+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/short_even_with_music_name"}
+{"Time":"2027-01-02T15:28:30.911193394+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/short_even_with_music_name","Output":"=== RUN   TestVideoFilterClassificationBeta/short_even_with_music_name\n"}
+{"Time":"2027-01-02T15:28:30.911263895+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/short_even_with_music_name","Output":"--- PASS: TestVideoFilterClassificationBeta/short_even_with_music_name (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.91126657+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/short_even_with_music_name","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.91126888+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/stale_metadata_after_navigation"}
+{"Time":"2027-01-02T15:28:30.911275291+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/stale_metadata_after_navigation","Output":"=== RUN   TestVideoFilterClassificationBeta/stale_metadata_after_navigation\n"}
+{"Time":"2027-01-02T15:28:30.911367664+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/stale_metadata_after_navigation","Output":"--- PASS: TestVideoFilterClassificationBeta/stale_metadata_after_navigation (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.91137029+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/stale_metadata_after_navigation","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.91137256+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/reaction_overrides_music_category"}
+{"Time":"2027-01-02T15:28:30.911374269+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/reaction_overrides_music_category","Output":"=== RUN   TestVideoFilterClassificationBeta/reaction_overrides_music_category\n"}
+{"Time":"2027-01-02T15:28:30.911527935+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/reaction_overrides_music_category","Output":"--- PASS: TestVideoFilterClassificationBeta/reaction_overrides_music_category (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.911532091+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/reaction_overrides_music_category","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.91153425+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/review_with_official_audio"}
+{"Time":"2027-01-02T15:28:30.911536031+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/review_with_official_audio","Output":"=== RUN   TestVideoFilterClassificationBeta/review_with_official_audio\n"}
+{"Time":"2027-01-02T15:28:30.911747318+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/review_with_official_audio","Output":"--- PASS: TestVideoFilterClassificationBeta/review_with_official_audio (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.911749932+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/review_with_official_audio","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.91175205+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/trailer_with_official_video_label"}
+{"Time":"2027-01-02T15:28:30.911753865+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/trailer_with_official_video_label","Output":"=== RUN   TestVideoFilterClassificationBeta/trailer_with_official_video_label\n"}
+{"Time":"2027-01-02T15:28:30.911930479+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/trailer_with_official_video_label","Output":"--- PASS: TestVideoFilterClassificationBeta/trailer_with_official_video_label (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.911933384+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/trailer_with_official_video_label","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.911940879+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ambiguous_artist_dash"}
+{"Time":"2027-01-02T15:28:30.911944374+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ambiguous_artist_dash","Output":"=== RUN   TestVideoFilterClassificationBeta/ambiguous_artist_dash\n"}
+{"Time":"2027-01-02T15:28:30.912129544+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ambiguous_artist_dash","Output":"--- PASS: TestVideoFilterClassificationBeta/ambiguous_artist_dash (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.912132382+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/ambiguous_artist_dash","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.912134958+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/official_music_video"}
+{"Time":"2027-01-02T15:28:30.912136842+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/official_music_video","Output":"=== RUN   TestVideoFilterClassificationBeta/official_music_video\n"}
+{"Time":"2027-01-02T15:28:30.912748145+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/official_music_video","Output":"--- PASS: TestVideoFilterClassificationBeta/official_music_video (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.912752482+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/official_music_video","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.912754589+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/category_music_no_dash"}
+{"Time":"2027-01-02T15:28:30.912756199+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/category_music_no_dash","Output":"=== RUN   TestVideoFilterClassificationBeta/category_music_no_dash\n"}
+{"Time":"2027-01-02T15:28:30.912837828+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/category_music_no_dash","Output":"--- PASS: TestVideoFilterClassificationBeta/category_music_no_dash (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.913035283+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/category_music_no_dash","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.913038152+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/music_category_legitimate_song_name"}
+{"Time":"2027-01-02T15:28:30.913039806+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/music_category_legitimate_song_name","Output":"=== RUN   TestVideoFilterClassificationBeta/music_category_legitimate_song_name\n"}
+{"Time":"2027-01-02T15:28:30.913212706+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/music_category_legitimate_song_name","Output":"--- PASS: TestVideoFilterClassificationBeta/music_category_legitimate_song_name (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.913215241+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/music_category_legitimate_song_name","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.913218126+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/topic"}
+{"Time":"2027-01-02T15:28:30.913220088+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/topic","Output":"=== RUN   TestVideoFilterClassificationBeta/topic\n"}
+{"Time":"2027-01-02T15:28:30.913312991+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/topic","Output":"--- PASS: TestVideoFilterClassificationBeta/topic (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.913315489+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/topic","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.913317491+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/vevo"}
+{"Time":"2027-01-02T15:28:30.91331912+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/vevo","Output":"=== RUN   TestVideoFilterClassificationBeta/vevo\n"}
+{"Time":"2027-01-02T15:28:30.913639559+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/vevo","Output":"--- PASS: TestVideoFilterClassificationBeta/vevo (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.913644078+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/vevo","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.913646196+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/YouTube_Music"}
+{"Time":"2027-01-02T15:28:30.913647842+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/YouTube_Music","Output":"=== RUN   TestVideoFilterClassificationBeta/YouTube_Music\n"}
+{"Time":"2027-01-02T15:28:30.913721076+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/YouTube_Music","Output":"--- PASS: TestVideoFilterClassificationBeta/YouTube_Music (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.913724213+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/YouTube_Music","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.913726669+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/podcast_in_YouTube_Music"}
+{"Time":"2027-01-02T15:28:30.91372814+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/podcast_in_YouTube_Music","Output":"=== RUN   TestVideoFilterClassificationBeta/podcast_in_YouTube_Music\n"}
+{"Time":"2027-01-02T15:28:30.913902588+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/podcast_in_YouTube_Music","Output":"--- PASS: TestVideoFilterClassificationBeta/podcast_in_YouTube_Music (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.913906159+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/podcast_in_YouTube_Music","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.913908922+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/generic_video_site"}
+{"Time":"2027-01-02T15:28:30.91391058+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/generic_video_site","Output":"=== RUN   TestVideoFilterClassificationBeta/generic_video_site\n"}
+{"Time":"2027-01-02T15:28:30.914025883+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/generic_video_site","Output":"--- PASS: TestVideoFilterClassificationBeta/generic_video_site (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.91402849+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/generic_video_site","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.914030395+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_Windows_music"}
+{"Time":"2027-01-02T15:28:30.914034085+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_Windows_music","Output":"=== RUN   TestVideoFilterClassificationBeta/native_Windows_music\n"}
+{"Time":"2027-01-02T15:28:30.914078006+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_Windows_music","Output":"--- PASS: TestVideoFilterClassificationBeta/native_Windows_music (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.914213347+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_Windows_music","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.914215966+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_browser_audio"}
+{"Time":"2027-01-02T15:28:30.914217781+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_browser_audio","Output":"=== RUN   TestVideoFilterClassificationBeta/native_browser_audio\n"}
+{"Time":"2027-01-02T15:28:30.914258477+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_browser_audio","Output":"--- PASS: TestVideoFilterClassificationBeta/native_browser_audio (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.914261719+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/native_browser_audio","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.914266691+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_falsely_labelled_music"}
+{"Time":"2027-01-02T15:28:30.914268411+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_falsely_labelled_music","Output":"=== RUN   TestVideoFilterClassificationBeta/Windows_falsely_labelled_music\n"}
+{"Time":"2027-01-02T15:28:30.914445312+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_falsely_labelled_music","Output":"--- PASS: TestVideoFilterClassificationBeta/Windows_falsely_labelled_music (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.914448001+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_falsely_labelled_music","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.914450085+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_movie"}
+{"Time":"2027-01-02T15:28:30.914451729+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_movie","Output":"=== RUN   TestVideoFilterClassificationBeta/Windows_movie\n"}
+{"Time":"2027-01-02T15:28:30.914523173+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_movie","Output":"--- PASS: TestVideoFilterClassificationBeta/Windows_movie (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.914526285+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/Windows_movie","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.914531006+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterClassificationBeta/window_video_file"}
+{"Time":"2027-01-02T15:28:30.914532807+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/window_video_file","Output":"=== RUN   TestVideoFilterClassificationBeta/window_video_file\n"}
+{"Time":"2027-01-02T15:28:30.91463577+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta/window_video_file","Output":"--- PASS: TestVideoFilterClassificationBeta/window_video_file (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.914638269+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta/window_video_file","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.914640284+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterClassificationBeta","Output":"--- PASS: TestVideoFilterClassificationBeta (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.91464275+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterClassificationBeta","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.9146444+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterNoLeakAfterSwitch"}
+{"Time":"2027-01-02T15:28:30.914645889+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterNoLeakAfterSwitch","Output":"=== RUN   TestVideoFilterNoLeakAfterSwitch\n"}
+{"Time":"2027-01-02T15:28:30.915222248+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterNoLeakAfterSwitch","Output":"--- PASS: TestVideoFilterNoLeakAfterSwitch (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.915226366+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterNoLeakAfterSwitch","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.91522862+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterCatalogProof"}
+{"Time":"2027-01-02T15:28:30.915230327+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterCatalogProof","Output":"=== RUN   TestVideoFilterCatalogProof\n"}
+{"Time":"2027-01-02T15:28:30.916295147+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterCatalogProof","Output":"--- PASS: TestVideoFilterCatalogProof (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.916298006+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterCatalogProof","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.916299893+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterConcurrentWindows"}
+{"Time":"2027-01-02T15:28:30.916301547+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterConcurrentWindows","Output":"=== RUN   TestVideoFilterConcurrentWindows\n"}
+{"Time":"2027-01-02T15:28:30.916464198+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterConcurrentWindows","Output":"--- PASS: TestVideoFilterConcurrentWindows (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.916466854+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterConcurrentWindows","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.916468663+08:00","Action":"run","Package":"pulse","Test":"TestVideoFilterPreferenceOptIn"}
+{"Time":"2027-01-02T15:28:30.916470308+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterPreferenceOptIn","Output":"=== RUN   TestVideoFilterPreferenceOptIn\n"}
+{"Time":"2027-01-02T15:28:30.917097113+08:00","Action":"output","Package":"pulse","Test":"TestVideoFilterPreferenceOptIn","Output":"--- PASS: TestVideoFilterPreferenceOptIn (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917103415+08:00","Action":"pass","Package":"pulse","Test":"TestVideoFilterPreferenceOptIn","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917105738+08:00","Action":"run","Package":"pulse","Test":"TestVisualIsolation"}
+{"Time":"2027-01-02T15:28:30.917107663+08:00","Action":"output","Package":"pulse","Test":"TestVisualIsolation","Output":"=== RUN   TestVisualIsolation\n"}
+{"Time":"2027-01-02T15:28:30.917110656+08:00","Action":"output","Package":"pulse","Test":"TestVisualIsolation","Output":"--- PASS: TestVisualIsolation (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917112594+08:00","Action":"pass","Package":"pulse","Test":"TestVisualIsolation","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917114629+08:00","Action":"run","Package":"pulse","Test":"TestViewPrefs"}
+{"Time":"2027-01-02T15:28:30.917116305+08:00","Action":"output","Package":"pulse","Test":"TestViewPrefs","Output":"=== RUN   TestViewPrefs\n"}
+{"Time":"2027-01-02T15:28:30.917355313+08:00","Action":"output","Package":"pulse","Test":"TestViewPrefs","Output":"--- PASS: TestViewPrefs (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917358601+08:00","Action":"pass","Package":"pulse","Test":"TestViewPrefs","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917360558+08:00","Action":"run","Package":"pulse","Test":"TestWaveModes"}
+{"Time":"2027-01-02T15:28:30.91736221+08:00","Action":"output","Package":"pulse","Test":"TestWaveModes","Output":"=== RUN   TestWaveModes\n"}
+{"Time":"2027-01-02T15:28:30.917593779+08:00","Action":"output","Package":"pulse","Test":"TestWaveModes","Output":"--- PASS: TestWaveModes (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917597434+08:00","Action":"pass","Package":"pulse","Test":"TestWaveModes","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.91759956+08:00","Action":"run","Package":"pulse","Test":"TestSystemSound"}
+{"Time":"2027-01-02T15:28:30.917602789+08:00","Action":"output","Package":"pulse","Test":"TestSystemSound","Output":"=== RUN   TestSystemSound\n"}
+{"Time":"2027-01-02T15:28:30.917605508+08:00","Action":"output","Package":"pulse","Test":"TestSystemSound","Output":"--- PASS: TestSystemSound (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917607216+08:00","Action":"pass","Package":"pulse","Test":"TestSystemSound","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917609263+08:00","Action":"run","Package":"pulse","Test":"TestCardPriorityAcrossPlayers"}
+{"Time":"2027-01-02T15:28:30.917611073+08:00","Action":"output","Package":"pulse","Test":"TestCardPriorityAcrossPlayers","Output":"=== RUN   TestCardPriorityAcrossPlayers\n"}
+{"Time":"2027-01-02T15:28:30.917616628+08:00","Action":"output","Package":"pulse","Test":"TestCardPriorityAcrossPlayers","Output":"--- PASS: TestCardPriorityAcrossPlayers (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917618678+08:00","Action":"pass","Package":"pulse","Test":"TestCardPriorityAcrossPlayers","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917621348+08:00","Action":"run","Package":"pulse","Test":"TestGenericPackagedPlayer"}
+{"Time":"2027-01-02T15:28:30.917622976+08:00","Action":"output","Package":"pulse","Test":"TestGenericPackagedPlayer","Output":"=== RUN   TestGenericPackagedPlayer\n"}
+{"Time":"2027-01-02T15:28:30.91764105+08:00","Action":"output","Package":"pulse","Test":"TestGenericPackagedPlayer","Output":"--- PASS: TestGenericPackagedPlayer (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917647259+08:00","Action":"pass","Package":"pulse","Test":"TestGenericPackagedPlayer","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917649174+08:00","Action":"run","Package":"pulse","Test":"TestLegacyLocalPreview"}
+{"Time":"2027-01-02T15:28:30.917650927+08:00","Action":"output","Package":"pulse","Test":"TestLegacyLocalPreview","Output":"=== RUN   TestLegacyLocalPreview\n"}
+{"Time":"2027-01-02T15:28:30.917800463+08:00","Action":"output","Package":"pulse","Test":"TestLegacyLocalPreview","Output":"--- PASS: TestLegacyLocalPreview (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917803095+08:00","Action":"pass","Package":"pulse","Test":"TestLegacyLocalPreview","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917805151+08:00","Action":"run","Package":"pulse","Test":"TestLegacyAmbiguity"}
+{"Time":"2027-01-02T15:28:30.917806876+08:00","Action":"output","Package":"pulse","Test":"TestLegacyAmbiguity","Output":"=== RUN   TestLegacyAmbiguity\n"}
+{"Time":"2027-01-02T15:28:30.91780886+08:00","Action":"output","Package":"pulse","Test":"TestLegacyAmbiguity","Output":"--- PASS: TestLegacyAmbiguity (0.00s)\n"}
+{"Time":"2027-01-02T15:28:30.917811466+08:00","Action":"pass","Package":"pulse","Test":"TestLegacyAmbiguity","Elapsed":0}
+{"Time":"2027-01-02T15:28:30.917813268+08:00","Action":"output","Package":"pulse","Output":"PASS\n"}
+{"Time":"2027-01-02T15:28:30.919304365+08:00","Action":"output","Package":"pulse","Output":"ok  \tpulse\t4.438s\n"}
+{"Time":"2027-01-02T15:28:30.919332483+08:00","Action":"pass","Package":"pulse","Elapsed":4.438}

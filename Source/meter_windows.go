@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"github.com/go-ole/go-ole"
 	"github.com/moutend/go-wca/pkg/wca"
 	"golang.org/x/sys/windows"
@@ -48,15 +49,26 @@ func windowInfo(pid uint32) Session {
 	}
 	return s
 }
-func peak(c *wca.IAudioSessionControl) uint32 {
+
+type tap struct {
+	pid   uint32
+	meter *wca.IAudioMeterInformation
+}
+
+func peak(c *wca.IAudioSessionControl, taps *[]tap) uint32 {
 	defer c.Release()
 	var meter *wca.IAudioMeterInformation
 	if c.PutQueryInterface(wca.IID_IAudioMeterInformation, &meter) != nil || meter == nil {
 		return 0
 	}
-	defer meter.Release()
+	retain := false
+	defer func() {
+		if !retain {
+			meter.Release()
+		}
+	}()
 	var level float32
-	if meter.GetPeakValue(&level) != nil || level < 0.0001 {
+	if meter.GetPeakValue(&level) != nil || (taps == nil && level < 0.0001) {
 		return 0
 	}
 	var ctrl *wca.IAudioSessionControl2
@@ -66,9 +78,16 @@ func peak(c *wca.IAudioSessionControl) uint32 {
 	defer ctrl.Release()
 	var id uint32
 	ctrl.GetProcessId(&id)
+	if taps != nil && id != 0 {
+		retain = true
+		*taps = append(*taps, tap{id, meter})
+	}
+	if level < 0.0001 {
+		return 0
+	}
 	return id
 }
-func device(d *wca.IMMDevice, ids map[uint32]bool) bool {
+func device(d *wca.IMMDevice, ids map[uint32]bool, taps *[]tap) bool {
 	defer d.Release()
 	var m *wca.IAudioSessionManager2
 	hr, _, _ := syscall.SyscallN(d.VTable().Activate, uintptr(unsafe.Pointer(d)), uintptr(unsafe.Pointer(wca.IID_IAudioSessionManager2)), 23, 0, uintptr(unsafe.Pointer(&m)))
@@ -88,14 +107,14 @@ func device(d *wca.IMMDevice, ids map[uint32]bool) bool {
 	for j := 0; j < n; j++ {
 		var c *wca.IAudioSessionControl
 		if list.GetSession(j, &c) == nil && c != nil {
-			if id := peak(c); id != 0 {
+			if id := peak(c, taps); id != 0 {
 				ids[id] = true
 			}
 		}
 	}
 	return true
 }
-func scanAudio(en *wca.IMMDeviceEnumerator) ([]Session, bool) {
+func scanAudio(en *wca.IMMDeviceEnumerator, taps *[]tap, names map[uint32]string) ([]Session, bool) {
 	var devices *wca.IMMDeviceCollection
 	if en.EnumAudioEndpoints(0, 1, &devices) != nil || devices == nil {
 		return nil, false
@@ -108,40 +127,77 @@ func scanAudio(en *wca.IMMDeviceEnumerator) ([]Session, bool) {
 	for i := uint32(0); i < count; i++ {
 		var d *wca.IMMDevice
 		if devices.Item(i, &d) == nil && d != nil {
-			if device(d, ids) {
+			if device(d, ids, taps) {
 				ok = true
 			}
 		}
 	}
 	var list []Session
 	for id := range ids {
-		list = append(list, windowInfo(id))
+		session := windowInfo(id)
+		names[id] = session.Player
+		list = append(list, session)
 	}
 	return list, ok
 }
 func meterLoop() {
 	runtime.LockOSThread()
 	defer runtime.UnlockOSThread()
-	if ole.CoInitializeEx(0, 0) != nil {
+	if err := ole.CoInitializeEx(0, 0); err != nil {
+		fault("Микшер", "Не удалось инициализировать COM", err)
 		return
 	}
 	defer ole.CoUninitialize()
 	var en *wca.IMMDeviceEnumerator
-	if wca.CoCreateInstance(wca.CLSID_MMDeviceEnumerator, 0, 23, wca.IID_IMMDeviceEnumerator, &en) != nil || en == nil {
+	if err := wca.CoCreateInstance(wca.CLSID_MMDeviceEnumerator, 0, 23, wca.IID_IMMDeviceEnumerator, &en); err != nil || en == nil {
+		fault("Микшер", "Не удалось открыть список аудиоустройств", err)
 		return
 	}
 	defer en.Release()
 	for {
-		list, ok := scanAudio(en)
+		var taps []tap
+		var collect *[]tap
+		if visualTarget() != "" {
+			collect = &taps
+		}
+		names := map[uint32]string{}
+		list, ok := scanAudio(en, collect, names)
 		mu.Lock()
 		if ok {
 			meterSeen = time.Now()
-		}
-		if len(list) > 0 {
 			sounds = list
 			soundSeen = time.Now()
 		}
 		mu.Unlock()
-		time.Sleep(time.Second)
+		if !ok {
+			logEvent("ERROR", "Микшер", "Не удалось получить аудиосеансы Windows")
+		}
+		var maxLevel float32
+		deadline := time.Now().Add(time.Second)
+		for len(taps) > 0 && time.Now().Before(deadline) {
+			target := visualTarget()
+			if target == "" {
+				break
+			}
+			for _, v := range taps {
+				var level float32
+				if v.meter.GetPeakValue(&level) != nil || level < 0.0001 {
+					continue
+				}
+				if _, ok := names[v.pid]; !ok {
+					names[v.pid] = windowInfo(v.pid).Player
+				}
+				if level > maxLevel {
+					maxLevel = level
+				}
+				visualSample(target, names[v.pid], level)
+			}
+			time.Sleep(25 * time.Millisecond)
+		}
+		for _, v := range taps {
+			v.meter.Release()
+		}
+		trace("Микшер", fmt.Sprintf("Активных процессов %d · измерителей %d · общий пик %.1f%%", len(list), len(taps), maxLevel*100))
+		time.Sleep(time.Until(deadline))
 	}
 }

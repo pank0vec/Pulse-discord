@@ -1,0 +1,33 @@
+{
+  "api": 1,
+  "id": "pulse-official-sides",
+  "name": "Pulse — Официальный маскот (по бокам)",
+  "version": "2.1",
+  "author": "Pulse",
+  "description": "Разные позы официального маскота для обзора, источников, настроек, оформления и консоли. Цвет, размер и свечение каждой позиции.",
+  "mascot": {
+    "idle": "icon.png",
+    "reaction": "pulse",
+    "size": 180,
+    "scene": {
+      "overviewLeft": "idle.png",
+      "overviewRight": "playing.png",
+      "consoleLeft": "paused.png",
+      "consoleRight": "beat.png",
+      "center": "icon.png",
+      "sourcesLeft": "sources-left.png",
+      "sourcesRight": "sources-right.png",
+      "settingsLeft": "settings-left.png",
+      "settingsRight": "settings-right.png",
+      "appearanceLeft": "appearance-left.png",
+      "appearanceRight": "appearance-right.png"
+    }
+  },
+  "theme": {
+    "bg": "#0D0914",
+    "panel": "#171021",
+    "text": "#F6EFFF",
+    "accent": "#C99DFF",
+    "radius": 18
+  }
+}

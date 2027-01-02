@@ -2,13 +2,13 @@
   "FixedFileInfo": {
     "FileVersion": {
       "Major": 5,
-      "Minor": 1,
+      "Minor": 15,
       "Patch": 1,
       "Build": 0
     },
     "ProductVersion": {
       "Major": 5,
-      "Minor": 1,
+      "Minor": 15,
       "Patch": 1,
       "Build": 0
     },
@@ -22,12 +22,12 @@
     "Comments": "Автор и издатель — MrPank0",
     "CompanyName": "MrPank0",
     "FileDescription": "Pulse • Музыка в Discord",
-    "FileVersion": "5.1.1.0",
+    "FileVersion": "5.15.1.0",
     "InternalName": "Pulse",
     "LegalCopyright": "© MrPank0",
     "OriginalFilename": "Pulse.exe",
     "ProductName": "Pulse",
-    "ProductVersion": "5.1.1 Beta"
+    "ProductVersion": "5.15.1 Mods Beta"
   },
   "VarFileInfo": {
     "Translation": {

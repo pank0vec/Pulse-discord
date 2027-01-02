@@ -8,6 +8,11 @@ import (
 )
 
 func TestExtensionReply(t *testing.T) {
+	oldOpts, oldPair, oldBrowser := options, pairCode, browserOn
+	defer func() { options, pairCode, browserOn = oldOpts, oldPair, oldBrowser; forgetHeld() }()
+	options.Mode = "browser"
+	browserOn = true
+	pairCode = strings.Repeat("a", 32)
 	forgetHeld()
 	tabs = map[string]Track{}
 	pc = Track{}
@@ -16,6 +21,7 @@ func TestExtensionReply(t *testing.T) {
 		r := httptest.NewRequest("POST", "http://127.0.0.1:39764/pulse", strings.NewReader(body))
 		r.Header.Set("Origin", origin)
 		r.Header.Set("X-Pulse", "1")
+		r.Header.Set("X-Pulse-Key", pairCode)
 		w := httptest.NewRecorder()
 		handle(w, r)
 		return w.Body.String()

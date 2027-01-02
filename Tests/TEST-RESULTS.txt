@@ -1,0 +1,57 @@
+Pulse 5.15.1 Mods Beta Melody Recognition — проверка сборки
+PASS: Go tests on Linux, including mod import, persistence, independent theme/mascot, malformed archives, unsafe paths and fallback for damaged pack.
+PASS: Windows x64 cross-compilation, PE executable and SHA-256 verification.
+PASS: Chromium UI test — manager in simple/master mode, mascot, theme, disable, no JS errors.
+PASS: Chromium background UI regression — both switches, independent combinations, canvas pixels, simple/master.
+PASS: Existing extension JS tests — local transport, frames/incognito, browser focus, playback state and metadata.
+NOT RUN: Native execution on Windows with actual WebView2, Discord and Windows audio devices; live external metadata lookup.
+PASS: Chromium settings layout at 1591×1009, 1070×810, 760×810, 390×800; no overlap/overflow, inner gutters, sticky navigation, card creation/selection/disable.
+PASS: beta video filter classification, Shorts, stale page metadata, conservative exact catalogue hits, independent toggling/persistence, no local/Discord stale track or source title leak, concurrent music.
+PASS: UI beta switch in simple/master, status reason, disable restores legacy.
+PASS: extension category/Shorts/current-video-ID check.
+PASS: independent opted-in title verification (exact name, duration within 3 s, missing artist, ambiguity, duplicate recordings, duration mismatch, no partial name, independent preferences and persistence).
+PASS: song confirmation, yes bypasses the uncertainty filter for the current playback, no hides, expired/stale answers rejected, no fuzzy-memory promotion, hard video category still blocks, Discord activity created.
+PASS: Chromium dashboard and extension popup — two new switches, simple/master state, explicit «Это песня?» question, affirmative/negative actions, no JS errors.
+PASS: 101 Go tests/subtests, acoustic FFT and landmark match under offset + gain + noise; different and ambiguous samples rejected; silence/noise/single harmonic speech-like signal rejected; local verified learning and matching a renamed recording; generation checks, mixed source and window caption safeguards, fallback after capture timeout.
+PASS: 10 second WAV, mocked AudD multipart request and response, opt-in and session key, local fingerprint persistence and clear. No real AudD request was made.
+PASS: Chromium melody UI — toggle in simple/master, status, key masked and cleared after submit, online disconnect, clear fingerprints, 1591/1070/760/390px layouts. All previous UI and extension regressions pass.
+NOT RUN: Native WASAPI audio capture and actual AudD/Discord on Windows, real music/spoken recordings.
+
+PASS: Mascot Colors: 102 Go tests/subtests; independent saved per-mascot HEX color, reset and disable preserve other settings, rejects invalid color and IDs.
+PASS: Chromium UI color picker, HEX input, active and inactive character, separate theme, reset and responsive sizing.
+PASS: official mascot theme ZIP actual import/selection, four distinct PNG states in dashboard, theme and disable. All previous Chromium/extension regression tests pass.
+NOT RUN: native WebView2 rendering on Windows; verified via Chromium.
+
+Pulse 5.15.1 Mods Beta Sides — проверка сборки
+PASS: полный набор Go тестов, включая установку встроенного отдельного пакета, пять изображений, независимые настройки, смену центрального значка, сохранение/сброс, запрет небезопасных файлов, расчёт минимального размера для 96/144/192 DPI.
+PASS: Windows x64 cross-compilation with Go 1.24.12.
+PASS: Chromium — реальные изображения, геометрия боковых зон, журнал с 8 тестовыми событиями, исправление ytName, раздельные цвет/размер, PNG/SVG-значок, восстановление, визуализатор, переключение страниц, компактное окно 900×620, автоматическое скрытие по ширине, отключение темы.
+PASS: существующие Chromium/extension регрессии для модов, цветов, настроек, карточек, фонового отслеживания, фильтра, распознавания и браузерного транспорта.
+NOT RUN: native Windows WebView2 execution, real resizing across DPI monitors, Discord and Windows media/audio devices. Preview screenshots use simulated local state.
+
+Pulse 5.15.1 Mods Beta Appearance Studio — проверка новой сборки
+PASS: 105 Go tests/subtests (Linux). Windows x64 cross-compilation with Go 1.24.12, PE32+ and SHA-256 check.
+PASS: Chromium: appearance player hidden, five tabs, built-in and official theme, custom accent with save, preview actual five assets, unsaved draft separate from live UI, per-position color and size, console poses, center icon via safe SVG rasterization and reset, independent mascot colors and active/inactive mod selection.
+PASS: appearance tabs at 1760, 1280, 1070, 901, 900, 760, 390 px; no horizontal overflow, including 900×620. Verified screenshots with full mascots and compact color editor.
+PASS: existing mods, settings, background, video filter, title check, melody UI tests and extension transport/category tests.
+NOT RUN: native WebView2 on Windows, real Discord/media/audio device integration, external music recognition. Chromium preview uses mocked app state.
+
+Pulse 5.15.1 Mods Beta Independent Sides — проверка новой сборки
+PASS: 106 Go tests/subtests on Linux. Legacy combined scene migration, independent side/center/palette selection, side disable and re-enable preserves style and package, invalid side ID/non-scene rejection, global mod disable. Windows PE32+ x64 compilation with Go 1.24.12 and SHA-256 verification.
+PASS: Chromium independent sides toggle without any theme or centered icon, palette switch leaves sides enabled, side toggle leaves center icon enabled, separate styles, five real assets, icon upload/reset and visualization, vertical appearance nav.
+PASS: appearance viewport widths 1760/1280/1070/901/900/760/390, 900×620 minimum, checked actual screenshots; no horizontal overflow. Existing mods, colors, settings, background, video/title/melody filters and extension transport tests pass.
+NOT RUN: native Windows/WebView2, real Discord and device integration. Preview screenshots use simulated local state.
+
+Console UI Fix:
+- Go tests: 114 tests/subtests passed; 0 failures, including work-area fitting with negative monitor coordinates.
+- Browser regression suites: scene-ui, settings-ui, mascot-colors-ui, mods-ui — PASS.
+- console-contrast-ui: PASS; custom white page/black panel, inverse palette, mod palette, both console modes, 10 widths (390–1742 px), navigation visibility, no horizontal overflow, no side-figure overlap. Details in console-contrast-ui-results.txt.
+- Windows x64 GUI cross-build and release manifest SHA-256 verified. Native Windows/WebView2 execution not tested.
+- No changes to the media-session monitor, music recognition or Discord export.
+
+All Tabs update:
+- Go: 116 tests/subtests passed, no failures. Existing official pack fallback, unchanged legacy manifest and custom palette, persisted styles on all six positions, optional-field path validation.
+- Chromium scene suite: 11 distinct assets, all five pages, per-position color and size, preview pages, responsive layout, independent switches, no horizontal overflow and no character/content overlap.
+- Windows x64 GUI cross-build and distribution manifest verified. Actual Windows/WebView2 execution not tested.
+- Screenshots Preview/mascot-*.png show simulated local state, not live music.
+- Console contrast, settings UI, mascot colors and mod manager Chromium regression suites also passed.

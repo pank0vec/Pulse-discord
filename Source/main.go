@@ -4,11 +4,13 @@ import (
 	"bufio"
 
 	_ "embed"
+	"encoding/base64"
 	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"io"
 	"math"
+	"unicode/utf16"
 
 	"net/http"
 	"os"
@@ -27,34 +29,46 @@ const origin = "chrome-extension://gkbaoabokfpfhjadelljagohjfbcjaao"
 var script string
 
 type Track struct {
-	Title       string  `json:"title"`
-	Artist      string  `json:"artist"`
-	Source      string  `json:"source"`
-	Position    float64 `json:"position"`
-	Duration    float64 `json:"duration"`
-	Tab, Action string
-	Idle        bool   `json:"-"`
-	LocalArt    string `json:"thumbnail,omitempty"`
-	Playing     bool   `json:"playing"`
-	Minutes     int
-	ThemeIndex  int
-	ThemeColor  string
-	DecisionID  string    `json:"decisionID"`
-	Kind        string    `json:"kind"`
-	Active      bool      `json:"active"`
-	Cover       string    `json:"-"`
-	CatalogID   int64     `json:"-"`
-	Art         string    `json:"art"`
-	MediaID     string    `json:"mediaID"`
-	Caption     bool      `json:"caption"`
-	Player      string    `json:"player"`
-	Sessions    []Session `json:"sessions,omitempty"`
-	seen        time.Time
+	Partial           bool    `json:"partial,omitempty"`
+	Current           bool    `json:"current,omitempty"`
+	Title             string  `json:"title"`
+	Artist            string  `json:"artist"`
+	Source            string  `json:"source"`
+	Position          float64 `json:"position"`
+	Duration          float64 `json:"duration"`
+	Tab, Action       string
+	Idle              bool   `json:"-"`
+	LocalArt          string `json:"thumbnail,omitempty"`
+	Playing           bool   `json:"playing"`
+	BackgroundPlaying bool   `json:"backgroundPlaying,omitempty"`
+	Ended             bool   `json:"ended"`
+	MonitorOK         bool   `json:"monitorOK,omitempty"`
+	MonitorError      string `json:"monitorError,omitempty"`
+	Card              bool   `json:"card,omitempty"`
+	CardType          int    `json:"-"`
+	Provider          string `json:"-"`
+	ExternalID        string `json:"-"`
+	Minutes           int
+	ThemeIndex        int
+	ThemeColor        string
+	DecisionID        string    `json:"decisionID"`
+	Category          string    `json:"category,omitempty"`
+	Kind              string    `json:"kind"`
+	Active            bool      `json:"active"`
+	Cover             string    `json:"-"`
+	CatalogID         int64     `json:"-"`
+	Art               string    `json:"art"`
+	MediaID           string    `json:"mediaID"`
+	Caption           bool      `json:"caption"`
+	Player            string    `json:"player"`
+	Sessions          []Session `json:"sessions,omitempty"`
+	seen              time.Time
 }
 
 var mu sync.Mutex
 var pc Track
 var tabs = map[string]Track{}
+var browserBackground = map[string]time.Time{}
 var selected string
 var paused bool
 var status = "Ожидание"
@@ -78,7 +92,28 @@ func current() Track {
 	}
 	return detected()
 }
+
+// Only fresh, explicitly authorized browser-tab heartbeats can enable
+// anonymous background visual feedback. Called with mu held.
+func backgroundSound() bool {
+	if !browserReceive() || !options.BackgroundReaction {
+		return false
+	}
+	for k, seen := range browserBackground {
+		if time.Since(seen) >= 10*time.Second {
+			delete(browserBackground, k)
+			continue
+		}
+		return true
+	}
+	return false
+}
 func detected() Track {
+	for key, seen := range browserBackground {
+		if time.Since(seen) >= 10*time.Second {
+			delete(browserBackground, key)
+		}
+	}
 	for key, t := range tabs {
 		if time.Since(t.seen) >= 10*time.Second {
 			delete(tabs, key)
@@ -91,14 +126,23 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Forbidden", 403)
 		return
 	}
+	mu.Lock()
+	defer mu.Unlock()
+	if !validPair(r.Header.Get("X-Pulse-Key")) {
+		diagnostic("ERROR", "Расширение", "Проверь код подключения расширения", "HTTP 403 · код не принят")
+		http.Error(w, "Forbidden", 403)
+		return
+	}
 	var t Track
-	if json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192)).Decode(&t) != nil {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192)).Decode(&t); err != nil {
+		fault("Расширение", "Некорректный формат данных", err)
 		http.Error(w, "Invalid", 400)
 		return
 	}
-	mu.Lock()
-	defer mu.Unlock()
 	browserSeen = time.Now()
+	if t.Tab == "" {
+		trace("Расширение", "Команда "+clean(t.Action))
+	}
 	message := ""
 	if t.Tab == "" && t.Action == "ignore" {
 		message = ignoreLocked(t.DecisionID, t.Minutes)
@@ -110,6 +154,34 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		message = answerLocked(t.DecisionID, t.Action == "yes", t.Title, t.Artist)
 	}
 	if t.Tab != "" {
+		if !tabPattern.MatchString(t.Tab) || !browserReceive() {
+			http.Error(w, "Forbidden", 403)
+			return
+		}
+		if options.BackgroundReaction && !t.Active && !t.Ended && (t.Playing || t.BackgroundPlaying) {
+			browserBackground[t.Tab] = time.Now()
+		} else {
+			delete(browserBackground, t.Tab)
+		}
+		if options.ActiveOnly && !t.Active {
+			if rawDisplay.Tab == t.Tab {
+				forgetHeld()
+			}
+			t.Title = ""
+			t.Playing = false
+		}
+		if t.Ended {
+			if rawDisplay.Tab == t.Tab {
+				forgetHeld()
+			}
+			t.Title = ""
+			t.Playing = false
+		}
+		t.Card = false
+		t.CardType = 0
+		t.Provider = ""
+		t.ExternalID = ""
+		traceMedia("Расширение", t)
 		t.Player = clean(t.Player)
 		t.Source = "Браузер"
 		t.Sessions = nil
@@ -121,7 +193,7 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		t.Artist = clean(t.Artist)
 		t.seen = time.Now()
 		if t.Title == "" && !t.Playing {
-			if rawDisplay.Tab == t.Tab && t.Position > 0 && held.Title != "" {
+			if rawDisplay.Tab == t.Tab && t.Position >= 0 && held.Title != "" {
 				held.Position = t.Position
 			}
 			delete(tabs, t.Tab)
@@ -132,11 +204,11 @@ func handle(w http.ResponseWriter, r *http.Request) {
 			}
 			tabs[t.Tab] = t
 		}
-	} else if t.Action == "toggle" {
+	} else if t.Action == "toggle" && !paused {
 		setPauseLocked()
 	}
 	w.Header().Set("Content-Type", "application/json")
-	data := map[string]any{"titles": false}
+	data := map[string]any{"titles": false, "receive": browserReceive(), "activeOnly": options.ActiveOnly, "backgroundReaction": options.BackgroundReaction, "configured": valid.MatchString(appID)}
 	if t.Tab == "" && t.Action != "ping" {
 		tr, idle := displayTrack(detected())
 		data["idle"] = idle
@@ -145,6 +217,9 @@ func handle(w http.ResponseWriter, r *http.Request) {
 		data["appearance"] = options.Appearance
 		data["track"] = tr
 		data["question"] = ask
+		if message != "" {
+			logEvent("ERROR", "Расширение", message)
+		}
 		data["error"] = message
 		data["rich"] = preview(tr)
 		data["reason"] = reason
@@ -153,41 +228,143 @@ func handle(w http.ResponseWriter, r *http.Request) {
 	}
 	json.NewEncoder(w).Encode(data)
 }
-func monitor() {
-	for {
-		cmd := exec.Command(filepath.Join(os.Getenv("SystemRoot"), "System32", "WindowsPowerShell", "v1.0", "powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", fmt.Sprintf("$ownerId=%d\n", os.Getpid())+script)
-		out, e := cmd.StdoutPipe()
-		if e != nil {
-			return
+
+var windowsMonitorStatus = "Подключение к системной карточке…"
+
+func encodedPowerShell(source string) string {
+	units := utf16.Encode([]rune(source))
+	raw := make([]byte, len(units)*2)
+	for i, c := range units {
+		binary.LittleEndian.PutUint16(raw[i*2:], c)
+	}
+	return base64.StdEncoding.EncodeToString(raw)
+}
+
+// Accept only a successful OS media snapshot. Local art never leaves the PC.
+func ingestWindowsFrame(t Track) {
+	mu.Lock()
+	defer mu.Unlock()
+	if t.MonitorError != "" {
+		if windowsMonitorStatus != t.MonitorError {
+			logEvent("WARN", "Windows", t.MonitorError)
 		}
-		hide(cmd)
-		if cmd.Start() != nil {
-			logEvent("ERROR", "Windows", "Не удалось запустить монитор медиасеансов")
-			return
-		}
-		sc := bufio.NewScanner(out)
-		sc.Buffer(make([]byte, 65536), 8<<20)
-		for sc.Scan() {
-			var t Track
-			if json.Unmarshal(sc.Bytes(), &t) == nil {
-				t.Title = clean(t.Title)
-				t.Artist = clean(t.Artist)
-				t.seen = time.Now()
-				mu.Lock()
-				if held.Title != "" && rawDisplay.Source == "Windows" {
-					for _, session := range t.Sessions {
-						if session.State == "Paused" && session.Player == rawDisplay.Player && session.Title == rawDisplay.Title && session.Duration > 0 && session.Position >= 0 {
-							held.Position = math.Min(session.Position, session.Duration)
-						}
-					}
-				}
-				pc = t
-				mu.Unlock()
+		windowsMonitorStatus = t.MonitorError
+		pc = Track{}
+		return
+	}
+	t.Title = clean(t.Title)
+	t.Artist = clean(t.Artist)
+	t.Player = clean(t.Player)
+	t.seen = time.Now()
+	for i := range t.Sessions {
+		t.Sessions[i].Title = clean(t.Sessions[i].Title)
+		t.Sessions[i].Artist = clean(t.Sessions[i].Artist)
+		t.Sessions[i].Player = clean(t.Sessions[i].Player)
+	}
+	if held.Title != "" && rawDisplay.Source == "Windows" {
+		for _, session := range t.Sessions {
+			if session.State == "Stopped" && session.Player == rawDisplay.Player {
+				forgetHeld()
+				break
+			}
+			if session.State == "Paused" && session.Player == rawDisplay.Player && session.Title == rawDisplay.Title && session.Duration > 0 && session.Position >= 0 {
+				held.Position = math.Min(session.Position, session.Duration)
 			}
 		}
-		cmd.Wait()
-		logEvent("WARN", "Windows", "Повтор подключения через 30 с")
-		time.Sleep(30 * time.Second)
+	}
+	traceMedia("Windows", t)
+	for _, ss := range t.Sessions {
+		trace("GSMTC", fmt.Sprintf("%s · %s · текущий %t · %.1f / %.1f с", ss.Player, ss.State, ss.Current, ss.Position, ss.Duration))
+	}
+	pc = t
+	windowsMonitorStatus = "Системная карточка на связи"
+}
+func monitorStatus(s string) {
+	mu.Lock()
+	if windowsMonitorStatus != s {
+		logEvent("WARN", "Windows", s)
+	}
+	windowsMonitorStatus = s
+	pc = Track{}
+	mu.Unlock()
+}
+func monitor() {
+	for {
+		path := filepath.Join(os.Getenv("SystemRoot"), "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
+		encoded := encodedPowerShell(fmt.Sprintf("$ownerId=%d\n", os.Getpid()) + script)
+		cmd := exec.Command(path, "-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded)
+		out, e := cmd.StdoutPipe()
+		if e != nil {
+			monitorStatus("Не удалось открыть канал медиасеансов")
+			time.Sleep(3 * time.Second)
+			continue
+		}
+		errOut, e := cmd.StderrPipe()
+		if e != nil {
+			out.Close()
+			monitorStatus("Ошибка канала PowerShell")
+			time.Sleep(3 * time.Second)
+			continue
+		}
+		hide(cmd)
+		if e = cmd.Start(); e != nil {
+			out.Close()
+			errOut.Close()
+			fault("PowerShell", "Не удалось запустить монитор", e)
+			monitorStatus("Не удалось запустить монитор PowerShell. Повтор через 3 с.")
+			time.Sleep(3 * time.Second)
+			continue
+		}
+		go monitorErrors(errOut)
+		frames := make(chan Track, 1)
+		done := make(chan struct{})
+		stop := make(chan struct{})
+		go func() {
+			defer close(done)
+			sc := bufio.NewScanner(out)
+			sc.Buffer(make([]byte, 65536), 8<<20)
+			for sc.Scan() {
+				var t Track
+				if err := json.Unmarshal(sc.Bytes(), &t); err != nil {
+					fault("Windows", "Не удалось прочитать кадр медиасеанса", err)
+					continue
+				}
+				if t.MonitorOK || t.MonitorError != "" {
+					select {
+					case frames <- t:
+					case <-stop:
+						return
+					}
+				}
+			}
+			fault("Windows", "Сбой канала медиасеансов", sc.Err())
+		}()
+		watchdog := time.NewTimer(20 * time.Second)
+	readLoop:
+		for {
+			select {
+			case t := <-frames:
+				ingestWindowsFrame(t)
+				if !watchdog.Stop() {
+					select {
+					case <-watchdog.C:
+					default:
+					}
+				}
+				watchdog.Reset(20 * time.Second)
+			case <-done:
+				break readLoop
+			case <-watchdog.C:
+				logEvent("ERROR", "Windows", "Монитор не ответил за 20 секунд. Перезапускаю.")
+				_ = cmd.Process.Kill()
+				break readLoop
+			}
+		}
+		watchdog.Stop()
+		close(stop)
+		fault("PowerShell", "Монитор завершился с ошибкой", cmd.Wait())
+		monitorStatus("Медиасеансы недоступны. Повтор подключения через 3 с.")
+		time.Sleep(3 * time.Second)
 	}
 }
 
@@ -219,6 +396,13 @@ func read(r io.Reader) (packet, error) {
 func activity(t Track) any {
 	if t.Title == "" {
 		return nil
+	}
+	if t.Card {
+		a := map[string]any{"type": t.CardType, "details": t.Title}
+		if t.Artist != "" {
+			a["state"] = t.Artist
+		}
+		return a
 	}
 	a := map[string]any{"type": 2, "details": t.Title}
 	enrich(a, t)
@@ -292,6 +476,12 @@ func connect(id string) {
 		for {
 			p, e := read(f)
 			if e != nil {
+				select {
+				case <-done:
+					return
+				default:
+					fault("Discord", "Связь с Discord прервалась", e)
+				}
 				return
 			}
 			select {
@@ -322,11 +512,19 @@ func connect(id string) {
 			}
 			var msg struct {
 				Evt, Cmd, Nonce string
-				Data            struct{ Message string }
+				Data            struct {
+					Message string
+					Code    int
+				}
 			}
-			json.Unmarshal(p.body, &msg)
+			if e := json.Unmarshal(p.body, &msg); e != nil {
+				fault("Discord", "Ошибка ответа Discord", e)
+				continue
+			}
+			trace("Discord", fmt.Sprintf("Входящий пакет · op=%d cmd=%s evt=%s · %d байт", p.op, msg.Cmd, msg.Evt, len(p.body)))
 			if msg.Evt == "ERROR" {
-				report("Discord • " + clean(msg.Data.Message))
+				diagnostic("ERROR", "Discord", "Discord отклонил запрос", fmt.Sprintf("Код %d · %s · %s", msg.Data.Code, msg.Cmd, msg.Data.Message))
+				report("Discord • запрос отклонён")
 				return
 			}
 			if msg.Evt == "READY" {
@@ -356,6 +554,9 @@ func connect(id string) {
 			close(ack)
 			return
 		case <-restart:
+			if ready {
+				send(f, 1, map[string]any{"cmd": "SET_ACTIVITY", "args": map[string]any{"pid": os.Getpid(), "activity": nil}, "nonce": "disconnect"})
+			}
 			return
 		case <-tick.C:
 			if !pending.IsZero() && time.Since(pending) > 12*time.Second {
@@ -368,14 +569,15 @@ func connect(id string) {
 			mu.Lock()
 			t := presence()
 			mu.Unlock()
-			if t.Idle == last.Idle && t.Title == last.Title && t.Artist == last.Artist && t.Source == last.Source && t.Player == last.Player && t.Cover == last.Cover && t.CatalogID == last.CatalogID && t.Art == last.Art && t.MediaID == last.MediaID && int64(t.Duration) == int64(last.Duration) {
+			if t.Idle == last.Idle && t.Card == last.Card && t.CardType == last.CardType && t.Provider == last.Provider && t.ExternalID == last.ExternalID && t.Title == last.Title && t.Artist == last.Artist && t.Source == last.Source && t.Player == last.Player && t.Cover == last.Cover && t.CatalogID == last.CatalogID && t.Art == last.Art && t.MediaID == last.MediaID && int64(t.Duration) == int64(last.Duration) {
 				delta := t.seen.Unix() - int64(t.Position) - (last.seen.Unix() - int64(last.Position))
 				if (t.Idle && int(t.Position) == int(last.Position)) || (!t.Idle && (t.Duration == 0 || delta < 3 && delta > -3)) {
 					continue
 				}
 			}
 			nonce = fmt.Sprint(time.Now().UnixNano())
-			if send(f, 1, map[string]any{"cmd": "SET_ACTIVITY", "args": map[string]any{"pid": os.Getpid(), "activity": activity(t)}, "nonce": nonce}) != nil {
+			if err := send(f, 1, map[string]any{"cmd": "SET_ACTIVITY", "args": map[string]any{"pid": os.Getpid(), "activity": activity(t)}, "nonce": nonce}); err != nil {
+				fault("Discord", "Не удалось отправить статус", err)
 				return
 			}
 			last = t

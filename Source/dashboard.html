@@ -1,8 +1,8 @@
-<!doctype html><html lang="ru"><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src blob:; img-src https: data:; script-src 'unsafe-inline';style-src 'unsafe-inline'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101013;color:#f1f1f6;font:14px/1.45 'Segoe UI',sans-serif;color-scheme:dark}main{max-width:970px;margin:auto;padding:24px 32px}header,.row,.line{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:20px}b{font-weight:600}small,.sub{color:#aaabb7;font-size:13px}h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:15px;margin:21px 0 9px}.brand{letter-spacing:3px;font-size:12px;color:#aca7ff;font-weight:700}
-section{background:#1b1b20;border:1px solid #2c2c34;border-radius:13px;overflow:hidden}.row{padding:13px 17px}.row+.row{border-top:1px solid #303037}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.sub{display:block;margin-top:3px}button,input{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:#303038;color:white}button{cursor:pointer;font-weight:600;font-size:13px}button:hover{filter:brightness(1.22)}input{background:#101014;border:1px solid #383841;width:100%;min-width:50px}button:focus-visible,input:focus{outline:2px solid #bab6ff}.blue{background:#6056df}.switch{padding:3px;width:42px;height:24px;border-radius:20px;flex-shrink:0;background:#474751}.switch:after{content:'';display:block;width:18px;height:18px;border-radius:100%;background:white;transition:.15s}.switch[aria-checked=true]{background:#7065ff}.switch[aria-checked=true]:after{transform:translateX(18px)}
+section{background:#1b1b20;border:1px solid #2c2c34;border-radius:13px;overflow:hidden}.row{padding:13px 17px}.row+.row{border-top:1px solid #303037}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.sub{display:block;margin-top:3px}button,input{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:#303038;color:white}button{cursor:pointer;font-weight:600;font-size:13px;user-select:none;-webkit-user-select:none}button:hover{filter:brightness(1.22)}input{background:#101014;border:1px solid #383841;width:100%;min-width:50px}button:focus-visible,input:focus{outline:2px solid #bab6ff}.blue{background:#6056df}.switch{padding:3px;width:42px;height:24px;border-radius:20px;flex-shrink:0;background:#474751}.switch:after{content:'';display:block;width:18px;height:18px;border-radius:100%;background:white;transition:.15s}.switch[aria-checked=true]{background:#7065ff}.switch[aria-checked=true]:after{transform:translateX(18px)}
 #now{background:linear-gradient(104deg,#292644,#1b1b22);padding:20px}.cover{width:62px;height:62px;background:#a49cff;color:#1c1743;border-radius:14px;display:grid;place-items:center;flex:none}.tag{color:#c3bfff;font-size:11px;font-weight:700;letter-spacing:1.6px}#song{font-size:20px;font-weight:650;margin:2px 0}.state{display:flex;align-items:center;gap:7px;color:#e8bc83;font-size:12px}.state:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.good{color:#78dbb5}.icon{width:34px;height:34px;border-radius:9px;background:#2e2e39;color:#b8b3ff;display:grid;place-items:center;flex-shrink:0}.icon svg{width:20px;height:20px}svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.line{flex-wrap:wrap}.config{padding:14px 17px;border-top:1px solid #303037}.config input{flex:1;min-width:145px}summary{cursor:pointer;color:#bbb6ff;font-size:13px;margin:0}details[open] summary{margin-bottom:10px}#error{color:#ffc792}#sources .row{padding:10px 17px;font-size:13px}#sources .row span:last-child{color:#c4c0ff}.hint{margin:12px 0;font-size:12px;color:#a6a6b0}#pause{flex-shrink:0}#ack{color:#85dfbb} @media(max-width:640px){main{padding:14px}.icon,.cover{display:none}.row{flex-wrap:wrap;gap:8px}.state{font-size:11px}.grow{min-width:130px}header{flex-wrap:wrap}}
 [hidden]{display:none!important}.cover{position:relative;width:86px;height:86px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.row{padding:12px 16px}.time{display:flex;align-items:center;gap:10px;color:#c6c3e1;font:12px 'Segoe UI';font-variant-numeric:tabular-nums;margin-top:8px}progress{flex:1;min-width:30px;height:6px;appearance:none}progress::-webkit-progress-bar{background:#49475d;border-radius:4px}progress::-webkit-progress-value{background:#b3aaff;border-radius:4px}
 nav{display:flex;gap:4px;margin:17px 0 12px;border-bottom:1px solid #303037}nav button{background:transparent;color:#aaa9b7;border-radius:0;border-bottom:2px solid transparent}nav .current{color:#d2ceff;border-color:#aea5ff}#note{color:#ffcb98;margin:6px 0}#meter{margin-left:auto}#listen{background:#dfdcff;color:#282044}.line button{white-space:nowrap}h2{display:flex;align-items:center}.sub{line-height:1.35}.switch[disabled]{opacity:.4}
@@ -103,6 +103,13 @@ select:focus-visible{outline:2px solid var(--mark)}
 .badge.ERROR{color:#ff858e}
 [data-theme="4"] .badge.ERROR{color:#ad1e3e}
 #recent .entry{font-family:inherit}
+#errorsOnly[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.terminal .row{flex-wrap:wrap}
+.entry{grid-template-columns:94px 65px minmax(88px,120px) minmax(0,1fr);overflow-wrap:anywhere}
+#output{height:clamp(210px,calc(100vh - 380px),680px)}
+#sourceFilter{max-width:185px}
+#output .entry:has(.ERROR){border-left:3px solid #ee6677}
+@media(max-width:650px){#output .entry{grid-template-columns:95px 66px 1fr}}
 #saveInfo{overflow-wrap:anywhere;color:var(--mark)}
 main{max-width:1100px;padding:25px 30px}
 #prefsView h2:first-child{margin-top:0}
@@ -111,54 +118,466 @@ main{max-width:1100px;padding:25px 30px}
 .holdTools,#chooseSource{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
 .holdTools button{padding:7px 10px}.holdTools input{width:90px;padding:7px 9px}
 #chooseSource select{min-width:135px;max-width:100%;flex:1}
+#backgroundTools{flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#backgroundTools .row{background:var(--panel);border:0;padding:10px 12px;flex-wrap:nowrap;gap:8px}
+#backgroundTools .grow{min-width:0}
+#backgroundTools strong{font-size:13px}
+#backgroundTools .sub{font-size:12px}
+@media(max-width:640px){#backgroundTools{grid-template-columns:1fr}}
 #now{margin-bottom:9px}.chip{font-size:11px;font-weight:650;color:var(--mark);background:var(--soft);border-radius:8px;padding:3px 8px;letter-spacing:.7px}
-</style>
-<aside><div class="word"><img width="34" height="34" alt="" src="data:image/png;base64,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">Pulse</div>
-<nav><button id="mainTab" data-page="mainView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Обзор</button><button id="musicTab" data-page="musicView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>Источники</button><button id="prefsTab" data-page="prefsView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 18h10m5 0h3M3 12h12m5 0h1M8 4h5v4H8zM15 10h5v4h-5zM13 16h5v4h-5z"/></svg>Настройки</button><button id="themeTab" data-page="appearance"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 6l12 12M4 13l9-9 7 7-9 9H4zm13 7h4"/></svg>Оформление</button><button id="logTab" data-page="logView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7"/></svg>Консоль</button></nav><div class="sidefoot"><span class="state" id="sideStatus">Подключение</span><small>Windows  ·  5.1.1 Beta</small><small>© MrPank0</small></div></aside>
-<main><header><h1 id="pageName">Обзор</h1><div class="line"><button id="tray">В трей</button><button id="pause">Скрыть в Discord</button></div></header>
+header{flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){#waveWrap{display:none!important}#now .cover{transform:none!important}#now:before{opacity:.04!important}}
+.modeGroup{display:flex;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:13px;gap:3px}
+.modeGroup button{color:var(--sub);background:none;border-radius:9px;padding:7px 15px}
+.modeGroup button[aria-pressed=true]{color:var(--ink);background:var(--accent)}
+#now{flex-wrap:wrap;position:relative;isolation:isolate;--beat:0}
+#now .cover{transform:scale(calc(1 + .036 * var(--beat)));box-shadow:0 6px 26px #0002}
+#now:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 38% 100%,var(--accent),transparent 68%);opacity:calc(.04 + .14 * var(--beat));z-index:-1}
+#waveWrap{width:100%;height:64px;display:grid;align-items:center;background:radial-gradient(circle,var(--line) 1px,transparent 1.3px) center / 6px 4px repeat-x}
+div#waveWrap[data-style="speaker"]{height:clamp(150px,24vh,222px);background:none}
+div#waveWrap[data-style="graph"]{height:138px;background:none}
+div#waveWrap[data-style]{height:clamp(148px,23vh,212px);background:none}
+#visualStyle{font-size:13px;border-radius:12px}
+#waveWrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#wave{width:100%;height:100%;min-height:0;color:var(--mark);display:block}
+#visualTools{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;gap:12px;flex-wrap:wrap}
+#motion{font-size:12px;background:var(--soft);color:var(--mark);padding:6px 11px;border-radius:99px}
+#motion:before{content:'∿';font-size:17px;vertical-align:middle;margin-right:6px}
+#motion[aria-pressed=false]{color:var(--sub)}
+#pairBox{padding:14px 17px;margin-top:12px}
+#pairValue{margin-top:12px}
+.easyOnly{display:none}
+body.easy{padding:0}
+.easy aside,.easy #pageName,.easy #ignoreNow,.easy #ignoreAsk,.easy #recent,.easy #mainView>h2,.easy #mainView>section:first-of-type>.row,.easy #pairBox:not(.needed),.easy #chooseSource .chip,.easy #chooseSource b,.easy #artist{display:none}
+.easy .easyOnly{display:flex}
+.easy main{max-width:880px;padding:clamp(16px,4vw,40px)}
+.easy #now{padding:28px;gap:24px;border-radius:22px}
+.easy #waveWrap{height:92px}
+.easy #song{font-size:clamp(21px,3vw,32px);line-height:1.2;margin:6px 0}
+.easy .cover{width:112px;height:112px;border-radius:17px}
+.easy #chooseSource{margin:0 0 16px}
+.easy #chooseSource select{flex:0 1 auto}
+.easy #easyArtist{font-size:16px;color:var(--sub)}
+.easy #easyState{color:var(--sub);font-size:13px}
+.easy #easySource{display:none}
+.easy #config{border-top:0}
+.easy .word{padding:0}
+.easy #quickRow,.easy #quickVideoRow,.easy #quickTitleRow,.easy #quickSongQuestionRow,.easy #quickMelodyRow{margin-top:12px}
+#now .grow{min-width:min(210px,100%)}
+@media(max-width:680px){.easy #now{padding:16px;gap:14px}.easy .cover{width:70px;height:70px}.easy #waveWrap{height:62px}header{gap:9px}.modeGroup button{padding:6px 10px}.easy main{padding:14px}}
+#progress{appearance:auto;accent-color:var(--accent);padding:0;border:none;box-shadow:none;background:transparent;flex:1;min-width:40px;height:24px;cursor:pointer;touch-action:pan-y}
+#progress:disabled{cursor:default}
+#transport{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;flex-wrap:wrap}
+#transport button{width:44px;height:40px;padding:0;display:grid;place-items:center;border-radius:14px}
+#transport button[data-command=stop]{background:var(--accent);color:var(--ink);border-radius:50%;height:44px}
+#transport svg{width:21px;height:21px;fill:currentColor;stroke:none}
+#transportMsg{flex-basis:100%;text-align:center;color:var(--sub)}
+#transportMsg:empty{display:none}
+.themeCustom{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.themeCustom label{display:flex;align-items:center;gap:7px;color:var(--fg)}
+.themeCustom input[type=color]{width:38px;height:30px;padding:2px;border:0;cursor:pointer}
+header{flex-wrap:wrap}
+
+#mascotSlot{position:relative;flex:0 0 auto;width:var(--mascot-size,140px);height:var(--mascot-size,140px);display:grid;place-items:center;overflow:visible;border-radius:var(--radius);background:transparent;margin-inline:auto}
+#now:has(#mascotSlot:not([hidden])) #waveWrap{flex:1 1 160px;min-width:0;width:auto}
+#mascotArt{width:100%;height:100%;object-fit:contain;transform:translateY(calc(-8px * var(--beat) * var(--mascot-bounce,1))) scale(calc(1 + .05 * var(--beat) * var(--mascot-pulse,1)));transform-origin:center;}
+#mascotArt.tinted{filter:url(#mascotTintFilter)}
+#mascotColorEditor{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+#mascotColorEditor h2{margin:0 0 8px;font-size:16px}
+#mascotColorEditor .line{margin:10px 0;align-items:center}
+#mascotColorEditor select{flex:1 1 210px;min-width:0;max-width:100%}
+#mascotColorEditor input[type=color]{width:44px;height:38px;padding:3px;cursor:pointer}
+#mascotColorEditor input[type=text]{flex:0 1 120px;min-width:95px;max-width:100%}
+#mascotColorMessage{display:block;min-height:18px}
+#mascotColorMessage:empty{display:none}
+#modsDialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--fg);padding:22px;width:min(680px,calc(100vw - 28px));max-height:88vh;overflow:auto;box-shadow:0 16px 70px #0008}
+#modsDialog::backdrop{background:#0009}
+#modsDialog header{margin-bottom:15px;align-items:flex-start}#modsDialog h2{margin:0;font-size:21px}
+#modsDialog section{margin:12px 0}#modsDialog .row{flex-wrap:wrap}#modsDialog select{max-width:100%;min-width:140px}#modsDialog .mod-pack{display:block;padding:12px 16px;border-top:1px solid var(--line);overflow-wrap:anywhere}#modsDialog .mod-pack:first-child{border-top:0}#modsDialog .mod-pack small{display:block;margin-top:3px}
+#modsDialog button:disabled{opacity:.5;cursor:default}#modsFeedback{min-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+#modsWarnings{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--warn);font-size:12px}
+@media(max-width:680px){#mascotSlot{width:min(var(--mascot-size,140px),100%);height:min(var(--mascot-size,140px),130px)}#modsDialog{padding:14px}}
+@media(prefers-reduced-motion:reduce){#mascotArt{transform:none!important}}
+
+/* Settings layout hotfix: consistent inner gutters, responsive forms, and navigation. */
+#prefsView{--settings-gutter:20px;min-width:0}
+#prefsView>h2{font-size:16px;margin:26px 0 10px;line-height:1.3}
+#prefsView>h2:first-child{margin-top:0}
+#prefsView>section>.row{padding:15px var(--settings-gutter);gap:16px;flex-wrap:nowrap;align-items:center}
+#prefsView .row .grow{min-width:0}
+#prefsView .row>.switch{margin-left:auto;flex:0 0 42px}
+#prefsView .sub{line-height:1.48;overflow-wrap:anywhere;max-width:85ch}
+#prefsView .settings-editor,#prefsView .settings-actions{padding:18px var(--settings-gutter);border-top:1px solid var(--line);display:grid;gap:16px;min-width:0}
+#prefsView .card-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;min-width:0}
+#prefsView .field{display:grid;gap:7px;min-width:0;color:var(--sub);font-size:12px;font-weight:600}
+#prefsView .field select,#prefsView .field input{width:100%;min-width:0;min-height:40px;font-weight:400;font-size:14px}
+#prefsView .field input::placeholder{color:var(--sub);opacity:.7}
+#prefsView .card-fields{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:12px;min-width:0}
+#prefsView .settings-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+#prefsView .settings-toolbar>button{min-height:38px;white-space:normal;flex:0 0 auto;max-width:100%}
+#prefsView .settings-toolbar>button:disabled{opacity:.42;cursor:default;box-shadow:none;filter:none}
+#prefsView .settings-message{color:var(--sub);font-size:12px;line-height:1.5;overflow-wrap:anywhere;display:block;min-width:0}
+#prefsView .settings-message:empty{display:none}
+#prefsView .card-footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line)}
+#prefsView .card-footer .settings-message{flex:1 1 130px;text-align:right}
+#prefsView .boot-row>select{flex:0 1 220px;min-width:120px}
+@media(min-width:901px){body:not(.easy):has(#prefsView:not([hidden])) main>header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;margin-top:-14px;border-bottom:1px solid var(--line)}}
+@media(max-width:900px){body:not(.easy) aside{position:sticky;top:0;z-index:10;min-width:0;flex-wrap:wrap;gap:6px;max-height:none;overflow:visible}body:not(.easy) aside nav{min-width:0;flex:1 1 auto;flex-wrap:wrap;gap:2px}body:not(.easy) aside nav button{flex:0 0 auto;white-space:normal}}
+@media(max-width:720px){#prefsView{--settings-gutter:16px}#prefsView .card-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#prefsView .card-fields .field:first-child{grid-column:1/-1}#prefsView .card-picker{grid-template-columns:minmax(0,1fr)}#prefsView .card-picker .settings-toolbar{justify-content:flex-start}}
+@media(max-width:440px){#prefsView{--settings-gutter:13px}#prefsView .card-fields{grid-template-columns:minmax(0,1fr)}#prefsView .card-fields .field:first-child{grid-column:auto}#prefsView>section>.row{gap:12px}#prefsView .boot-row{flex-wrap:wrap!important}#prefsView .boot-row>select,#prefsView .boot-row>.grow{flex:1 1 100%;min-width:0}#prefsView .settings-toolbar{gap:8px}#prefsView .settings-toolbar>button{flex:1 1 auto}#prefsView .card-footer .settings-message{text-align:left;flex:1 1 100%}body:not(.easy) aside nav{flex-basis:100%}body:not(.easy) aside nav button{padding:7px 8px}}
+
+/* Scene layout: side figures occupy reserved gutters, never the player or log. */
+main{width:100%;min-width:0}
+header>.line{min-width:0}
+header>.line button{max-width:100%;white-space:normal}
+.scene-side{display:none;position:fixed;top:14vh;bottom:12vh;z-index:0;pointer-events:none;place-items:center;overflow:hidden;padding:12px 7px}
+#sceneLeft img,#sceneRight img{width:var(--scene-size,100%);height:var(--scene-size,100%);max-width:100%;max-height:470px;object-fit:contain;filter:var(--scene-filter,none) drop-shadow(0 0 var(--scene-glow,0px) var(--scene-color,#C99DFF));object-position:center;opacity:.94}
+#sceneCenter{position:absolute;inset:0;margin:auto;width:calc(180px * var(--scene-scale,1));height:calc(180px * var(--scene-scale,1));max-width:100%;max-height:100%;object-fit:contain;filter:var(--scene-filter,none) drop-shadow(0 0 calc(var(--scene-glow,0px) + 5px * var(--beat)) var(--scene-color,#C99DFF));transform:scale(calc(1 + .045 * var(--beat)));transition:filter .1s,transform .1s}
+#waveWrap.scene-icon-mode{position:relative;height:clamp(152px,25vh,250px);background:none;display:grid!important}
+#waveWrap.scene-icon-mode #wave{visibility:hidden}
+#waveWrap.scene-icon-mode #sceneCenter{display:block}
+body.scene-active{--scene-nav:198px;--scene-main:min(1100px,calc(var(--scene-vw,100vw) - var(--scene-nav) - 310px));--scene-gutter:calc((var(--scene-vw,100vw) - var(--scene-nav) - var(--scene-main))/2)}
+body.easy.scene-active{--scene-nav:0px;--scene-main:min(880px,calc(var(--scene-vw,100vw) - 310px))}
+#sceneLeft{left:var(--scene-nav);width:var(--scene-gutter)}
+#sceneRight{right:0;width:var(--scene-gutter)}
+@media(min-width:1360px) and (max-width:1439px){body:not(.easy).scene-active{--scene-main:min(1100px,calc(var(--scene-vw,100vw) - var(--scene-nav) - 260px))}}
+@media(min-width:1360px) and (min-height:500px){
+ body:not(.easy).scene-active.scene-page main{max-width:var(--scene-main)}
+ body:not(.easy).scene-active.scene-page .scene-side:not([hidden]){display:grid}
+}
+@media(min-width:1180px) and (min-height:500px){
+ body.easy.scene-active.scene-page main{max-width:var(--scene-main)}
+ body.easy.scene-active.scene-page .scene-side:not([hidden]){display:grid}
+}
+@media(min-width:1360px) and (max-width:1559px){
+ body:not(.easy).scene-active.scene-page.scene-dense main{max-width:1100px}
+ body:not(.easy).scene-active.scene-page.scene-dense .scene-side{display:none}
+}
+@media(prefers-reduced-motion:reduce){#sceneCenter{transform:none!important;transition:none!important}#waveWrap.scene-icon-mode:not([hidden]){display:grid!important}}
+#sceneEditor{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+#sceneEditor h2{margin:0 0 10px}
+#sceneEditor .line{margin:10px 0}
+#sceneEditor .scene-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:15px;margin:12px 0}
+#sceneEditor .scene-controls label{display:flex;flex-direction:column;gap:6px;font-weight:600;min-width:0}
+#sceneEditor input[type=range]{width:100%;min-width:0;height:28px;padding:0;accent-color:var(--accent);border:0}
+#sceneEditor input[type=color]{width:48px}
+#sceneEditor select{min-width:0;max-width:100%}
+#sceneEditor .scene-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sceneEditor input[type=checkbox]{width:auto;min-width:0;accent-color:var(--accent)}
+#sceneMessage{overflow-wrap:anywhere}
+
+/* Appearance studio: scoped to its own page, without the live player above it. */
+#appearance{padding:0;border:0;background:transparent;overflow:visible;min-width:0;container-type:inline-size}
+#appearance .ap-workspace{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+#appearance .ap-tabs{display:flex;flex-direction:column;gap:4px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:12px;position:sticky;top:16px;align-self:start}
+#appearance .ap-tabs button{flex:none;width:100%;min-width:0;text-align:left;background:transparent;color:var(--sub);padding:12px 12px;border-radius:8px}
+#appearance .ap-tabs button[aria-selected=true]{background:var(--soft);color:var(--mark);box-shadow:inset 0 0 0 1px var(--line)}
+#appearance .ap-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+#appearance .ap-controls,#appearance .ap-preview{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+#appearance .ap-controls{display:grid;gap:18px;align-content:start}
+#appearance .ap-preview{position:sticky;top:16px;display:grid;gap:12px}
+#appearance h2{font-size:18px;line-height:1.3;margin:0 0 5px;display:block;letter-spacing:-.25px}
+#appearance h3{font-size:14px;line-height:1.4;margin:0 0 10px}
+#appearance .ap-head{display:grid;gap:4px}
+#appearance .ap-muted{color:var(--sub);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#appearance .ap-block{display:grid;gap:12px;min-width:0}
+#appearance .ap-block:not([hidden])+.ap-block:not([hidden]){padding-top:18px;border-top:1px solid var(--line)}
+#appearance .ap-field{display:grid;gap:6px;font-weight:600;font-size:12px;color:var(--sub);min-width:0}
+#appearance .ap-field select{width:100%;min-width:0;color:var(--fg);font-size:14px}
+#appearance .ap-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#appearance .ap-actions button{min-height:38px;white-space:normal;text-align:center;overflow-wrap:anywhere;max-width:100%}
+#appearance button:disabled{opacity:.48;cursor:default;box-shadow:none}
+#appearance .ap-side-toggle{display:flex;align-items:center;gap:14px;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--soft);min-width:0}
+#appearance .ap-side-toggle strong{display:block;font-size:14px;margin-bottom:4px}
+#appearance .ap-side-toggle small{display:block}
+#appearance .ap-side-toggle .switch{flex:0 0 42px;width:42px}
+#appearance #apSidePackField{gap:6px}
+#appearance #apSidePack{width:100%;min-width:0}
+#appearance .themeList{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
+#appearance .preset{min-width:0;padding:6px;border-radius:9px}
+#appearance .themeName{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#appearance .preset .sample{padding:3px}
+#appearance .colorControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#appearance .colorControls .pickerLabel{justify-content:space-between;font-size:13px;min-width:0}
+#appearance .colorControls .hex{width:100%;min-width:0;letter-spacing:0;font-size:13px}
+#appearance .colorControls button{min-height:38px;padding:8px}
+#appearance .themeCustom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+#appearance .themeCustom label{display:flex;justify-content:space-between;gap:8px;align-items:center;min-width:0;font-size:12px;padding:8px;border:1px solid var(--line);border-radius:9px}
+#appearance .themeCustom label:has(.cradius){grid-column:1/-1;flex-wrap:wrap}
+#appearance .themeCustom .cradius{flex:1 1 80px;min-width:0;accent-color:var(--accent);padding:0}
+#appearance .themeCustom .defaults{grid-column:1/-1;justify-self:start}
+#appearance .feedback:empty{display:none}
+#appearance[data-appearance-tab=themes] #palette .colorControls,#appearance[data-appearance-tab=themes] #palette .themeCustom{display:none}
+#appearance[data-appearance-tab=colors] #palette .themeList{display:none}
+#appearance #mascotColorEditor,#appearance #sceneEditor{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}
+#appearance #apCommonColor{border:1px solid var(--line);border-radius:9px;padding:11px 12px;min-width:0}
+#appearance #apCommonColor summary{font-size:13px;font-weight:600;color:var(--fg);cursor:pointer}
+#appearance #apCommonColor[open] summary{margin-bottom:12px}
+#appearance #mascotColorEditor .line{margin:0;flex-wrap:wrap;gap:8px}
+#appearance #mascotColorEditor input[type=text]{flex:1;min-width:90px}
+#appearance #mascotColorTarget{width:100%}
+#appearance #sceneConfig{display:grid;gap:14px}
+#appearance #sceneEditor .scene-controls{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+#appearance #sceneEditor .scene-controls label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
+#appearance #sceneEditor .scene-controls label:first-child{border:0;padding-top:0}
+#appearance #sceneEditor .scene-controls input[type=range]{grid-column:1/-1}
+#appearance #sceneEditor .scene-controls label .scene-switch{grid-column:1/-1;font-weight:400;color:var(--sub)}
+#appearance .scene-switch span{display:flex;gap:6px;align-items:center}
+#appearance .ap-status{color:var(--mark);font-size:13px;overflow-wrap:anywhere}
+#appearance .ap-status:empty{display:none}
+#appearance .ap-preview-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+#appearance .ap-preview-top h2{font-size:14px;margin:0}
+#appearance .ap-preview-switch{display:flex;flex-wrap:wrap;gap:3px;border:1px solid var(--line);border-radius:9px;padding:3px}
+#appearance .ap-preview-switch button{font-size:11px;padding:5px 9px;border-radius:6px;background:transparent;color:var(--sub)}
+#appearance .ap-preview-switch button[aria-pressed=true]{background:var(--soft);color:var(--mark)}
+#appearance .ap-window{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#appearance .ap-windowbar{height:29px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);font-size:11px;font-weight:700}
+#appearance .ap-windowbar i{margin-left:auto;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:-9px 0 var(--line),-18px 0 var(--line)}
+#appearance .ap-stage{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;min-height:174px;padding:12px}
+#appearance .ap-stage.with-sides{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);padding:9px 5px}
+#appearance .ap-art{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;height:150px}
+#appearance .ap-art img{display:block;width:var(--scene-size,100%);height:var(--scene-size,100%);max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;filter:var(--scene-filter,none) drop-shadow(0 0 min(var(--scene-glow,0px),9px) var(--scene-color,#C99DFF))}
+#appearance .ap-player-demo,#appearance .ap-console-demo{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:10px;display:grid;gap:9px}
+#appearance .ap-player-top{display:flex;gap:7px;align-items:center;min-width:0}
+#appearance .ap-cover{width:25px;height:25px;flex:none;background:var(--accent);color:var(--ink);border-radius:calc(var(--radius) / 2);display:grid;place-items:center}
+#appearance .ap-title-line{font-size:10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appearance .ap-progress{height:4px;border-radius:3px;background:var(--line);overflow:hidden}
+#appearance .ap-progress:before{content:'';display:block;background:var(--accent);width:47%;height:100%}
+#appearance .ap-demo-buttons{display:flex;justify-content:center;gap:8px;color:var(--mark);font-size:11px}
+#appearance .ap-demo-buttons b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--ink)}
+#appearance .ap-center{height:64px;display:grid;place-items:center}
+#appearance .ap-center img{width:calc(64px * var(--scene-scale,1));height:calc(64px * var(--scene-scale,1));max-width:100%;object-fit:contain;filter:var(--scene-filter,none) drop-shadow(0 0 min(var(--scene-glow,0px),9px) var(--scene-color,#C99DFF))}
+#appearance .ap-demo-wave{height:42px;display:flex;gap:3px;align-items:center;justify-content:center}
+#appearance .ap-demo-wave i{width:4px;max-width:8%;height:var(--h);background:var(--accent);border-radius:4px}
+#appearance .ap-screen-demo{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:10px;display:grid;gap:7px;font-size:10px;color:var(--fg)}
+#appearance .ap-screen-demo b{font-size:11px}
+#appearance .ap-screen-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 4px;border-top:1px solid var(--line);color:var(--sub);overflow-wrap:anywhere}
+#appearance .ap-screen-row i{flex:0 0 17px;height:9px;border-radius:8px;background:var(--accent)}
+#appearance .ap-console-demo{font:9px/1.5 Consolas,monospace;gap:7px}
+#appearance .ap-console-demo .ap-console-line{border-bottom:1px solid var(--line);padding-bottom:4px;color:var(--sub);overflow-wrap:anywhere}
+#appearance .ap-console-demo .ap-console-line:last-child{border:0}
+#appearance .ap-preview-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+#appearance .ap-swatches{display:flex;gap:5px}
+#appearance .ap-swatches i{display:block;width:17px;height:17px;border:1px solid var(--line);border-radius:5px}
+#appearance #apPreviewLabel{min-width:0;overflow-wrap:anywhere;flex:1}
+@container (min-width:1100px){#appearance .themeList{grid-template-columns:repeat(5,minmax(0,1fr))}#appearance .minirow{height:14px}#appearance .mini{height:36px}#appearance .mini i{height:19px}}
+@container (max-width:770px){#appearance .ap-workspace{grid-template-columns:125px minmax(0,1fr);gap:12px}#appearance .ap-layout{grid-template-columns:minmax(0,1fr)}#appearance .ap-preview{position:static;padding:14px}#appearance .ap-stage{min-height:128px}#appearance .ap-art{height:105px}#appearance .ap-window{max-width:100%}#appearance .ap-controls{padding:16px}}
+@container (max-width:530px){#appearance .ap-workspace{grid-template-columns:minmax(0,1fr)}#appearance .ap-tabs{position:static;flex-direction:row;flex-wrap:wrap}#appearance .ap-tabs button{flex:1 1 95px;width:auto;text-align:center;font-size:12px}#appearance .themeList{grid-template-columns:repeat(2,minmax(0,1fr))}#appearance .ap-stage.with-sides{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr)}#appearance .ap-art{height:90px}#appearance .ap-preview-top{gap:6px}#appearance .colorControls{grid-template-columns:1fr 95px}#appearance .themeCustom{grid-template-columns:1fr}}
+
+
+/* Keep the console readable when page, cards and controls use different colors. */
+:root{--bg-fg:var(--fg);--bg-sub:var(--sub);--bg-mark:var(--mark);--bg-line:var(--line);--bg-error:#ff858e;--bg-warn:var(--warn);--bg-success:var(--success);--control-fg:var(--fg);--nav-fg:var(--fg);--nav-active:var(--mark);--panel-error:#ff858e}
+body{color:var(--bg-fg)}
+section,aside,dialog,.modeGroup{color:var(--fg)}
+aside{z-index:10;color:var(--nav-fg)}
+aside nav button,aside .sidefoot small{color:var(--nav-fg)}
+aside nav button.current{color:var(--nav-active)}
+main{position:relative;z-index:1}
+.scene-side{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#sceneLeft img,#sceneRight img{min-width:0;min-height:0;max-height:min(100%,470px)}
+main>header .line button:not(.blue),#logView .terminal button:not(.blue):not([aria-pressed=true]),#logView .terminal select{color:var(--control-fg)}
+main>header .modeGroup button:not([aria-pressed=true]),#logView .modeGroup button:not([aria-pressed=true]){color:var(--sub)}
+main>header .modeGroup button[aria-pressed=true]{color:var(--ink)}
+main>header #pageName{color:var(--bg-fg)}
+#logView #modeHint,#logView>.hint{color:var(--bg-sub)}
+#logView>#saveInfo{color:var(--bg-mark);margin-top:8px}
+#logView .terminal{container-type:inline-size}
+#logView .terminal .row{gap:10px;padding:12px 16px}
+#logView .terminal .row>button{white-space:nowrap}
+#logView #search{color:var(--bg-fg);border-color:var(--bg-line);color-scheme:var(--page-scheme,dark)}
+#logView #search::placeholder{color:var(--bg-sub);opacity:1}
+#output{color:var(--bg-fg);border-color:var(--bg-line);scrollbar-color:var(--bg-sub) transparent;color-scheme:var(--page-scheme,dark)}
+#output:focus-visible{outline:2px solid var(--bg-mark);outline-offset:-2px}
+#output .entry{font:13px/1.55 "Segoe UI",Arial,sans-serif;grid-template-columns:94px 66px minmax(88px,120px) minmax(0,1fr);gap:10px;padding:13px 15px;border-left:3px solid transparent}
+#output .entry+.entry{border-top-color:var(--bg-line)}
+#output .entry time{display:block;margin:0;font:12px/1.55 Consolas,monospace;font-variant-numeric:tabular-nums}
+#output .entry time,#output .entry .from,#output .entry .sub,#output>.sub{color:var(--bg-sub)}
+#output .entry .msg{color:var(--bg-fg);font-weight:500;min-width:0}
+#output .entry .msg .sub{font-size:12px;font-weight:400;margin-top:5px}
+#output .badge{color:var(--bg-mark);font-size:11px;font-weight:700}
+#output .badge.ERROR{color:var(--bg-error)}
+#output .badge.WARN{color:var(--bg-warn)}
+#output .badge.OK{color:var(--bg-success)}
+#output .entry:has(.ERROR){border-left-color:var(--bg-error)}
+#output .entry:has(.WARN){border-left-color:var(--bg-warn)}
+#recent .badge.ERROR{color:var(--panel-error)}
+#logView:has(#logAdvanced[aria-pressed=true]) #output .entry .msg{font:12px/1.55 Consolas,monospace}
+#logView .terminal button:disabled{opacity:.5;cursor:default;box-shadow:none}
+@container (max-width:600px){
+ #output .entry{grid-template-columns:94px 66px minmax(0,1fr);gap:6px 10px;padding:11px 12px}
+ #output .entry .msg{grid-column:1/-1}
+ #logView .terminal .toolbar input{flex-basis:50%}
+}
+@media(max-width:900px){body:not(.easy) aside{z-index:10}main{min-width:0}}
+@media(max-width:470px){
+ #logView .terminal .row{padding:10px}
+ #output .entry{grid-template-columns:84px 58px minmax(0,1fr);gap:5px 8px}
+ #logView .terminal #count{flex-basis:100%}
+}
+
+</style><style id="modsTheme"></style>
+<body class="easy"><aside><div class="word"><img width="34" height="34" alt="" src="data:image/png;base64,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">Pulse</div>
+<nav><button id="mainTab" data-page="mainView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg>Обзор</button><button id="musicTab" data-page="musicView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>Источники</button><button id="prefsTab" data-page="prefsView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M3 6h5m5 0h8M3 18h10m5 0h3M3 12h12m5 0h1M8 4h5v4H8zM15 10h5v4h-5zM13 16h5v4h-5z"/></svg>Настройки</button><button id="themeTab" data-page="appearance"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 6l12 12M4 13l9-9 7 7-9 9H4zm13 7h4"/></svg>Оформление</button><button id="logTab" data-page="logView"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7"/></svg>Консоль</button></nav><div class="sidefoot"><span class="state" id="sideStatus">Подключение</span><small>Windows  ·  5.15.1 Mods Beta</small><small>© MrPank0</small></div></aside>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="mascotTintFilter" color-interpolation-filters="sRGB"><feColorMatrix id="mascotTintMatrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg><div id="sceneLeft" class="scene-side" hidden aria-hidden="true"><img alt=""></div><div id="sceneRight" class="scene-side" hidden aria-hidden="true"><img alt=""></div><main><header><div class="word easyOnly"><img width="34" height="34" alt="" src="data:image/png;base64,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">Pulse</div><div class="modeGroup" role="group" aria-label="Режим интерфейса"><button id="easyMode" aria-pressed="true">Простой</button><button id="masterMode" aria-pressed="false">Режим мастера</button></div><h1 id="pageName">Обзор</h1><div class="line"><button id="quickConsole" class="easyOnly">Консоль</button><button id="modsOpen">Моды</button><button id="tray">В трей</button><button id="pause">Скрыть в Discord</button></div></header>
 <div id="chooseSource"><b>Источник</b><span class="chip">БЕТА</span>
 <select id="method" aria-label="Способ отслеживания"><option value="windows">1 · Карточка Windows</option><option value="browser">2 · Расширение браузера</option><option value="app">3 · Выбрать приложение</option></select>
-<select id="device" aria-label="Приложение" hidden></select></div>
+<select id="device" aria-label="Приложение" hidden></select><div id="backgroundTools" hidden>
+<div class="row"><div class="grow"><strong>Фоновое отслеживание трека</strong><span class="sub">Показывать трек и обновлять время, даже если вкладка скрыта.</span></div><button class="switch" id="focusOnly" role="switch" aria-label="Фоновое отслеживание трека"></button></div>
+<div class="row"><div class="grow"><strong>Фоновая реакция на звук</strong><span class="sub">Визуализация скрытой вкладки, даже без передачи названия трека.</span></div><button class="switch" id="backgroundReaction" role="switch" aria-label="Фоновая реакция на звук"></button></div>
+</div></div>
 <section class="row" id="now"><div class="cover"><img hidden id="art" referrerpolicy="no-referrer" alt=""><svg width="40" height="40" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg></div>
-<div class="grow"><div class="tag" id="label">СЕЙЧАС ИГРАЕТ</div><div id="song">Ищу источники…</div><div class="sub" id="artist"></div><div class="time" id="timeline" hidden><span id="elapsed"></span><progress id="progress"></progress><span id="duration"></span></div></div><button hidden id="listen"></button></section>
+<div class="grow"><div class="tag" id="label">СЕЙЧАС ИГРАЕТ</div><div id="song">Ищу источники…</div><div class="easyOnly" id="easyArtist"></div><div class="sub" id="artist"></div><div class="time" id="timeline" hidden><span id="elapsed"></span><input type="range" min="0" step="0.1" id="progress" aria-label="Перемотка трека" disabled><span id="duration"></span></div></div><button hidden id="listen"></button><div id="transport" hidden><button data-command="previous" title="Предыдущий трек" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v14H4z M19 5v14L8 12z"/></svg></button><button data-command="stop" title="Стоп" aria-label="Стоп"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg></button><button data-command="next" title="Следующий трек" aria-label="Следующий трек"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3z M5 5v14l11-7z"/></svg></button><small role="status" id="transportMsg"></small></div><div id="mascotSlot" hidden><img id="mascotArt" alt="Персонаж Pulse"></div><div id="waveWrap" aria-hidden="true"><canvas id="wave"></canvas><img id="sceneCenter" alt="" hidden></div></section>
+<div id="visualTools"><span id="easyState" class="easyOnly"></span><small id="easySource"></small><div class="line"><select id="visualStyle" aria-label="Вид визуализации"><option value="bars">Вспышка</option><option value="silk">Сияние</option><option value="ribbon">Тоннель</option><option value="dots">Орбиты</option><option value="graph">Пульс · 10 с</option><option value="speaker">Колонка</option></select><button id="sceneModeQuick" hidden>Визуализатор</button><button id="motion" aria-pressed="true">Волна включена</button></div></div>
+<section id="musicTools" style="padding:12px 16px;margin-bottom:12px">
+<div class="line" style="flex-wrap:wrap;gap:8px">
+<label for="reaction">Реакция</label>
+<select id="reaction" aria-label="Режим реакции"><option value="player">Громкость плеера</option><option value="system">Весь звук ПК</option><option value="beat">Бит и бас</option></select>
+<small id="bassInfo" style="flex:1;min-width:145px">Громкость выбранного плеера</small>
+<select id="serviceChoice" aria-label="Сайт для воспроизведения"><option value="yt">YouTube Music</option><option value="youtube">YouTube</option><option value="spotify">Spotify</option><option value="yandex">Яндекс Музыка</option><option value="soundcloud">SoundCloud</option></select>
+<button id="musicBrowser" title="Открыть в отдельном профиле Microsoft Edge">Браузер Pulse ↗</button>
+</div><small role="status" id="browserNote"></small>
+</section>
 <div id="ignoreNow" class="holdTools" hidden></div><div id="note" role="status"></div>
 <section id="ask" hidden style="padding:16px;border-color:#857bd4;margin-top:12px">
-<b style="font-size:17px">Это музыка?</b>
+<b id="questionTitle" style="font-size:17px">Это музыка?</b>
 <div class="sub" id="why"></div><div class="line" style="margin:12px 0"><input style="flex:1;min-width:145px" id="songName" aria-label="Название трека" placeholder="Название трека" maxlength="120"><input style="flex:1;min-width:145px" id="singer" aria-label="Исполнитель" placeholder="Исполнитель" maxlength="120"></div>
-<div class="line"><button class="blue" id="yes">Да, показать трек</button><button id="no">Нет, пропустить</button><small>Проверь данные перед показом</small></div><div class="holdTools" id="ignoreAsk"></div></section>
-<section id="appearance" hidden><b>Тема интерфейса</b><p class="hint">Выбранная тема применяется к Pulse и расширению браузера.</p><div id="palette"></div>
-<p class="hint">У каждой темы свой цвет кнопок и индикаторов. Выбери оттенок в палитре или введи HEX-код и нажми «Применить».</p></section>
+<div class="line"><button class="blue" id="yes">Да, показать трек</button><button id="no">Нет, пропустить</button><small id="questionHint">Проверь данные перед показом</small></div><div class="holdTools" id="ignoreAsk"></div></section>
+<section id="appearance" hidden data-appearance-tab="themes">
+<div class="ap-workspace"><div class="ap-tabs" role="tablist" aria-label="Разделы оформления" aria-orientation="vertical">
+<button id="apTabThemes" role="tab" aria-controls="apPanel" data-ap-tab="themes" aria-selected="true">Темы</button>
+<button id="apTabCharacters" role="tab" aria-controls="apPanel" data-ap-tab="characters" aria-selected="false">Персонажи</button>
+<button id="apTabIcons" role="tab" aria-controls="apPanel" data-ap-tab="icons" aria-selected="false">Значки</button>
+<button id="apTabColors" role="tab" aria-controls="apPanel" data-ap-tab="colors" aria-selected="false">Цвета</button>
+<button id="apTabConsole" role="tab" aria-controls="apPanel" data-ap-tab="console" aria-selected="false">Консоль</button>
+</div>
+<div class="ap-layout">
+<div class="ap-controls" id="apPanel" role="tabpanel" aria-labelledby="apTabThemes">
+<div class="ap-head"><h2 id="apTitle">Темы</h2><p class="ap-muted" id="apDescription">Выбери оформление Pulse.</p></div>
+<div id="apThemeSettings" class="ap-block">
+<label class="ap-field" for="apModTheme">Установленные темы</label><select id="apModTheme" aria-label="Установленные темы"><option value="">Стандартная тема</option></select>
+<div class="ap-actions"><button id="apOpenMods">Управление модами</button></div>
+</div>
+<div id="apPaletteNotice" class="ap-block" hidden><p class="ap-muted">Цвета активного мода заданы в его пакете. Для редактирования стандартной палитры отключи только тему мода; персонаж останется.</p><div class="ap-actions"><button id="apBaseTheme">Настроить стандартную тему</button></div></div>
+<div id="palette" class="ap-block"></div>
+<div id="apSideSettings" class="ap-block" hidden>
+<div class="ap-side-toggle"><div class="grow"><strong>Персонажи по бокам</strong><small class="ap-muted">Все основные вкладки, независимо от цветовой темы и значка.</small></div><button id="apSidesToggle" class="switch" type="button" role="switch" aria-label="Персонажи по бокам" aria-checked="false" disabled></button></div>
+<div id="apSidePackField" class="ap-block" hidden><label class="ap-field" for="apSidePack">Набор боковых персонажей</label><select id="apSidePack" aria-label="Набор боковых персонажей"></select></div>
+</div>
+<div id="apCharacterSettings" class="ap-block" hidden>
+<label class="ap-field" for="apMascotChoice">Персонаж на карточке трека</label><select id="apMascotChoice" aria-label="Персонаж на карточке трека"><option value="">Без персонажа</option></select>
+<details id="apCommonColor" open><summary>Общий цвет персонажа</summary><div id="mascotColorEditor">
+<select id="mascotColorTarget" aria-label="Персонаж для настройки цвета"><option value="">Нет установленных персонажей</option></select>
+<div class="line"><input id="mascotColorPicker" type="color" value="#c99dff" aria-label="Выбрать цвет персонажа"><input id="mascotColorHex" type="text" maxlength="7" value="#C99DFF" aria-label="HEX-цвет персонажа" spellcheck="false"></div>
+<div class="ap-actions"><button id="mascotColorSave" class="blue">Применить</button><button id="mascotColorReset">Исходный цвет</button></div>
+<small id="mascotColorState" class="ap-muted">Установи персонажа в «Моды».</small><small id="mascotColorMessage" class="ap-status" role="status"></small>
+</div></details>
+</div>
+<div id="apIconPackSettings" class="ap-block" hidden><label class="ap-field" for="apIconPackChoice">Набор центрального значка</label><select id="apIconPackChoice" aria-label="Набор центрального значка"><option value="">Без отдельного значка</option></select></div>
+<div id="apSceneEmpty" class="ap-block" hidden><p class="ap-muted" id="apSceneEmptyText">Боковые персонажи выключены.</p><div class="ap-actions"><button id="apGoCharacters">Настроить боковых персонажей</button></div></div>
+<div id="sceneEditor" hidden>
+<h3 id="sceneEditorTitle">Боковые персонажи</h3>
+<div id="sceneConfig" hidden>
+<label id="apSlotField" class="ap-field" for="sceneSlotChoice">Позиция<select id="sceneSlotChoice"><option value="overviewLeft">Обзор · слева</option><option value="overviewRight">Обзор · справа</option><option value="sourcesLeft">Источники · слева</option><option value="sourcesRight">Источники · справа</option><option value="settingsLeft">Настройки · слева</option><option value="settingsRight">Настройки · справа</option><option value="appearanceLeft">Оформление · слева</option><option value="appearanceRight">Оформление · справа</option><option value="consoleLeft">Консоль · слева</option><option value="consoleRight">Консоль · справа</option><option value="center">Значок · центр</option></select></label>
+<div id="apIconSettings" class="ap-block" hidden>
+<label class="ap-field" for="sceneCenterMode">В центре<select id="sceneCenterMode"><option value="icon">Кастомный значок</option><option value="visualizer">Визуализатор</option></select></label>
+<div class="ap-actions"><button id="sceneUpload">Загрузить значок</button><button id="sceneIconReset">Вернуть логотип Pulse</button><input id="sceneFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg" hidden></div>
+<small class="ap-muted">PNG, JPG, WebP, GIF или SVG · до 5 МБ</small>
+</div>
+<div class="scene-controls">
+<label>Цвет<div class="scene-switch"><input type="color" id="sceneColor" value="#c99dff" aria-label="Цвет позиции"><span><input type="checkbox" id="sceneOriginal" checked aria-label="Общий цвет"> Общий цвет</span></div></label>
+<label>Размер <span id="sceneSizeValue">100%</span><input type="range" id="sceneSize" min="50" max="100" value="100"></label>
+<label>Свечение <span id="sceneGlowValue">0</span><input type="range" id="sceneGlow" min="0" max="20" value="0"></label>
+</div>
+<div class="ap-actions"><button class="blue" id="sceneSave">Применить</button><button id="sceneReset">Сбросить позицию</button></div>
+</div>
+</div>
+<small id="sceneMessage" class="ap-status" role="status"></small>
+<small id="apActionStatus" class="ap-status" role="status"></small>
+</div>
+<div class="ap-preview">
+<div class="ap-preview-top"><h2>Предпросмотр</h2><div class="ap-preview-switch" role="group" aria-label="Экран предпросмотра"><button id="apPreviewOverview" aria-pressed="true">Обзор</button><button id="apPreviewSources" aria-pressed="false">Источники</button><button id="apPreviewSettings" aria-pressed="false">Настройки</button><button id="apPreviewAppearance" aria-pressed="false">Оформление</button><button id="apPreviewConsole" aria-pressed="false">Консоль</button></div></div>
+<div class="ap-window"><div class="ap-windowbar">Pulse <i></i></div><div class="ap-stage" id="apStage">
+<div class="ap-art" id="apLeftBox" hidden><img id="apLeft" alt="Левый персонаж"></div>
+<div class="ap-player-demo" id="apPlayerDemo"><div class="ap-player-top"><span class="ap-cover">♪</span><span class="ap-title-line">Сейчас играет<br><small style="font-size:9px">Пример трека</small></span></div><div class="ap-progress"></div><div class="ap-demo-buttons"><span>‹‹</span><b>Ⅱ</b><span>››</span></div><div class="ap-center"><img id="apCenter" alt="Центральный значок" hidden><div id="apDemoWave" class="ap-demo-wave" aria-hidden="true"><i style="--h:18%"></i><i style="--h:42%"></i><i style="--h:72%"></i><i style="--h:54%"></i><i style="--h:90%"></i><i style="--h:100%"></i><i style="--h:65%"></i><i style="--h:82%"></i><i style="--h:45%"></i><i style="--h:20%"></i></div></div></div>
+<div class="ap-console-demo" id="apConsoleDemo" hidden><b style="color:var(--fg)">Журнал событий</b><div class="ap-console-line">15:42 <span style="color:var(--success)">OK</span> Pulse запущен</div><div class="ap-console-line">15:43 <span style="color:var(--mark)">INFO</span> Активность</div><div class="ap-console-line">15:44 <span style="color:var(--warn)">WARN</span> Источник</div></div>
+<div class="ap-screen-demo" id="apScreenDemo" hidden><b id="apScreenTitle"></b><div class="ap-screen-row"><span id="apScreenRow1"></span><i></i></div><div class="ap-screen-row"><span id="apScreenRow2"></span><i></i></div><div class="ap-screen-row"><span id="apScreenRow3"></span><i></i></div></div>
+<div class="ap-art" id="apRightBox" hidden><img id="apRight" alt="Правый персонаж"></div>
+</div></div>
+<div class="ap-preview-legend"><span id="apPreviewLabel">Стандартная тема</span><span class="ap-swatches" aria-label="Цвета темы"><i style="background:var(--bg)"></i><i style="background:var(--panel)"></i><i style="background:var(--accent)"></i><i style="background:var(--fg)"></i></span></div>
+<small class="ap-muted" id="apPreviewHint">Макет интерфейса. Боковые персонажи скрываются в узком окне.</small>
+</div>
+</div>
+</div>
+</section>
 <div id="mainView"><h2>Подключения</h2>
 
 <section>
-<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></div><div class="grow"><b>Медиаплееры Windows</b><span class="sub">Треки из системных медиасеансов</span></div><span class="state" id="win"></span><button class="switch" role="switch" id="system" aria-label="Использовать данные Windows"></button></div>
+<div class="row"><div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></div><div class="grow"><b>Медиаплееры Windows</b><span class="sub" id="winInfo">Треки из системных медиасеансов</span></div><span class="state" id="win"></span><button class="switch" role="switch" id="system" aria-label="Использовать данные Windows"></button></div>
 <div class="row"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg></div><div class="grow"><b>Расширение браузера</b><span class="sub" id="web"></span></div><button id="ext">Папка</button><span class="state" id="browser"></span><button class="switch" role="switch" id="browserBtn" aria-label="Использовать вкладки"></button></div>
 <div class="row"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM8 10h.1m3.9 0h.1m3.9 0h.1"/></svg></div><div class="grow"><b>Discord Rich Presence</b><span class="sub" id="status"></span><span class="sub" id="ack"></span></div><span class="state" id="linked"></span></div>
-<details class="config" id="config"><summary>Настроить Discord</summary><div class="line"><button id="openPortal">Создать приложение ↗</button><input id="app" placeholder="Application ID" maxlength="20" aria-label="Application ID"><button class="blue" id="save">Подключить</button></div><div id="error"></div><small>Скопируй Application ID из General Information. Без ID работает локальный просмотр.</small></details>
+<details class="config" id="config"><summary>Настроить Discord</summary><div class="line"><button id="openPortal">Создать приложение ↗</button><input id="app" placeholder="Application ID" maxlength="20" aria-label="Application ID"><button class="blue" id="save">Подключить</button><button id="removeID">Отключить и удалить ID</button></div><div id="error"></div><small>Скопируй Application ID из General Information. Без ID работает локальный просмотр.</small></details>
 </section>
+<section id="pairBox"><b>Подключение расширения</b><p class="hint">Личный локальный код. Не передавай его другим людям. Создание нового кода отключает предыдущие подключения.</p><div class="line"><button id="pairShow">Показать</button><button id="pairNew">Создать новый код</button><button id="pairRevoke">Отозвать доступ</button></div><input id="pairValue" readonly hidden aria-label="Личный код подключения" autocomplete="off"></section>
+<button class="easyOnly" id="enableInput" hidden>Включить источник</button><section id="quickRow" class="row easyOnly"><div class="grow"><b>Музыка без вопросов</b><span class="sub">Показывать треки сразу. Обычные видео, которые распознал Pulse, останутся только здесь.</span><small hidden id="strictNote">В режиме мастера включён строгий фильтр. Неподтверждённые записи скрыты.</small></div><button id="quickAuto" class="switch" role="switch" aria-label="Музыка без вопросов"></button></section>
+<section id="quickVideoRow" class="row easyOnly"><div class="grow"><b>Фильтр видео</b> <span class="chip">БЕТА</span><span class="sub">Скрывать видео и записи без подтверждения музыки в Pulse и Discord.</span></div><button id="quickVideoFilter" class="switch" role="switch" aria-label="Фильтр видео (бета)"></button></section>
+<section id="quickTitleRow" class="row easyOnly"><div class="grow"><b>Проверка по названию</b> <span class="chip">БЕТА</span><span class="sub">Сверять название и длительность песни с музыкальными каталогами.</span></div><button id="quickTitleCheck" class="switch" role="switch" aria-label="Проверка по названию (бета)"></button></section>
+<section id="quickMelodyRow" class="row easyOnly"><div class="grow"><b>Распознавание по мелодии</b> <span class="chip">БЕТА</span><span class="sub">Слушать звук Windows и сравнивать акустические отпечатки.</span><small id="quickMelodyStatus"></small></div><button id="quickMelody" class="switch" role="switch" aria-label="Распознавание по мелодии (бета)"></button></section>
+<section id="quickSongQuestionRow" class="row easyOnly"><div class="grow"><b>Спрашивать «Это песня?»</b> <span class="chip">БЕТА</span><span class="sub">Подтвердить спорную запись вручную и разрешить её показ.</span></div><button id="quickSongQuestion" class="switch" role="switch" aria-label="Спрашивать Это песня (бета)"></button></section>
 <h2>Последние события <button id="allLogs">Открыть консоль →</button></h2>
 <section id="recent"></section></div>
 <div id="prefsView" hidden>
 <h2>Автозагрузка</h2><section>
-<div class="row"><div class="grow"><b>Когда запускать Pulse</b><span class="sub" id="bootInfo"></span></div>
+<div class="row boot-row"><div class="grow"><b>Когда запускать Pulse</b><span class="sub" id="bootInfo"></span></div>
 <select id="boot" aria-label="Когда запускать Pulse"><option value="old" disabled hidden>Старая версия</option><option value="off">Вручную</option><option value="windows">При входе в Windows</option><option value="discord">Вместе с Discord</option></select></div>
 <div class="row"><div class="grow"><b>Свернуть в трей при автозагрузке</b><span class="sub">При первом подключении Discord окно останется открытым.</span></div><button class="switch" id="toTray" aria-label="Сворачивать в трей" role="switch"></button></div>
-<div class="row"><div class="grow"><b>Скрывать музыку при запуске</b><span class="sub">Включай показ в Discord вручную после каждого запуска.</span></div><button class="switch" id="startPaused" aria-label="Скрывать музыку при запуске" role="switch"></button></div>
+<div class="row"><div class="grow"><b>Скрывать музыку при запуске</b><span class="sub">Включай показ в Discord вручную после каждого запуска.</span></div><button class="switch" id="startPaused" aria-label="Скрывать музыку при запуске" role="switch" disabled aria-checked="true"></button></div>
 </section>
-<h2>Только музыка</h2><section>
+<h2>Музыка и активность</h2><section>
+<div class="row"><div class="grow"><b>Музыка без вопросов</b><span class="sub">Включи, чтобы показывать треки сразу и скрывать распознанные разговорные и другие немузыкальные видео. Выключи, чтобы решать самому в спорных случаях. Реклама, подкасты и исключения остаются под защитой.</span></div><button class="switch" id="warnings" role="switch" aria-label="Музыка без вопросов"></button></div>
+<div class="row"><div class="grow"><b>Фильтр видео</b> <span class="chip">БЕТА</span><span class="sub">Автоматически скрывать обычные видео, Shorts и неподтверждённые видеозаписи. Музыкальные клипы и подтверждённые треки остаются. Не останавливает воспроизведение.</span></div><button class="switch" id="videoFilterBeta" role="switch" aria-label="Фильтр видео (бета)"></button></div>
+<div class="row"><div class="grow"><b>Проверка по названию</b> <span class="chip">БЕТА</span><span class="sub">Отдельно искать название песни в iTunes и MusicBrainz, даже без исполнителя. Передаётся название, длительность сверяется локально. При неоднозначном совпадении запись не подтверждается.</span></div><button class="switch" id="titleCheckBeta" role="switch" aria-label="Проверка по названию (бета)"></button></div>
+<div class="row"><div class="grow"><b>Распознавание по мелодии</b> <span class="chip">БЕТА</span><span class="sub">Сверять цифровые отпечатки и признаки музыкального звука. Анализ 10 секунд системного выхода, без микрофона и записи аудио на диск.</span><small id="melodyStatus"></small></div><button class="switch" id="melodyBeta" role="switch" aria-label="Распознавание по мелодии (бета)"></button></div>
+<details class="config" id="melodyDetails"><summary>Локальные отпечатки и онлайн-распознавание</summary>
+<div class="line" style="align-items:center"><small class="grow" id="melodyCount">Запомненных песен: 0</small><button id="clearMelody">Очистить отпечатки</button></div>
+<p class="hint">Локально Pulse распознаёт запомненные записи и музыкальные признаки. Для названия незнакомой песни подключи AudD. При включении онлайн будет отправлять до 10 секунд общего выхода Windows на AudD для спорной записи, не чаще одного запроса за 30 секунд. В браузере в звук могут попасть другие вкладки; запросы могут расходовать лимит или деньги.</p>
+<div class="line"><input id="melodyKey" type="password" maxlength="256" placeholder="API-ключ AudD" aria-label="API-ключ AudD" autocomplete="off" spellcheck="false"><button class="blue" id="melodyConnect">Включить онлайн</button><button id="melodyDisconnect">Выключить онлайн</button><button id="melodyPortal">Получить ключ ↗</button></div>
+<small role="status" id="melodyOnlineState"></small><small class="sub" id="melodyMessage" role="status"></small>
+</details>
+<div class="row"><div class="grow"><b>Спрашивать «Это песня?»</b> <span class="chip">БЕТА</span><span class="sub">Если музыка не подтверждена, спросить даже в режиме «Музыка без вопросов». «Да, пропустить» разрешает показ в Pulse и Discord до смены записи; «Нет, скрыть» исключает её из показа.</span></div><button class="switch" id="songQuestionBeta" role="switch" aria-label="Спрашивать Это песня (бета)"></button></div>
+<div class="row"><div class="grow"><b>Строгий фильтр (необязательно)</b><span class="sub">Отдельная настройка: скрывать неподтверждённые записи. По умолчанию выключено, чтобы музыка не исчезала.</span></div><button class="switch" id="confirmedOnly" role="switch" aria-label="Только подтверждённое"></button></div>
+<div class="row"><div class="grow"><b>Расширенное распознавание</b><span class="sub">Проверять, существует ли трек, на YouTube и в музыкальных каталогах. Если исполнитель неизвестен, сверять название и длительность. Передаётся только название и исполнитель; звук не скачивается, API-ключи не нужны.</span></div><button class="switch" id="extended" role="switch" aria-label="Расширенное распознавание"></button></div>
 <div class="row"><div class="grow"><b>Похожие названия</b> <span class="chip">БЕТА</span><span class="sub">Сверять похожие названия с исполнителем и длительностью. Запоминать твои подтверждения до выхода.</span></div><button class="switch" id="beta" role="switch" aria-label="Похожие названия"></button></div>
 <div class="row"><div class="grow"><b>Проверять треки в Deezer</b><span class="sub">Отправлять название и исполнителя для проверки видео и поиска обложек. Если совпадения нет, Pulse спросит тебя.</span></div><button class="switch" id="catalog" role="switch" aria-label="Проверять треки в Deezer"></button></div>
-<div class="row"><div class="grow"><b>Только активная вкладка</b><span class="sub">Выключи, чтобы показывать и фоновую музыку.</span></div><button class="switch" id="focusOnly" role="switch" aria-label="Только активная вкладка"></button></div>
+
+</section>
+<h2>Карточки для тишины</h2><section>
+<div class="row"><div class="grow"><b>Заменять трек на паузе</b><span class="sub">Если выключено, последний трек замораживается на паузе.</span></div><button class="switch" id="replacePaused" role="switch" aria-label="Заменять трек на паузе"></button></div>
+<div class="settings-editor">
+ <div class="card-picker">
+  <label class="field" for="cardSelect">Активная карточка<select id="cardSelect" aria-label="Активная карточка"></select></label>
+  <div class="settings-toolbar"><button id="cardOff" disabled>Отключить</button><button id="cardDelete" disabled>Удалить</button></div>
+ </div>
+ <div class="card-fields">
+  <label class="field" for="cardType">Тип активности<select id="cardType" aria-label="Тип активности"><option value="0">Играет</option><option value="2">Слушает</option><option value="3">Смотрит</option><option value="5">Соревнуется</option></select></label>
+  <label class="field" for="cardTitle">Первая строка<input id="cardTitle" maxlength="120" placeholder="Название активности"></label>
+  <label class="field" for="cardState">Вторая строка<input id="cardState" maxlength="120" placeholder="Дополнительный текст"></label>
+ </div>
+ <div class="card-footer"><div class="settings-toolbar"><button class="blue" id="cardSave">Сохранить</button><button id="cardNew">Новая карточка</button></div><small id="cardNote" class="settings-message" role="status"></small></div>
+</div>
+</section>
+<h2>Обновления</h2><section><div class="row"><div class="grow"><b>Автоматическая проверка</b><span class="sub">Проверять исходный репозиторий каждые 6 часов. Только новые версии, SHA-256 каждого файла. Независимой цифровой подписи нет.</span></div><button class="switch" id="autoUpdates" role="switch" aria-label="Автообновления"></button></div>
+<div class="settings-actions"><div class="settings-toolbar"><button id="checkUpdate">Проверить сейчас</button><button id="armUpdate" disabled>Установить при выходе</button></div><small id="updateStatus" class="settings-message" role="status"></small></div>
 </section>
 <h2>Журнал событий</h2><section><div class="row"><div class="grow"><b>Показывать названия треков в консоли</b><span class="sub">При отключении журнал очищается. Уже сохранённые TXT остаются на диске.</span></div><button class="switch" role="switch" aria-label="Названия в журнале" id="logTitles"></button></div></section>
-<h2>О программе</h2><section><div class="row"><div class="grow"><b>Pulse 5.1.1 Beta</b><span class="sub">Автор и издатель — MrPank0</span></div></div></section>
+<h2>О программе</h2><section><div class="row"><div class="grow"><b>Pulse 5.15.1 Mods Beta</b><span class="sub">Автор и издатель — MrPank0</span></div></div></section>
 </div>
 <div id="logView" hidden>
+<div class="line" style="margin-bottom:14px"><div class="modeGroup" role="group" aria-label="Режим консоли"><button id="logLight" aria-pressed="true">Лёгкий</button><button id="logAdvanced" aria-pressed="false">Расширенный</button></div><small id="modeHint"></small></div>
 <section class="terminal">
-<div class="row toolbar"><select id="level" aria-label="Уровень события"><option value="all">Все события</option><option value="WARN">Предупреждения</option><option value="ERROR">Ошибки</option><option value="OK">Успешные</option><option value="INFO">Информация</option></select><input id="search" type="search" placeholder="Поиск в журнале" aria-label="Поиск в журнале"><button id="freeze">Пауза</button></div>
+<div class="row toolbar"><select id="level" aria-label="Уровень события"><option value="all">Ошибки и предупреждения</option><option value="WARN">Предупреждения</option><option value="ERROR">Ошибки</option><option value="OK">Успешные</option><option value="INFO">Информация</option><option id="traceChoice" value="TRACE">Диагностика</option></select><select id="sourceFilter" aria-label="Источник журнала" hidden></select><button id="errorsOnly" aria-pressed="false">Только ошибки</button><input id="search" type="search" placeholder="Поиск в журнале" aria-label="Поиск в журнале"><button id="freeze">Пауза</button></div>
 <div id="output" role="log" tabindex="0"></div>
-<div class="row"><small id="count" class="grow"></small><button id="wipe">Очистить</button><button class="blue" id="dump">Сохранить TXT</button></div></section>
-<p class="hint">В памяти хранятся последние 300 событий. Пауза останавливает прокрутку и обновление экрана. В TXT сохраняется весь текущий журнал.</p><div role="status" id="saveInfo"></div>
+<div class="row"><small id="count" class="grow"></small><button id="older">Раньше</button><button id="newer">Позже</button><button id="wipe">Очистить</button><button class="blue" id="dump">Сохранить TXT</button></div></section>
+<p class="hint">В памяти хранятся последние 5 000 событий. Пауза останавливает прокрутку и обновление экрана. В TXT сохраняется весь журнал с техническими подробностями независимо от фильтров.</p><div role="status" id="saveInfo"></div>
 </div>
 <div id="musicView" hidden><h2>Временно скрытые треки</h2><section id="ignored"></section>
 <p class="hint">Выбирай сайты и приложения для статуса. В режиме Windows доступна системная карточка Brave без расширения. В режиме приложения выбирай плеер, в котором уже идёт звук. До подтверждения видео не появится в Discord.</p>
@@ -166,7 +585,39 @@ main{max-width:1100px;padding:25px 30px}
 <h2>Приложения Windows</h2><section id="apps"></section>
 <h2>Микшер Windows <span class="state" id="meter"></span></h2><section id="sounds"></section>
 <p class="hint">Микшер показывает, где есть звук. Заголовок окна может попасть в статус только после твоего подтверждения.</p></div></main>
+<dialog id="modsDialog" aria-labelledby="modsTitle">
+<header><div class="grow"><h2 id="modsTitle">Модификации</h2><p class="hint">Локальные пакеты · API v1</p></div><button id="modsClose">Закрыть</button></header>
+<section><div class="row"><div class="grow"><b>Персонаж</b><span class="sub">Отдельный маскот на карточке трека.</span></div><select id="modsMascot" aria-label="Персонаж"></select></div><div class="row"><div class="grow"><b>Тема</b><span class="sub">Цвета и скругления интерфейса Pulse.</span></div><select id="modsPalette" aria-label="Тема модификации"></select></div></section>
+<div class="line"><button class="blue" id="modsImport">Установить ZIP</button><button id="modsFolder">Папка модов</button><button id="modsReload">Обновить список</button><button id="modsOff">Отключить всё</button></div>
+<input type="file" id="modsZipFile" accept=".zip,.pulsemod" hidden>
+<section><div class="row"><div class="grow"><b>Создать персонажа из картинки</b><span class="sub">PNG, JPG, WebP или GIF · до 5 МБ.</span></div></div><div class="row"><input id="modsName" maxlength="80" aria-label="Имя персонажа" placeholder="Имя персонажа" value="Pulse" style="flex:1"><button id="modsImage">Выбрать картинку</button><input id="modsImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></div></section>
+<div id="modsFeedback" class="feedback" role="status"></div><div id="modsWarnings" role="status"></div>
+<h2>Установленные пакеты</h2><section id="modsList"></section>
+<p class="hint">Для продвинутых модов редактируй mod.json и изображения в папке пакета. Моды не запускают сторонний код и не имеют доступа к Discord, микшеру и настройкам подключения.</p>
+</dialog>
 <script>
+
+// Derive foregrounds locally for the actual surface without changing saved theme colors.
+function surfaceThemeTokens(v){
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))
+ const mix=(a,b,t)=>'#'+rgb(a).map((n,i)=>Math.round(n+(rgb(b)[i]-n)*t).toString(16).padStart(2,'0')).join('')
+ const lum=h=>rgb(h).map(n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4}).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0)
+ const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)
+ const safe=(seed,bg,target=4.5)=>{
+  if(ratio(seed,bg)>=target)return seed
+  const end=ratio('#000000',bg)>=ratio('#ffffff',bg)?'#000000':'#ffffff'
+  target=Math.min(target,ratio(end,bg))
+  for(let i=1;i<=20;i++){const c=mix(seed,end,i/20);if(ratio(c,bg)>=target)return c}
+  return end
+ }
+ const bg=v.bg,light=lum(bg)>.179,fg=safe(v.fg,bg,7)
+ return {'bg-fg':fg,'bg-sub':safe(mix(bg,fg,.72),bg,5.5),'bg-mark':safe(v.accent,bg),
+  'bg-line':mix(bg,fg,.25),'bg-error':safe(light?'#B32341':'#FF929F',bg),
+  'bg-warn':safe(light?'#984B04':'#FFD196',bg),'bg-success':safe(light?'#067049':'#80E7BC',bg),
+  'control-fg':safe(v.fg,v.control,6),'nav-fg':safe(v.sub,v.panel,6),'nav-active':safe(v.mark,v.soft,5.5),'panel-error':safe(lum(v.panel)>.179?'#B32341':'#FF929F',v.panel),
+  'page-scheme':light?'light':'dark'}
+}
+
 function paletteUI(container,write){
  const themes=[
  ['Орбита','#11101B','#1E1C2C','#AA94FF','#F6F4FF','#BDB8D0','#383547',15],
@@ -182,36 +633,61 @@ function paletteUI(container,write){
  function safe(c,bg,end){for(let i=0;i<20&&ratio(c,bg)<5;i++)c=blend(c,end,.11);return c}
  const valid=c=>/^#[0-9a-f]{6}$/i.test(c||'')
  const find=s=>container.querySelector(s)
- let current=0,colors=[],stamp='',dirty=false,saving=false
+ let current=0,custom=[],colors=[],stamp='',dirty=false,saving=false
  container.innerHTML='<div class="themeList"></div><div class="colorControls"><label class="pickerLabel">Свой цвет <input type="color" aria-label="Выбрать цвет"></label><input class="hex" aria-label="HEX-код" spellcheck="false" maxlength="7" placeholder="#AA94FF"><button class="apply">Применить</button><button class="reset">Сбросить цвет</button></div><div class="feedback" role="status"></div>'
  const color=find('[type=color]'),hex=find('.hex'),feedback=find('.feedback')
+ const advanced=!!window.customTheme
+ if(advanced){
+  const box=document.createElement('div')
+  box.className='themeCustom'
+  box.innerHTML='<label>Фон <input type="color" class="cbg"></label><label>Панели <input type="color" class="cpanel"></label><label>Текст <input type="color" class="cfg"></label><label>Скругление <input type="range" class="cradius" min="0" max="32"><output></output></label><button class="defaults">Сбросить тему</button>'
+  container.insertBefore(box,feedback)
+  box.oninput=()=>{dirty=true;paint(color.value);feedback.textContent="Предпросмотр · нажми «Применить»"}
+  find('.defaults').onclick=()=>commit(current,'',true)
+ }
+ function design(i){
+  const d=custom[i],v=themes[i]
+  return d?.Enabled&&[d.BG,d.Panel,d.Text].every(valid)?d:{BG:v[1],Panel:v[2],Text:v[4],Radius:v[7],Enabled:false}
+ }
+ function draft(){
+  return advanced?{BG:find('.cbg').value,Panel:find('.cpanel').value,Text:find('.cfg').value,Radius:+find('.cradius').value,Enabled:true}:design(current)
+ }
  const buttons=themes.map(([name,bg,panel,accent,fg,sub,line,radius],i)=>{
  const btn=document.createElement('button')
  btn.className='preset'
  btn.style.cssText='--pbg:'+bg+';--ppanel:'+panel+';--pfg:'+fg+';--pr:'+radius/2+'px;--pline:'+line
  btn.innerHTML='<span class="sample"><span class="mini"><i></i><b></b><em></em></span><span class="minirow"></span><span class="minirow"></span></span><span class="themeName">'+name+'</span>'
- btn.onclick=()=>commit(i,colors[i]||'')
+ btn.onclick=()=>commit(i,colors[i]||'',false,true)
  find('.themeList').append(btn);return btn
  })
  function paint(c){
- const [name,bg,panel,accent,fg,sub,line,radius]=themes[current],light=current===4,end=light?'#000000':'#ffffff'
+ const d=draft(),bg=d.BG,panel=d.Panel,radius=d.Radius,light=lum(panel)>.18,end=light?'#000000':'#ffffff'
+ const fg=safe(d.Text,panel,end),sub=safe(blend(panel,fg,.68),panel,end),line=blend(panel,fg,.20)
+ if(advanced)find('output').textContent=radius+' px'
  const hero=blend(panel,c,light?.08:.105)
  const values={bg,panel,fg,sub,line,hero,radius:radius+'px',accent:c,ink:lum(c)>.179?'#000000':'#ffffff',mark:safe(c,hero,end),soft:blend(panel,c,.125),control:blend(panel,fg,light?.08:.105),success:light?'#067049':'#80E7BC',warn:light?'#984B04':'#FFD196',border:safe(c,panel,end)}
  root.style.colorScheme=light?'light':'dark'
  root.dataset.theme=current
- for(const [k,v] of Object.entries(values))root.style.setProperty('--'+k,v)
+ for(const [k,v] of Object.entries({...values,...surfaceThemeTokens(values)}))root.style.setProperty('--'+k,v)
  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===current));b.style.setProperty('--pc',i===current?c:colors[i]||themes[i][3])})
+ if(container.id==='palette')renderAppearancePreview()
  }
  function draw(){
+ if(advanced){
+ const d=design(current)
+ find('.cbg').value=d.BG;find('.cpanel').value=d.Panel;find('.cfg').value=d.Text;find('.cradius').value=d.Radius
+ }
  const c=colors[current]||themes[current][3]
  color.value=c;hex.value=c.toUpperCase();paint(c);dirty=false
  }
- async function commit(i,c){
+ async function commit(i,c,reset=false,preset=false){
  if(saving)return
  if(c&&!valid(c)){feedback.textContent='Введи шесть цифр HEX, например #56B4FF';return}
  saving=true
  try{
- const e=await write(i,c)
+ const d=reset?{...design(i),Enabled:false}:draft()
+ const e=advanced&&!preset?await window.customTheme(i,c||themes[i][3],d):await write(i,c)
+ if(!e&&advanced&&!preset)custom[i]=d
  if(e){feedback.textContent=e;return}
  colors[i]=c.toUpperCase();current=i;draw()
  feedback.textContent='Сохранено · '+themes[i][0]
@@ -228,26 +704,677 @@ function paletteUI(container,write){
  if(!a||dirty||saving||stamp===JSON.stringify(a))return
  stamp=JSON.stringify(a)
  current=Number.isInteger(a.Theme)&&themes[a.Theme]?a.Theme:0
+ custom=(a.Custom||[]).slice()
  colors=themes.map((_,i)=>valid(a.Colors?.[i])?a.Colors[i]:'')
  draw()
  }
 }
 
+window.addEventListener('error',e=>window.uiFailure?.('error',e.lineno||0,e.error?.name||'Error')?.catch(()=>{}))
+window.addEventListener('unhandledrejection',e=>window.uiFailure?.('promise',0,e.reason?.name||'Error')?.catch(()=>{}))
 const $=id=>document.getElementById(id)
 const put=(id,t)=>$(id).textContent=t
 function state(id,on,yes,no){put(id,on?yes:no);$(id).classList.toggle('good',on)}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let modsMascot=null,modsSides=null,modsMode='idle',modsBeat=false,modsBusy=false
+const modsDialog=$('modsDialog'),modsArt=$('mascotArt'),modsSlot=$('mascotSlot')
+function applyModTheme(p){
+ // Only typed, validated color and numeric tokens are allowed into the stylesheet.
+ const valid=v=>/^#[0-9a-f]{6}$/i.test(v||'')
+ if(!p||![p.bg,p.panel,p.text,p.accent].every(valid)||!Number.isInteger(p.radius)||p.radius<0||p.radius>32){$('modsTheme').textContent='';return}
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t).toString(16).padStart(2,'0')).join('')
+ const l=h=>rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0),contrast=(a,b)=>(Math.max(l(a),l(b))+.05)/(Math.min(l(a),l(b))+.05)
+ const safe=(a,b)=>{if(contrast(a,b)>=4.5)return a;return l(b)>.179?'#000000':'#ffffff'}
+ const fg=safe(p.text,p.panel),sub=safe(mix(p.panel,fg,.72),p.panel),hero=mix(p.panel,p.accent,.1),light=l(p.panel)>.179
+ const v={bg:p.bg,panel:p.panel,fg,sub,accent:p.accent,ink:safe('#000000',p.accent),mark:safe(p.accent,hero),line:mix(p.panel,fg,.2),hero,soft:mix(p.panel,p.accent,.12),control:mix(p.panel,fg,.12),radius:p.radius+'px',success:light?'#067049':'#80E7BC',warn:light?'#984B04':'#FFD196',border:safe(p.accent,p.panel)}
+ $('modsTheme').textContent=':root{color-scheme:'+(light?'light':'dark')+' !important;'+Object.entries({...v,...surfaceThemeTokens(v)}).map(([k,x])=>'--'+k+':'+x+' !important;').join('')+'}'
+}
+function showModMascot(){
+ if(!modsMascot||modsMascot.scene){modsSlot.hidden=true;modsArt.removeAttribute('src');return}
+ const uri=(modsBeat&&modsMode==='playing'?modsMascot.beat:'')||modsMascot[modsMode]||modsMascot.idle
+ if(!/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(uri||'')){modsSlot.hidden=true;return}
+ modsSlot.hidden=false;modsArt.alt=modsMascot.name||'Персонаж Pulse'
+ if(modsArt.getAttribute('src')!==uri)modsArt.src=uri
+}
+function applyMascotTint(color){
+ const valid=/^#[0-9a-f]{6}$/i.test(color||'')
+ modsArt.classList.toggle('tinted',valid)
+ if(!valid)return
+ // Map source luminance into the chosen RGB while retaining alpha. Works
+ // with animated GIFs and every pose, without converting images to raster copies.
+ const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255)
+ const rows=rgb.map(v=>[.2126*v*1.22,.7152*v*1.22,.0722*v*1.22,0,0])
+ $('mascotTintMatrix').setAttribute('values',[...rows.flat(),0,0,0,1,0].join(' '))
+}
+function setModMascot(m){
+ modsMascot=m||null
+ applyMascotTint(m?.tint)
+ if(m){modsSlot.style.setProperty('--mascot-size',Math.max(64,Math.min(220,Number(m.size)||140))+'px');modsSlot.style.setProperty('--mascot-bounce',m.reaction==='bounce'?1:0);modsSlot.style.setProperty('--mascot-pulse',m.reaction==='pulse'||m.reaction==='bounce'?1:0)}
+ showModMascot();renderScene()
+}
+modsArt.onerror=()=>{modsSlot.hidden=true}
+
+let centerPackID='',sidePackID='',sceneBusy=false
+const scenePageInfo={
+ overview:{view:'mainView',label:'Обзор'},
+ sources:{view:'musicView',label:'Источники',rows:['Браузер','Приложения','Микшер Windows']},
+ settings:{view:'prefsView',label:'Настройки',rows:['Подключение','Запуск Pulse','Безопасность']},
+ appearance:{view:'appearance',label:'Оформление',rows:['Темы','Персонажи','Цвета']},
+ console:{view:'logView',label:'Консоль'}
+}
+const sideSlots=Object.keys(scenePageInfo).flatMap(p=>[p+'Left',p+'Right'])
+const sceneSlots=[...sideSlots,'center']
+function slotPage(slot){return slot==='center'?'overview':slot.replace(/(?:Left|Right)$/,'')}
+function hasScenePage(sc,p){return !!sc&&[p+'Left',p+'Right'].some(slot=>validSceneURI(sc[slot]))}
+function activeScenePage(){return Object.keys(scenePageInfo).find(p=>!$(scenePageInfo[p].view).hidden)||'overview'}
+const sceneDefs=$('mascotTintFilter').parentNode
+for(const slot of [...sceneSlots,...sceneSlots.map(x=>'preview-'+x)]){
+ const f=document.createElementNS('http://www.w3.org/2000/svg','filter');f.id='sceneTint-'+slot;f.setAttribute('color-interpolation-filters','sRGB')
+ const m=document.createElementNS('http://www.w3.org/2000/svg','feColorMatrix');m.id='sceneMatrix-'+slot;m.setAttribute('type','matrix');f.append(m);sceneDefs.append(f)
+}
+const validSceneURI=v=>/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v||'')
+const sceneDefaults={color:'',size:100,glow:4}
+function sceneSource(slot){return slot==='center'?modsMascot:modsSides}
+function scenePackFor(slot){return slot==='center'?centerPackID:sidePackID}
+function sceneStyle(slot){return {...sceneDefaults,...(sceneSource(slot)?.sceneSettings?.styles?.[slot]||{})}}
+function isSceneIcon(){return !!modsMascot?.scene&&(modsMascot?.sceneSettings?.centerMode||'icon')==='icon'}
+function sceneImage(img,slot,uri,style=sceneStyle(slot),preview=false,tint=sceneSource(slot)?.tint){
+ if(!validSceneURI(uri)){img.hidden=true;img.removeAttribute('src');return}
+ const st=style,color=st.color||tint||'',filterSlot=(preview?'preview-':'')+slot,valid=/^#[0-9a-f]{6}$/i.test(color)
+ img.hidden=false
+ if(img.getAttribute('src')!==uri)img.src=uri
+ img.style.setProperty('--scene-size',Math.max(50,Math.min(100,+st.size||100))+'%');img.style.setProperty('--scene-scale',Math.max(50,Math.min(100,+st.size||100))/100)
+ // Retain alpha and map luminance just like the existing per-mascot filter.
+ if(valid){
+  const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255)
+  $('sceneMatrix-'+filterSlot).setAttribute('values',[...rgb.flatMap(v=>[.2126*v*1.22,.7152*v*1.22,.0722*v*1.22,0,0]),0,0,0,1,0].join(' '))
+ }
+ img.style.setProperty('--scene-filter',valid?'url(#sceneTint-'+filterSlot+')':'brightness(1)')
+ img.style.setProperty('--scene-color',valid?color:'#C99DFF')
+ img.style.setProperty('--scene-glow',Math.max(0,Math.min(20,+st.glow||0))+'px')
+}
+function sceneMeasure(){document.body.style.setProperty('--scene-vw',document.documentElement.clientWidth+'px')}
+window.addEventListener('resize',sceneMeasure)
+function renderScene(){
+ sceneMeasure()
+ const sc=modsSides?.scene,pageKey=activeScenePage()
+ const enabled=!!sc,active=hasScenePage(sc,pageKey)
+ document.body.classList.toggle('scene-active',enabled)
+ document.body.classList.toggle('scene-page',active)
+ document.body.classList.toggle('scene-dense',['settings','appearance'].includes(pageKey))
+ document.body.dataset.scenePage=pageKey
+ for(const [id,slot] of [['sceneLeft',pageKey+'Left'],['sceneRight',pageKey+'Right']]){
+  const el=$(id),img=el.querySelector('img'),available=active&&validSceneURI(sc[slot]);el.hidden=!available
+  if(available)sceneImage(img,slot,sc[slot]);else{img.hidden=true;img.removeAttribute('src')}
+ }
+ const icon=isSceneIcon()
+ $('waveWrap').classList.toggle('scene-icon-mode',icon)
+ $('sceneCenter').hidden=!icon
+ if(icon){sceneImage($('sceneCenter'),'center',modsMascot.scene.center);$('waveWrap').hidden=false}
+ else $('sceneCenter').removeAttribute('src')
+ $('sceneModeQuick').hidden=!modsMascot?.scene
+ $('visualStyle').disabled=icon
+ put('sceneModeQuick',icon?'Визуализатор':'Значок')
+}
+let appearanceTab='themes',appearancePreview='overview',appearanceTheme='',appearanceMascot='',appearanceSideID='',appearanceThemeName='Стандартная тема',appearanceTintDraft=null
+const appearanceInfo={
+ themes:['Темы','Выбери стандартное оформление или установленные моды.'],
+ characters:['Персонажи','Включи персонажей с любой темой и настрой их для каждой вкладки.'],
+ icons:['Значки','Настрой центральный значок или верни визуализатор.'],
+ colors:['Цвета','Настрой палитру, фон, текст и скругления.'],
+ console:['Консоль','Отдельное оформление левого и правого персонажей в журнале.']
+}
+const appearanceSlots={characters:sideSlots.filter(s=>!s.startsWith('console')),icons:['center'],console:['consoleLeft','consoleRight']}
+function availableAppearanceSlots(tab){return (appearanceSlots[tab]||[]).filter(slot=>validSceneURI(sceneSource(slot)?.scene?.[slot]))}
+const apButtons=[...document.querySelectorAll('[data-ap-tab]')]
+function updateAppearanceLayout(){
+ const tab=appearanceTab,slots=availableAppearanceSlots(tab),scene=tab==='icons'?!!modsMascot?.scene:!!modsSides?.scene
+ $('appearance').dataset.appearanceTab=tab
+ for(const b of apButtons){const active=b.dataset.apTab===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1}
+ $('apPanel').setAttribute('aria-labelledby',apButtons.find(b=>b.dataset.apTab===tab).id)
+ put('apTitle',appearanceInfo[tab][0]);put('apDescription',appearanceInfo[tab][1])
+ $('apThemeSettings').hidden=tab!=='themes'
+ $('apCharacterSettings').hidden=tab!=='characters'
+ $('apSideSettings').hidden=tab!=='characters'
+ $('apIconPackSettings').hidden=tab!=='icons'
+ $('apSidePackField').hidden=!modsSides?.scene
+ $('palette').hidden=!['themes','colors'].includes(tab)||!!appearanceTheme
+ $('apPaletteNotice').hidden=tab!=='colors'||!appearanceTheme
+ $('sceneEditor').hidden=!(scene&&slots.length)
+ $('sceneConfig').hidden=!scene
+ $('apSceneEmpty').hidden=tab!=='console'||scene
+ $('apSlotField').hidden=tab==='icons'
+ $('apIconSettings').hidden=tab!=='icons'
+ put('sceneEditorTitle',tab==='icons'?'Центральный значок':tab==='console'?'Персонажи консоли':'Персонажи по бокам')
+ if(slots.length){
+  for(const o of $('sceneSlotChoice').options){o.hidden=o.disabled=!slots.includes(o.value)}
+  if(!slots.includes($('sceneSlotChoice').value))$('sceneSlotChoice').value=slots[0]
+  if(tab==='characters'||tab==='console'||tab==='icons')appearancePreview=slotPage($('sceneSlotChoice').value)
+ }
+ syncSceneControls()
+}
+function selectAppearanceTab(tab){
+ if(!appearanceInfo[tab])return
+ appearanceTab=tab;appearanceTintDraft=null
+ if(!mascotColorBusy)showMascotColor()
+ if(tab==='console')appearancePreview='console'
+ else if(tab==='characters'||tab==='icons')appearancePreview='overview'
+ put('sceneMessage','');put('apActionStatus','')
+ updateAppearanceLayout()
+}
+for(const b of apButtons){
+ b.onclick=()=>selectAppearanceTab(b.dataset.apTab)
+ b.onkeydown=e=>{
+  let n=apButtons.indexOf(b)
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(n+1)%apButtons.length
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(n-1+apButtons.length)%apButtons.length
+  else if(e.key==='Home')n=0
+  else if(e.key==='End')n=apButtons.length-1
+  else return
+  e.preventDefault();apButtons[n].click();apButtons[n].focus()
+ }
+}
+$('apGoCharacters').onclick=()=>selectAppearanceTab('characters')
+$('apOpenMods').onclick=()=>$('modsOpen').click()
+const previewButton=p=>$('apPreview'+p[0].toUpperCase()+p.slice(1))
+for(const key of Object.keys(scenePageInfo))previewButton(key).onclick=()=>{appearancePreview=key;renderAppearancePreview()}
+function renderAppearancePreview(){
+ const m=modsMascot,sc=modsSides?.scene,log=appearancePreview==='console',overview=appearancePreview==='overview',selected=$('sceneSlotChoice').value
+ const hasDraft=!!appearanceSlots[appearanceTab]&&!$('sceneEditor').hidden
+ const tintFor=(slot)=>appearanceTintDraft!==null&&$('mascotColorTarget').value===scenePackFor(slot)?appearanceTintDraft:sceneSource(slot)?.tint
+ for(const key of Object.keys(scenePageInfo))previewButton(key).setAttribute('aria-pressed',String(key===appearancePreview))
+ $('apPlayerDemo').hidden=!overview;$('apConsoleDemo').hidden=!log;$('apScreenDemo').hidden=log||overview
+ const demo=scenePageInfo[appearancePreview];if(demo.rows){put('apScreenTitle',demo.label);demo.rows.forEach((row,i)=>put('apScreenRow'+(i+1),row))}
+ const hasSides=hasScenePage(sc,appearancePreview)
+ $('apStage').classList.toggle('with-sides',hasSides);$('apLeftBox').hidden=$('apRightBox').hidden=!hasSides
+ function draw(img,slot,uri){
+  const st=hasDraft&&slot===selected?{color:$('sceneOriginal').checked?'':$('sceneColor').value,size:+$('sceneSize').value,glow:+$('sceneGlow').value}:sceneStyle(slot)
+  sceneImage(img,slot,uri,st,true,tintFor(slot))
+ }
+ if(hasSides){
+  const l=appearancePreview+'Left',r=appearancePreview+'Right'
+  draw($('apLeft'),l,sc[l]);draw($('apRight'),r,sc[r])
+ }else{$('apLeft').removeAttribute('src');$('apRight').removeAttribute('src')}
+ if(isSceneIcon())draw($('apCenter'),'center',m.scene.center)
+ else if(m&&!m.scene)sceneImage($('apCenter'),'center',m.idle,{color:tintFor('center')||'',size:100,glow:0},true,'')
+ else{$('apCenter').hidden=true;$('apCenter').removeAttribute('src')}
+ $('apDemoWave').hidden=!$('apCenter').hidden
+ const base=document.querySelector('#palette .preset[aria-pressed=true] .themeName')?.textContent||'Стандартная тема'
+ put('apPreviewLabel',appearanceTheme?appearanceThemeName:base)
+ put('apPreviewHint',hasSides?'Боковые персонажи видны, когда есть свободное место.':'Макет интерфейса с текущими цветами.')
+}
+function syncSideToggle(){
+ const b=$('apSidesToggle')
+ b.setAttribute('aria-checked',String(!!modsSides?.scene))
+ b.disabled=sceneBusy||!$('apSidePack').value||typeof window.chooseMod!=='function'
+}
+function syncSceneEditor(packs,selected){
+ const previousMascot=appearanceMascot,previousSide=appearanceSideID
+ appearanceTheme=selected?.theme||'';appearanceMascot=selected?.mascot||'';appearanceSideID=selected?.sideMascot||sidePackID;appearanceTintDraft=null
+ if(previousMascot!==appearanceMascot||previousSide!==appearanceSideID)$('apCommonColor').open=!(modsMascot?.scene||modsSides?.scene)
+ appearanceThemeName=appearanceTheme==='pulse-official-sides'?'Фирменная палитра Pulse':packs.find(p=>p.id===appearanceTheme)?.name||'Стандартная тема'
+ modChoices('apModTheme',packs,'theme',appearanceTheme)
+ modChoices('apMascotChoice',packs,'mascot',appearanceMascot)
+ const scenes=packs.filter(p=>p.mascot?.scene),sideSelect=$('apSidePack'),centerSelect=$('apIconPackChoice')
+ sideSelect.replaceChildren()
+ centerSelect.replaceChildren(new Option('Без отдельного значка',''))
+ for(const p of scenes){
+  const label=p.id==='pulse-official-sides'?'Официальный маскот Pulse':p.name
+  sideSelect.add(new Option(label,p.id));centerSelect.add(new Option(label,p.id))
+ }
+ sideSelect.value=scenes.some(p=>p.id===appearanceSideID)?appearanceSideID:scenes.some(p=>p.id==='pulse-official-sides')?'pulse-official-sides':scenes[0]?.id||''
+ centerSelect.value=modsMascot?.scene?appearanceMascot:''
+ syncSideToggle()
+ $('sceneCenterMode').value=isSceneIcon()?'icon':'visualizer'
+ updateAppearanceLayout()
+}
+async function changeAppearanceSelection(kind,id){
+ if(sceneBusy||modsBusy||!window.chooseMod)return
+ put('apActionStatus','')
+ await sceneAction(()=>window.chooseMod(kind,id),'Выбор сохранён')
+}
+$('apModTheme').onchange=e=>changeAppearanceSelection('theme',e.target.value)
+$('apMascotChoice').onchange=e=>changeAppearanceSelection('mascot',e.target.value)
+$('apIconPackChoice').onchange=e=>changeAppearanceSelection('mascot',e.target.value)
+$('apSidesToggle').onclick=()=>{
+ const enabled=!!modsSides?.scene,id=enabled?'':$('apSidePack').value
+ if(!enabled&&!id)return
+ sceneAction(()=>window.chooseMod('sides',id),enabled?'Боковые персонажи выключены':'Боковые персонажи включены')
+}
+$('apSidePack').onchange=e=>changeAppearanceSelection('sides',e.target.value)
+$('apBaseTheme').onclick=()=>changeAppearanceSelection('theme','')
+function sceneLabels(){put('sceneSizeValue',$('sceneSize').value+'%');put('sceneGlowValue',$('sceneGlow').value);renderAppearancePreview()}
+function syncSceneControls(){
+ const slot=$('sceneSlotChoice').value,st=sceneStyle(slot)
+ $('sceneColor').value=(st.color||sceneSource(slot)?.tint||'#c99dff').toLowerCase()
+ $('sceneOriginal').checked=!st.color;$('sceneColor').disabled=!st.color
+ $('sceneSize').value=st.size;$('sceneGlow').value=st.glow;sceneLabels()
+}
+$('sceneSlotChoice').onchange=()=>{put('sceneMessage','');appearancePreview=slotPage($('sceneSlotChoice').value);syncSceneControls()}
+$('sceneOriginal').onchange=()=>{$('sceneColor').disabled=$('sceneOriginal').checked;renderAppearancePreview()}
+$('sceneColor').oninput=renderAppearancePreview
+$('sceneSize').oninput=$('sceneGlow').oninput=sceneLabels
+async function sceneAction(fn,success){
+ if(sceneBusy||modsBusy||mascotColorBusy)return;sceneBusy=true
+ const controls=[...$('sceneEditor').querySelectorAll('button,select,input'),$('sceneModeQuick'),$('apSidesToggle'),$('apSidePack'),$('apIconPackChoice'),$('apModTheme'),$('apMascotChoice'),$('apBaseTheme'),...apButtons]
+ controls.forEach(x=>x.disabled=true)
+ try{const e=await fn();await reloadMods();put('sceneMessage',e||success||'')}
+ catch{put('sceneMessage','Не удалось сохранить оформление')}
+ finally{
+  sceneBusy=false;controls.forEach(x=>x.disabled=false)
+  syncSideToggle();syncSceneControls()
+ }
+}
+$('sceneSave').onclick=()=>sceneAction(()=>window.changeSceneStyle(scenePackFor($('sceneSlotChoice').value),$('sceneSlotChoice').value,$('sceneOriginal').checked?'':$('sceneColor').value,+$('sceneSize').value,+$('sceneGlow').value,false),'Параметры сохранены')
+$('sceneReset').onclick=()=>sceneAction(()=>window.changeSceneStyle(scenePackFor($('sceneSlotChoice').value),$('sceneSlotChoice').value,'',100,4,true),'Позиция сброшена')
+$('sceneCenterMode').onchange=()=>sceneAction(()=>window.changeSceneCenter(centerPackID,$('sceneCenterMode').value),'')
+$('sceneModeQuick').onclick=()=>sceneAction(()=>window.changeSceneCenter(centerPackID,isSceneIcon()?'visualizer':'icon'),'')
+$('sceneUpload').onclick=()=>$('sceneFile').click()
+$('sceneIconReset').onclick=()=>sceneAction(()=>window.changeSceneIcon(centerPackID,''),'Исходный значок восстановлен')
+async function sceneUpload64(file){
+ // SVG is never installed or executed; use the browser's inert image decoder and
+ // store only a bounded raster PNG. No raw SVG DOM or scripts are inserted.
+ if(!file||file.size>5*1024*1024)throw Error('Файл больше 5 МБ')
+ if(file.type!=='image/svg+xml'&&!/\.svg$/i.test(file.name))return file64(file,5*1024*1024)
+ const uri='data:image/svg+xml;base64,'+await file64(file,5*1024*1024),img=new Image()
+ await new Promise((ok,bad)=>{img.onload=ok;img.onerror=bad;img.src=uri})
+ if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth>4096||img.naturalHeight>4096)throw Error('Неверный размер SVG')
+ const size=Math.min(1,512/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas')
+ c.width=Math.max(1,Math.round(img.naturalWidth*size));c.height=Math.max(1,Math.round(img.naturalHeight*size))
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/png').split(',')[1]
+}
+$('sceneFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)sceneAction(async()=>window.changeSceneIcon(centerPackID,await sceneUpload64(f)),'Значок сохранён')}
+
+function modChoices(id,packs,type,current){
+ const sel=$(id);sel.replaceChildren(new Option(type==='theme'?'Стандартная тема':'Без персонажа',''))
+ for(const pack of packs.filter(p=>p[type]))sel.add(new Option(type==='theme'&&pack.id==='pulse-official-sides'?'Pulse · фирменная палитра':pack.name,pack.id))
+ sel.value=current||''
+}
+let mascotColorCache={},mascotColorSelected='',mascotColorBusy=false
+function showMascotColor(){
+ const id=$('mascotColorTarget').value,original=mascotColorCache[id]||''
+ const value=/^#[0-9a-f]{6}$/i.test(original)?original.toUpperCase():'#C99DFF'
+ $('mascotColorPicker').value=value.toLowerCase();$('mascotColorHex').value=value
+ const available=!!id&&typeof window.setMascotColor==='function'&&!mascotColorBusy
+ $('mascotColorPicker').disabled=$('mascotColorHex').disabled=$('mascotColorSave').disabled=!available
+ $('mascotColorReset').disabled=!available||!original
+ put('mascotColorState',id?(original?'Сохранён оттенок: '+original:'Исходные цвета'):'Установи персонажа в «Моды».')
+}
+function syncMascotColors(packs,selected){
+ const sel=$('mascotColorTarget'),old=sel.value||mascotColorSelected
+ mascotColorCache=selected?.mascotColors||{}
+ const list=packs.filter(p=>p.mascot)
+ sel.replaceChildren(new Option('Выбери персонажа',''))
+ for(const p of list)sel.add(new Option(p.name,p.id))
+ sel.disabled=!list.length||mascotColorBusy
+ sel.value=list.some(p=>p.id===old)?old:list.some(p=>p.id===selected?.mascot)?selected.mascot:list[0]?.id||''
+ mascotColorSelected=sel.value
+ showMascotColor()
+}
+$('mascotColorTarget').onchange=()=>{mascotColorSelected=$('mascotColorTarget').value;put('mascotColorMessage','');appearanceTintDraft=null;showMascotColor();renderAppearancePreview()}
+$('mascotColorPicker').oninput=()=>{$('mascotColorHex').value=$('mascotColorPicker').value.toUpperCase();if([appearanceMascot,sidePackID].includes($('mascotColorTarget').value)){appearanceTintDraft=$('mascotColorPicker').value;renderAppearancePreview()}}
+$('mascotColorHex').oninput=()=>{const c=$('mascotColorHex').value.trim();if(/^#[0-9a-f]{6}$/i.test(c)){$('mascotColorPicker').value=c.toLowerCase();if([appearanceMascot,sidePackID].includes($('mascotColorTarget').value)){appearanceTintDraft=c;renderAppearancePreview()}}}
+async function saveMascotTint(reset){
+ const id=$('mascotColorTarget').value,c=reset?'':$('mascotColorHex').value.trim().toUpperCase()
+ if(!id||mascotColorBusy||!window.setMascotColor)return
+ if(!reset&&!/^#[0-9A-F]{6}$/.test(c)){put('mascotColorMessage','Нужен цвет в формате #RRGGBB');return}
+ mascotColorBusy=true;$('mascotColorTarget').disabled=true;showMascotColor()
+ try{const err=await window.setMascotColor(id,c);await reloadMods();put('mascotColorMessage',err||(reset?'Исходный цвет восстановлен':'Цвет персонажа сохранён'))}
+ catch(e){put('mascotColorMessage','Не удалось сохранить цвет')}
+ finally{mascotColorBusy=false;$('mascotColorTarget').disabled=$('mascotColorTarget').options.length<=1;showMascotColor()}
+}
+$('mascotColorSave').onclick=()=>saveMascotTint(false)
+$('mascotColorReset').onclick=()=>saveMascotTint(true)
+async function reloadMods(){
+ if(!window.readMods){put('modsFeedback','Менеджер модов доступен в версии Pulse Mods.');return}
+ const s=await window.readMods();const packs=s.packs||[]
+ modChoices('modsMascot',packs,'mascot',s.selected?.mascot);modChoices('modsPalette',packs,'theme',s.selected?.theme)
+ centerPackID=s.selected?.mascot||''
+ // Older selection responses are supported only for migration; the new bridge sends explicit sides state.
+ modsSides=s.selected?.sidesEnabled===undefined?(s.mascot?.scene?s.mascot:null):(s.sides||null)
+ sidePackID=modsSides?(s.selected?.sideMascot||centerPackID):''
+ setModMascot(s.mascot);applyModTheme(s.theme);syncMascotColors(packs,s.selected);syncSceneEditor(packs,s.selected)
+ const list=$('modsList');list.replaceChildren()
+ if(!packs.length){const el=document.createElement('div');el.className='mod-pack sub';el.textContent='Пока нет модов. Импортируй ZIP или свою картинку.';list.append(el)}
+ for(const p of packs){const row=document.createElement('div');row.className='mod-pack';const title=document.createElement('b');title.textContent=p.name+' · '+p.version;const details=document.createElement('small');details.textContent=[p.mascot?'Персонаж':'',p.theme?'Тема':'',p.author,p.id].filter(Boolean).join(' · ');row.append(title,details);if(p.description){const d=document.createElement('small');d.textContent=p.description;row.append(d)}list.append(row)}
+ put('modsWarnings',(s.warnings||[]).join('\n'))
+}
+async function modAction(operation,success){
+ if(modsBusy)return;modsBusy=true;const controls=[...modsDialog.querySelectorAll('button:not(#modsClose),select')];controls.forEach(x=>x.disabled=true)
+ try{const error=await operation();await reloadMods();put('modsFeedback',error||success||'')}
+ catch(e){put('modsFeedback','Операция не выполнена: '+String(e.message||e))}
+ finally{modsBusy=false;controls.forEach(x=>x.disabled=false)}
+}
+function file64(file,max){return new Promise((resolve,reject)=>{if(!file||file.size>max){reject(new Error('Файл слишком большой'));return}const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]||'');reader.onerror=()=>reject(new Error('Не удалось открыть файл'));reader.readAsDataURL(file)})}
+$('modsOpen').onclick=()=>{modsDialog.showModal();modAction(async()=>'', '')}
+$('modsClose').onclick=()=>modsDialog.close()
+$('modsReload').onclick=()=>modAction(async()=>'', 'Список обновлён')
+$('modsOff').onclick=()=>modAction(()=>window.chooseMod('all',''),'Все моды отключены')
+$('modsMascot').onchange=e=>modAction(()=>window.chooseMod('mascot',e.target.value),'Персонаж сохранён')
+$('modsPalette').onchange=e=>modAction(()=>window.chooseMod('theme',e.target.value),'Тема сохранена')
+$('modsFolder').onclick=()=>modAction(async()=>await window.openModsFolder()?'':'Не удалось открыть папку','Папка модов открыта')
+$('modsImport').onclick=()=>$('modsZipFile').click()
+$('modsImage').onclick=()=>$('modsImageFile').click()
+$('modsZipFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)modAction(async()=>window.importModZip(await file64(f,20*1024*1024)),'Мод установлен. Выбери его выше.')}
+$('modsImageFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)modAction(async()=>window.importMascot($('modsName').value,await file64(f,5*1024*1024)),'Персонаж установлен и включён')}
+modAction(async()=>'', '')
+
+let master=false,modeBusy=false,motion=true,live=false,lastTrackKey='',levelBusy=false
+const wave=$('wave'),ctx=wave.getContext('2d'),historyPeaks=new Float32Array(84)
+let hit=0,peak=0,lastPaint=0,lastSample=-1e4,frame=0
+function renderMode(value){
+ master=!!value
+ document.body.classList.toggle('easy',!master)
+ $('easyMode').setAttribute('aria-pressed',String(!master))
+ $('masterMode').setAttribute('aria-pressed',String(master))
+ if(!master&&!$('mainTab').classList.contains('current')&&$('logView').hidden)page($('mainTab'))
+}
+async function setMode(value){
+ if(modeBusy||master===value)return
+ modeBusy=true
+ try{
+  const err=await window.settings('masterMode')
+  renderMode((await window.snapshot()).options.MasterMode)
+  if(err)put('note',err)
+ }finally{modeBusy=false}
+}
+$('easyMode').onclick=()=>setMode(false)
+$('masterMode').onclick=()=>setMode(true)
+$('motion').onclick=()=>flip('motionOff')
+const styles=['bars','silk','ribbon','dots','graph','speaker']
+let visualStyle='bars',savingStyle=false
+const recent=[]
+function displayStyle(id){
+ visualStyle=styles.includes(id)?id:'bars'
+ $('waveWrap').dataset.style=visualStyle
+ $('visualStyle').value=visualStyle
+}
+$('visualStyle').onchange=async e=>{
+ const value=e.target.value
+ savingStyle=true;e.target.disabled=true
+ displayStyle(value)
+ try{
+  const err=await window.setVisualStyle(value)
+  if(err)put('note',err)
+ }catch{put('note','Не удалось сохранить вид визуализации')}
+ finally{savingStyle=false;e.target.disabled=false}
+}
+function drawSpeaker(w,h,color){
+ const r=Math.min(w,h)*.365,amp=Math.min(1,peak*.2+hit*.62+bassEnergy*.43)
+ ctx.translate(w/2,h/2)
+ function disc(radius,fill){
+  ctx.fillStyle=fill;ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill()
+ }
+ const halo=ctx.createRadialGradient(0,0,r*.78,0,0,r*1.35)
+ halo.addColorStop(0,color);halo.addColorStop(1,'transparent')
+ ctx.globalAlpha=.24+amp*.62;disc(r*1.35,halo)
+ ctx.lineWidth=2
+ for(let j=0;j<100;j++){
+  const a=j*Math.PI/50,v=historyPeaks[Math.min(j,100-j)]
+  const b=r*(1.05+.15*v+.115*hit+.04*bassEnergy)
+  ctx.globalAlpha=Math.min(1,.32+.43*v+.25*hit);ctx.beginPath();ctx.moveTo(Math.cos(a)*r*1.035,Math.sin(a)*r*1.035);ctx.lineTo(Math.cos(a)*b,Math.sin(a)*b);ctx.stroke()
+ }
+ ctx.globalAlpha=1;disc(r,'#0d0e16');disc(r*.956,color);disc(r*.919,'#191a25')
+ const cone=ctx.createRadialGradient(0,0,0,0,0,r*.9)
+ for(const [s,c] of [[0,'#03040a'],[.42,'#0b0c13'],[.76,'#3b3d4d'],[.8,'#0d0e17'],[.91,'#424554'],[1,'#0d0e17']])cone.addColorStop(s,c)
+ disc(r*.9,cone)
+ const cap=r*(.33+.108*amp)
+ ctx.shadowBlur=6+amp*15;ctx.shadowColor=color;disc(cap,color);ctx.shadowBlur=0
+ const dome=ctx.createRadialGradient(-cap*.38,-cap*.52,0,0,0,cap)
+ dome.addColorStop(0,'#55586b');dome.addColorStop(1,'#10111a');disc(cap*.9,dome)
+}
+let phase=0
+function drawRhythm(w,h,now,color){
+ const tau=2*Math.PI,b=bassEnergy,k=hit,drive=Math.min(1,.22*peak+.48*b+.56*k)
+ const cyan='#43dbd2',pink='#ee7cb6'
+ const line=(x,y,x2,y2)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()}
+ const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
+ ctx.translate(w/2,h/2)
+ function glow(radius,tint,opacity){
+  const g=ctx.createRadialGradient(0,0,0,0,0,radius)
+  g.addColorStop(0,tint);g.addColorStop(1,'transparent')
+  ctx.globalAlpha=opacity;ctx.fillStyle=g;circle(0,0,radius)
+ }
+ glow(h*(.55+drive*.44),color,.12+.25*drive)
+ if(visualStyle==='bars'){
+  // Radial trails move only when energy reaches the analyser.
+  for(let i=1;i<=180;i++){
+   const a=i*2.39996,u=(i*.618034+phase*.18*(1+i%4))%1
+   const radius= .11+b*.048+u*u*.62
+   const x=Math.cos(a)*w*.82,y=Math.sin(a)*h*.88
+   const end=radius+.006+u*(.012+.087*k)
+   ctx.strokeStyle=i%6===0?cyan:color;ctx.lineWidth=.6+1.6*u
+   ctx.globalAlpha=(.28+.72*u)*(.4+.6*drive)
+   line(x*radius,y*radius,x*end,y*end)
+  }
+  ctx.globalAlpha=1;ctx.fillStyle=color
+  circle(0,0,h*(.075+.05*b+.06*k))
+  ctx.fillStyle='#fff';circle(0,0,h*(.03+.04*k))
+ }else if(visualStyle==='silk'){
+  for(let j=0;j<3;j++){
+   const tint=[cyan,pink,color][j]
+   const gradient=ctx.createLinearGradient(0,-h*.5,0,h*.5)
+   gradient.addColorStop(0,'transparent');gradient.addColorStop(.58,tint);gradient.addColorStop(1,'transparent')
+   ctx.strokeStyle=gradient;ctx.lineWidth=1.6
+   for(let x=0;x<w;x+=2){
+    const u=x/w,t=u*tau
+    const y=h*(.12*Math.sin(t*1.6+phase+j)+.08*Math.cos(t*2.8-phase*.8+j))
+    const height=h*(.12+.32*b+.19*k+.12*historyPeaks[Math.floor(65*u)])*(.7+.3*Math.cos(t*4+phase+j))
+    ctx.globalAlpha=.25+.2*Math.cos(t*3+phase+j)
+    line(x-w/2,y-height,x-w/2,y+height*.35)
+   }
+  }
+ }else if(visualStyle==='ribbon'){
+  ctx.scale(1.7,1)
+  for(let j=0;j<20;j++){
+   const t=(j/20+phase*.13)%1,r=h*(.055+t*t*.84)*(.88+.24*b+.16*k)
+   ctx.rotate(.077+.035*Math.sin(phase))
+   ctx.strokeStyle=j%4?color:cyan
+   ctx.lineWidth=.65+t*2+k;ctx.globalAlpha=.1+.84*t
+   ctx.beginPath()
+   for(let n=0;n<6;n++){const a=n*tau/6+phase*.17;ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}
+   ctx.closePath();ctx.stroke()
+  }
+ }else if(visualStyle==='dots'){
+  const r=Math.min(w*.21,h*.72)*(1+.12*b+.13*k)
+  for(let j=0;j<6;j++){
+   ctx.save();ctx.rotate((j-2.5)*.24+.12*Math.sin(phase))
+   ctx.strokeStyle=ctx.fillStyle=[cyan,color,pink][j%3]
+   ctx.globalAlpha=.55;ctx.lineWidth=1.1+k
+   const ry=r*(.12+.025*j+.04*b)
+   ctx.beginPath();ctx.ellipse(0,0,r,ry,0,0,tau);ctx.stroke()
+   const a=phase*(1+j*.12)+j*2
+   ctx.globalAlpha=1;circle(r*Math.cos(a),ry*Math.sin(a),2.6+drive*3)
+   ctx.restore()
+  }
+  ctx.fillStyle=color;ctx.globalAlpha=1;circle(0,0,h*(.065+.055*b+.052*k))
+ }else{
+  ctx.translate(-w/2,-h/2)
+  const base=h*(bassReady?.55:.88),span=w-16
+  ctx.globalAlpha=.24;ctx.lineWidth=1;line(8,base,w-8,base)
+  for(const [stamp,level,low,attack] of recent){
+   const x=8+span*(1-(now-stamp)/10000)
+   if(x<8)continue
+   ctx.strokeStyle=color;ctx.lineWidth=2;ctx.globalAlpha=.64
+   line(x,base,x,base-level*h*(bassReady?.39:.73))
+   if(!bassReady)continue
+   ctx.strokeStyle=cyan;ctx.globalAlpha=.82;line(x,base+3,x,base+3+low*h*.33)
+   if(attack){ctx.fillStyle=pink;ctx.globalAlpha=1;circle(x,base,2+attack*1.8)}
+  }
+  ctx.globalAlpha=1;ctx.fillStyle=color;circle(w-8,base,3+k*4)
+  ctx.font='11px Segoe UI';ctx.fillText('СИГНАЛ   /   10 с',8,13)
+  ctx.fillStyle=cyan;if(bassReady)ctx.fillText('БАС    •    УДАРЫ',8,h-3)
+ }
+}
+function clearWave(){
+ recent.length=0;phase=0
+ historyPeaks.fill(0);hit=peak=bassEnergy=0; bassState(false)
+ ctx.clearRect(0,0,wave.width,wave.height)
+ $('now').style.setProperty('--beat',0);if(modsBeat){modsBeat=false;showModMascot()}
+ cancelAnimationFrame(frame);frame=0
+}
+function animateOK(){return motion&&(live||reactionMode==="system")&&!document.hidden&&!$('now').hidden&&!reduced.matches}
+function refreshMotion(){
+ $('waveWrap').hidden=!isSceneIcon()&&(!motion||reduced.matches)
+ $('motion').setAttribute('aria-pressed',String(motion&&!reduced.matches))
+ $('motion').disabled=reduced.matches
+ put('motion',reduced.matches?'Анимация отключена в системе':motion?'Анимация вкл.':'Анимация выкл.')
+ if(!animateOK()){clearWave();return}
+ if(!frame)frame=requestAnimationFrame(drawPulse)
+}
+let reactionMode='player',bassReady=false,bassEnergy=0,modeRevision=0
+$('musicBrowser').onclick=async()=>{
+ try{put('browserNote',await window.openPlayer($('serviceChoice').value))}
+ catch(e){put('browserNote','Не удалось открыть браузер');console.error(e)}
+}
+function bassState(on,force=false){
+ if(!force&&bassReady===on)return
+ bassReady=on
+ put('bassInfo',reactionMode==='system'?'Все приложения · даже без трека':reactionMode==='player'?'Громкость выбранного плеера':on?'Системный звук · бас и удары':'Анализ звука Windows без записи · ожидание')
+}
+$('reaction').onchange=e=>{
+ reactionMode=e.target.value
+ modeRevision++
+ clearWave();bassState(false,true);refreshMotion()
+}
+function sampleLevel(now){
+ if(levelBusy||now-lastSample<14)return
+ levelBusy=true;lastSample=now
+ const track=lastTrackKey,revision=modeRevision
+ window.readPulseLevel(reactionMode).then(data=>{
+  if(!animateOK()||track!==lastTrackKey||revision!==modeRevision)return
+  bassState(reactionMode==="beat"&&data?.[2]===1)
+  const value=Array.isArray(data)?data[0]:data
+  const loud=Math.sqrt(Math.max(0,Math.min(1,Number(value)||0)))
+  const bass=bassReady?Math.min(1,data[1]||0):0
+  const attack=bassReady?(Number(data[3])||0):0
+  if(attack>0)hit=Math.max(hit,attack)
+  recent.push([performance.now(),bassReady?loud*loud:Math.max(loud,peak*.88)**2,bass,attack])
+  while(recent.length&&performance.now()-recent[0][0]>10000)recent.shift()
+  if(bassReady){
+   bassEnergy=Math.max(bass,bassEnergy*.62)
+   const p=Math.min(1,.24*loud+.82*bass)
+   peak=p>peak?p:peak*.55+p*.45
+  }else{
+   // The mixer polls every 25 ms. Smooth the gaps without inventing beats.
+   peak=Math.max(loud,peak*.88)
+   if(peak<.004)peak=0
+   bassEnergy=peak
+   hit=0
+  }
+  historyPeaks.copyWithin(1,0);historyPeaks[0]=peak
+ }).catch(()=>{clearWave()}).finally(()=>levelBusy=false)
+}
+function drawPulse(now){
+ if(!animateOK()){clearWave();return}
+ frame=requestAnimationFrame(drawPulse)
+ if(now-lastPaint<15)return
+ const dt=Math.min(100,now-lastPaint);lastPaint=now
+ sampleLevel(now)
+ hit*=Math.exp(-dt/118)
+ phase+=dt*.001*(peak*.5+bassEnergy*1.3+hit*3.1)
+ const width=wave.clientWidth,height=wave.clientHeight,dpr=Math.min(devicePixelRatio,2)
+ if(!width||!height)return
+ if(wave.width!==Math.round(width*dpr)||wave.height!==Math.round(height*dpr)){
+  wave.width=Math.round(width*dpr);wave.height=Math.round(height*dpr)
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height)
+ const color=getComputedStyle(wave).color
+ ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineCap='round'
+ ctx.save();ctx.globalAlpha=1;ctx.fillStyle=color
+ if(!isSceneIcon()){if(visualStyle==='speaker')drawSpeaker(width,height,color)
+ else drawRhythm(width,height,now,color)}
+ ctx.restore()
+ const modEnergy=Math.min(1,hit+bassEnergy*.48);$('now').style.setProperty('--beat',modEnergy.toFixed(3));const flash=!!modsMascot?.beat&&modEnergy>.50;if(flash!==modsBeat){modsBeat=flash;showModMascot()}
+}
+function syncVisual(s,t){
+ if(!modeBusy)renderMode(s.options.MasterMode)
+ if(!savingStyle)displayStyle(s.options.VisualStyle)
+ motion=!s.options.MotionOff
+ const key=JSON.stringify([t.title,t.artist,t.player,t.mediaID])
+ if(key!==lastTrackKey){if(reactionMode!=='system')clearWave();lastTrackKey=key}
+ live=(!!t.title&&!s.idle&&!t.card&&(!s.browserBackground||s.options.BackgroundReaction))||!!s.backgroundSound
+ const nextModMode=live?'playing':t.title&&!t.card?'paused':'idle';if(nextModMode!==modsMode){modsMode=nextModMode;showModMascot()}
+ $('backgroundTools').hidden=s.options.Mode!=='browser'
+ $('enableInput').hidden=!(s.options.Mode==='windows'&&!s.systemOn||s.options.Mode==='browser'&&!s.browserOn)
+ $('pairBox').classList.toggle('needed',s.options.Mode==='browser')
+ $('strictNote').hidden=!(s.options.NoWarnings&&s.options.ConfirmedOnly)
+ $('quickAuto').setAttribute('aria-checked',String(!!s.options.NoWarnings))
+ $('easySource').textContent=({windows:'Карточка Windows',browser:'Расширение браузера',app:s.options.Target})[s.options.Mode]||'Карточка Windows'
+ put('easyState',!s.id?'Подключи Discord, чтобы показать трек в профиле':s.paused?'Показ в Discord выключен':!s.linked?s.status:s.localOnly?(s.reason||'Только в Pulse'):s.accepted===t.title&&t.title?'Discord принял активность':'Discord подключён')
+ refreshMotion()
+}
+$('enableInput').onclick=async()=>{await window.switchSource($('method').value==='browser'?'browser':'system');update()}
+$('quickAuto').onclick=()=>flip('warnings')
+$('quickVideoFilter').onclick=$('videoFilterBeta').onclick=()=>flip('videoFilterBeta')
+$('quickTitleCheck').onclick=$('titleCheckBeta').onclick=()=>flip('titleCheckBeta')
+$('quickSongQuestion').onclick=$('songQuestionBeta').onclick=()=>flip('songQuestionBeta')
+$('quickMelody').onclick=$('melodyBeta').onclick=()=>flip('melodyBeta')
+$('melodyConnect').onclick=async()=>{
+ const token=$('melodyKey').value.trim();if(!token){put('melodyMessage','Введи API-ключ AudD');return}
+ const message=await window.melodyOnline(token);$('melodyKey').value='';put('melodyMessage',message);update()
+}
+$('melodyDisconnect').onclick=async()=>{put('melodyMessage',await window.melodyOnline(''));update()}
+$('melodyPortal').onclick=()=>window.melodyPortal()
+$('clearMelody').onclick=async()=>{put('melodyMessage',await window.clearMelody());update()}
+
+document.addEventListener('visibilitychange',refreshMotion)
+reduced.addEventListener('change',refreshMotion)
+
 let first=true
+const slider=$('progress'), transportButtons=[...document.querySelectorAll('#transport button')]
+let controlKey='',dragKey=null,waiting=false,busy=false,settle=0
+function lockControls(){
+ slider.disabled=!controlKey||waiting||busy
+ for(const button of transportButtons)button.disabled=slider.disabled
+}
+async function control(action,position=0,key=controlKey){
+ if(!key||key!==controlKey||waiting||busy)return
+ waiting=true
+ lockControls()
+ try{
+  const err=await window.sendTransport(key,action,position)
+  if(err)put('transportMsg',err)
+  else {busy=true;settle=Date.now()+1400;put('transportMsg','Отправлено плееру…')}
+ }catch(e){put('transportMsg','Ошибка управления плеером');console.error(e)}
+ finally{waiting=false;lockControls()}
+}
+for(const button of transportButtons)button.onclick=()=>control(button.dataset.command)
+slider.onpointerdown=()=>{dragKey=controlKey}
+slider.oninput=()=>{if(dragKey===null)dragKey=controlKey;put('elapsed',timecode(+slider.value))}
+slider.onchange=()=>{
+ const id=dragKey??controlKey
+ dragKey=null
+ control('seek',+slider.value,id)
+}
+slider.onpointercancel=slider.onblur=()=>{dragKey=null}
+slider.onpointerup=()=>setTimeout(()=>{dragKey=null},0)
+function renderTransport(s,t,r){
+ const key=s.transport||''
+ if(key!==controlKey){settle=0;if(dragKey!==null)dragKey=''}
+ controlKey=key
+ busy=!!s.controlling
+ $('transport').hidden=!t.title||!!t.card
+ lockControls()
+ put('transportMsg',s.controlNotice||(busy?'Плеер выполняет команду…':!key?'Управление через Windows недоступно для этого трека':''))
+ if(!$('timeline').hidden&&dragKey===null){
+  slider.max=t.duration
+  if(!busy&&Date.now()>=settle)slider.value=Math.max(0,Math.min(r.position||0,t.duration))
+  put('elapsed',timecode(+slider.value))
+  put('duration',timecode(t.duration))
+ }
+}
 const timecode=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')
 const syncTheme=paletteUI($('palette'),(i,c)=>window.saveAppearance(i,c))
 let shownID='',pendingSource=false
 function timerTools(id,getID){
  const box=$(id)
- box.innerHTML='<small>Игнорировать</small><button data-m="30">30 мин</button><button data-m="60">60 мин</button><input type="number" step="1" min="1" max="525600" aria-label="Своё время в минутах" placeholder="Минуты"><button data-m="0">Задать</button>'
+ box.innerHTML='<small>Игнорировать</small><button data-m="30">30 мин</button><button data-m="60">60 мин</button><input type="number" step="1" min="1" max="525600" aria-label="Своё время в минутах" placeholder="Минуты"><button data-m="0">Задать</button><button data-m="-1">До отмены</button>'
  for(const btn of box.querySelectorAll('button'))btn.onclick=async()=>{
  const minutes=Number(btn.dataset.m)||Number(box.querySelector('input').value)
- if(!Number.isInteger(minutes)||minutes<1||minutes>525600){put('note','Укажи целое число минут от 1 до 525600');return}
+ if(!Number.isInteger(minutes)||(minutes!==-1&&minutes<1)||minutes>525600){put('note','Укажи целое число минут от 1 до 525600');return}
  const e=await window.ignoreTrack(getID(),minutes)
- put('note',e||'Трек скрыт на '+minutes+' мин. Отменить можно в «Источниках».')
+ put('note',e||(minutes===-1?'Трек скрыт до отмены.':'Трек скрыт на '+minutes+' мин. Отменить можно в «Источниках».'))
  update()
  }
 }
@@ -273,6 +1400,7 @@ function updateMode(s){
  }
  if(!pendingSource)device.value=s.options.Target||''
  $('beta').setAttribute('aria-checked',String(!!s.options.Beta))
+ for(const [ids,v] of [[['quickVideoFilter','videoFilterBeta'],s.options.VideoFilterBeta],[['quickTitleCheck','titleCheckBeta'],s.options.TitleCheckBeta],[['quickSongQuestion','songQuestionBeta'],s.options.SongQuestionBeta],[['quickMelody','melodyBeta'],s.options.MelodyBeta]])for(const id of ids)$(id).setAttribute('aria-checked',String(!!v))
  shownID=s.displayID||''
  $('ignoreNow').hidden=$('now').hidden||!shownID
  const items=s.options.Skips||[],list=$('ignored')
@@ -282,7 +1410,7 @@ function updateMode(s){
  for(const item of items){
  const row=document.createElement('div');row.className='row'
  const d=document.createElement('div');d.className='grow';d.textContent=item.Label
- const info=document.createElement('small');info.className='sub';info.textContent='Скрыт до '+new Date(item.Until*1000).toLocaleString('ru-RU')
+ const info=document.createElement('small');info.className='sub';info.textContent=item.Until===-1?'До отмены':'Скрыт до '+new Date(item.Until*1000).toLocaleString('ru-RU')
  const btn=document.createElement('button');btn.textContent='Вернуть'
  btn.onclick=async()=>{put('note',await window.cancelSkip(item.ID));update()}
  d.append(info);row.append(d,btn);list.append(row)
@@ -291,45 +1419,95 @@ function updateMode(s){
 const pages=[...document.querySelectorAll('nav button')]
 function page(btn){
  for(const b of pages){$(b.dataset.page).hidden=b!==btn;b.classList.toggle('current',b===btn)}
- put('pageName',btn.textContent)
- $('now').hidden=['prefsView','logView'].includes(btn.dataset.page)
+ put('pageName',btn.textContent);put('quickConsole',btn.id==='logTab'?'К треку':'Консоль')
+ $('now').hidden=['prefsView','logView','appearance'].includes(btn.dataset.page)
  $('chooseSource').hidden=!['mainView','musicView'].includes(btn.dataset.page)
  $('ignoreNow').hidden=$('now').hidden||!shownID
+ $('musicTools').hidden=$('visualTools').hidden=$('now').hidden;refreshMotion()
  put('note','')
+ renderScene()
+ if(btn.id==='themeTab')renderAppearancePreview()
  if(btn.id==='logTab')renderLog(true)
  if(btn.id==='prefsTab')bootState()
  window.scrollTo(0,0)
 }
-let revision=-1,lines=[],frozen=false
-const logRow=x=>{
+let revision=-1,lines=[],frozen=false,advanced=false,logBusy=false,logPage=0,reading=false
+const tips={'Discord':'Проверь, открыт ли Discord и верно ли указан Application ID.','Windows':'Проверь системную карточку Windows и дождись повторного подключения.','PowerShell':'Проверь доступ к медиасеансам Windows. Подробности есть в расширенном режиме.','Расширение':'Проверь подключение расширения и разрешение вкладки.','Микшер':'Проверь выбранное устройство вывода звука.'}
+function consoleMode(on){
+ advanced=!!on
+ $('logLight').setAttribute('aria-pressed',String(!advanced))
+ $('logAdvanced').setAttribute('aria-pressed',String(advanced))
+ $('sourceFilter').hidden=!advanced
+ $('traceChoice').hidden=!advanced
+ $('level').options[0].textContent=advanced?'Все события':'Ошибки и предупреждения'
+ for(const opt of $('level').options)if(['INFO','OK','TRACE'].includes(opt.value))opt.hidden=!advanced
+ if(!advanced&&['INFO','OK','TRACE'].includes($('level').value))$('level').value='all'
+ $('modeHint').textContent=advanced?'Подробные события и технические данные':'Ошибки и предупреждения с подсказками'
+ logPage=0;renderLog(true)
+}
+async function setConsoleMode(on){
+ if(logBusy||on===advanced)return
+ logBusy=true
+ try{
+  const e=await window.settings('advancedLog')
+  consoleMode((await window.snapshot()).options.AdvancedLog)
+  if(e)put('saveInfo',e)
+ }finally{logBusy=false}
+}
+$('logLight').onclick=()=>setConsoleMode(false)
+$('logAdvanced').onclick=()=>setConsoleMode(true)
+$('quickConsole').onclick=()=>page($('logView').hidden?$('logTab'):$('mainTab'))
+const logRow=(x,detail)=>{
  const row=document.createElement('div');row.className='entry'
- for(const [cls,text] of [['time',x.At],['badge '+x.Level,x.Level],['from',x.Source],['msg',x.Text]]){
- const part=document.createElement(cls==='time'?'time':'span');part.className=cls;part.textContent=text;row.append(part)
+ const msg=detail?[x.Text,x.Detail].filter(Boolean).join(' · '):x.Text
+ for(const [cls,text] of [['time',x.At],['badge '+x.Level,x.Level],['from',x.Source],['msg',msg]]){
+  const part=document.createElement(cls==='time'?'time':'span');part.className=cls;part.textContent=text
+  if(cls==='msg'&&!detail&&x.Level==='ERROR'&&tips[x.Source]){
+   const hint=document.createElement('small');hint.className='sub';hint.textContent=tips[x.Source];part.append(hint)
+  }
+  row.append(part)
  }
  return row
 }
 function drawList(box,list){
- if(list.length)box.replaceChildren(...list.map(logRow))
- else{const div=document.createElement('div');div.className='row sub';div.textContent='Нет событий';box.replaceChildren(div)}
+ if(list.length)box.replaceChildren(...list.map(x=>logRow(x,advanced&&box.id==='output')))
+ else{const div=document.createElement('div');div.className='row sub';div.textContent=box.id==='output'&&!advanced&&!$('search').value&&$('level').value==='all'?'Ошибок и предупреждений нет':'Нет событий по выбранным условиям';box.replaceChildren(div)}
 }
 function renderLog(force=false){
  const box=$('output'),query=$('search').value.trim().toLowerCase(),level=$('level').value
- const list=lines.filter(x=>(level==='all'||x.Level===level)&&[x.At,x.Text,x.Source].join(' ').toLowerCase().includes(query))
+ const src=$('sourceFilter')
+ const names=[...new Set(lines.map(x=>x.Source))].sort()
+ if(src.dataset.stamp!==JSON.stringify(names)){
+  const old=src.value;src.dataset.stamp=JSON.stringify(names)
+  src.replaceChildren(new Option('Все источники',''),...names.map(n=>new Option(String(n),n)))
+  if(names.includes(old))src.value=old
+ }
+ const list=lines.filter(x=>(advanced||['WARN','ERROR'].includes(x.Level))&&(!advanced||!src.value||src.value===x.Source)&&(level==='all'||x.Level===level)&&[x.At,x.Text,x.Source,advanced?x.Detail:''].join(' ').toLowerCase().includes(query))
  const follow=force||box.scrollTop+box.clientHeight>=box.scrollHeight-32
- drawList(box,list)
+ const size=150;logPage=Math.min(logPage,Math.max(0,Math.ceil(list.length/size)-1))
+ const end=list.length-logPage*size,start=Math.max(0,end-size)
+ drawList(box,list.slice(start,end))
  if(follow)box.scrollTop=box.scrollHeight
- put('count',(frozen?'Пауза · ':'')+list.length+' из '+lines.length)
+ $('older').disabled=start===0;$('newer').disabled=logPage===0
+ put('count',(frozen?'Пауза · ':'')+(list.length?(start+1)+'–'+end+' из '+list.length:'0 событий'))
+ $('errorsOnly').setAttribute('aria-pressed',String(level==='ERROR'))
 }
+$('older').onclick=()=>{logPage++;renderLog(true)}
+$('newer').onclick=()=>{logPage--;renderLog(true)}
+$('errorsOnly').onclick=()=>{$('level').value=$('level').value==='ERROR'?'all':'ERROR';logPage=0;renderLog(true)}
 async function refreshLog(){
- if(frozen)return
- const l=await window.readConsole(revision)
- if(!l||frozen)return
- revision=l.revision;lines=l.lines
- drawList($('recent'),lines.slice(-3).reverse())
- if(!$('logView').hidden)renderLog()
+ if(frozen||reading)return
+ reading=true
+ try{
+  const from=revision,l=await window.readConsole(from)
+  if(!l||frozen||from!==revision)return
+  revision=l.revision;lines=l.partial?lines.concat(l.lines).slice(-l.limit):l.lines
+  drawList($('recent'),lines.filter(x=>x.Level!=='TRACE').slice(-3).reverse())
+  if(!$('logView').hidden)renderLog()
+ }finally{reading=false}
 }
 $('freeze').onclick=()=>{frozen=!frozen;put('freeze',frozen?'Продолжить':'Пауза');renderLog(!frozen);refreshLog()}
-$('level').onchange=$('search').oninput=()=>renderLog(true)
+$('level').onchange=$('sourceFilter').onchange=$('search').oninput=()=>{logPage=0;renderLog(true)}
 $('wipe').onclick=async()=>{await window.clearConsole();lines=[];revision=-1;renderLog();drawList($('recent'),[]);put('saveInfo','Журнал очищен')}
 $('dump').onclick=async()=>put('saveInfo',await window.exportConsole())
 $('allLogs').onclick=()=>page($('logTab'))
@@ -342,12 +1520,39 @@ async function bootState(){
  $('toTray').disabled=!['windows','discord'].includes(mode)
 }
 $('boot').onchange=async()=>{const result=await window.autoSet($('boot').value);put('note',result);await bootState()}
-for(const [id,k] of [['toTray','showOnLogin'],['startPaused','startPaused'],['logTitles','logTitles']])$(id).onclick=async()=>{if(id==='logTitles'&&frozen)$('freeze').click();await flip(k)}
+for(const [id,k] of [['toTray','showOnLogin'],['logTitles','logTitles']])$(id).onclick=async()=>{if(id==='logTitles'&&frozen)$('freeze').click();await flip(k)}
 $('tray').onclick=async()=>{if(!await window.minimizePulse())put('note','Системный трей недоступен')}
 $('listen').onclick=()=>window.listen()
 async function flip(k){put('note',await window.settings(k));update()}
 $('catalog').onclick=()=>flip('catalog')
+for(const id of ['warnings','confirmedOnly','extended','replacePaused','autoUpdates'])$(id).onclick=()=>flip(id)
+function showPairResult(r){put('note',r.error||'');$('pairValue').value=r.code||'';$('pairValue').hidden=!r.code}
+$('pairShow').onclick=async()=>showPairResult(await window.showPair())
+$('pairNew').onclick=async()=>{if(confirm('Создать новый код и отключить предыдущие расширения?'))showPairResult(await window.rotatePair())}
+$('pairRevoke').onclick=async()=>{if(confirm('Отозвать доступ расширений?')){put('note',await window.revokePair());$('pairValue').value='';$('pairValue').hidden=true;update()}}
+$('removeID').onclick=async()=>{if(confirm('Отключить Discord и удалить Application ID?')){put('error',await window.removeDiscord());$('app').value='';update()}}
+let cardEdit='',cardStamp='',cardItems=[]
+function editCard(id){cardEdit=id;const c=cardItems.find(c=>c.ID===id);$('cardType').value=String(c?.Type??0);$('cardTitle').value=c?.Title||'';$('cardState').value=c?.State||'';$('cardDelete').disabled=!c}
+function syncCards(opts){
+ const items=opts.Cards||[],stamp=JSON.stringify([items,opts.ActiveCard])
+ $('cardOff').disabled=!opts.ActiveCard
+ if(stamp===cardStamp)return
+ cardStamp=stamp;cardItems=items
+ $('cardSelect').replaceChildren(new Option('Без карточки',''),...items.map(c=>new Option(c.Title,c.ID)))
+ $('cardSelect').value=opts.ActiveCard||''
+ if(!cardEdit||!items.some(c=>c.ID===cardEdit))editCard(opts.ActiveCard||'')
+}
+$('cardSelect').onchange=async()=>{const id=$('cardSelect').value;editCard(id);put('cardNote',await window.selectCard(id));update()}
+$('cardNew').onclick=()=>{editCard('');put('cardNote','');$('cardTitle').focus()}
+$('cardSave').onclick=async()=>{const error=await window.saveCard(cardEdit,Number($('cardType').value),$('cardTitle').value,$('cardState').value);put('cardNote',error||'Сохранено');if(!error){cardEdit='';cardStamp='';update()}}
+$('cardDelete').onclick=async()=>{if(cardEdit&&confirm('Удалить карточку?')){put('cardNote',await window.deleteCard(cardEdit));cardEdit='';cardStamp='';update()}}
+$('cardOff').onclick=async()=>{put('cardNote',await window.selectCard(''));update()}
+$('checkUpdate').onclick=async()=>{put('updateStatus',await window.checkUpdates());refreshUpdate()}
+$('armUpdate').onclick=async()=>{if(confirm('Установить проверенные файлы из репозитория после выхода?')){put('updateStatus',await window.armUpdate());refreshUpdate()}}
+async function refreshUpdate(){const r=await window.updateStatus();put('updateStatus',r.message);$('checkUpdate').disabled=r.running;$('armUpdate').disabled=!r.ready||r.armed}
+
 $('focusOnly').onclick=()=>flip('focus')
+$('backgroundReaction').onclick=()=>flip('backgroundReaction')
 $('art').onload=()=>$('art').hidden=false
 $('art').onerror=()=>$('art').hidden=true
 function renderSources(s){
@@ -370,7 +1575,7 @@ function renderSources(s){
  const d=document.createElement('div');d.className='grow';d.textContent=a.Player.replace(/^(Вкладка|ПК) · /,'')
  const title=document.createElement('small');title.className='sub';title.textContent=[a.Title,a.Artist].filter(Boolean).join(' · ')
  d.append(title)
- const status=document.createElement('small');status.textContent=({Sound:'Есть звук',Playing:a.Kind==='video'?'Видео':'Воспроизведение',Background:'Фоновая вкладка',Paused:'Пауза',Stopped:'Остановлено',Error:'Ошибка данных',Off:'Нет связи'})[a.State]||'Ожидание'
+ const status=document.createElement('small');status.textContent=({FilteredVideo:'Скрыто фильтром',Sound:'Есть звук',Playing:a.Kind==='video'?'Видео':'Воспроизведение',Background:'Фоновая вкладка',Paused:'Пауза',Stopped:'Остановлено',Error:'Ошибка данных',Off:'Нет связи'})[a.State]||'Ожидание'
  row.append(d,status)
  if(id!=='sounds'){const btn=document.createElement('button');btn.className='switch';btn.setAttribute('role','switch');btn.setAttribute('aria-label',a.Player);btn.setAttribute('aria-checked',String(!s.options.Muted[a.k]));btn.onclick=()=>flip(a.k);row.append(btn)}
  list.append(row)
@@ -382,27 +1587,43 @@ async function decide(v){put('note',await window.answerTrack(requestID,v,$('song
 $('yes').onclick=()=>decide(true);$('no').onclick=()=>decide(false)
 async function update(){
  const s=await window.snapshot(), t=s.track
- syncTheme(s.options.Appearance);updateMode(s)
- if(first){$('app').value=s.id;$('config').open=!s.id;first=false}
+ const videoHidden=!!(s.options.VideoFilterBeta||s.options.TitleCheckBeta||s.options.SongQuestionBeta||s.options.MelodyBeta)&&!t.title&&/^(Фильтр видео|Проверка названия|Подтверждение песни|Распознавание по мелодии) · БЕТА:/.test(String(s.reason||''))
+ const melodyPending=videoHidden&&String(s.reason||'').startsWith('Распознавание по мелодии · БЕТА: Анализирую')
+ const melody=s.melody||{}
+ const melodyStatus=s.options.MelodyBeta?(melody.status||'Ожидаю звук'):'Выключено'
+ put('quickMelodyStatus',melodyStatus);put('melodyStatus',melodyStatus)
+ put('melodyCount','Запомненных песен: '+(melody.count||0))
+ put('melodyOnlineState',melody.online?'Онлайн включено до закрытия Pulse':'Онлайн выключено · звук не отправляется')
+ $('melodyConnect').disabled=!s.options.MelodyBeta;$('melodyKey').disabled=!s.options.MelodyBeta
+ $('melodyDisconnect').disabled=!melody.online;$('clearMelody').disabled=!(melody.count>0)
+ syncVisual(s,t);put('easyArtist',videoHidden?s.reason:t.title?t.artist||t.player||'':s.winInfo&&s.options.Mode==='windows'&&!s.win?s.winInfo:'Включи музыку в выбранном источнике')
+ syncTheme(s.options.Appearance);updateMode(s);syncCards(s.options);refreshUpdate().catch(()=>{})
+ for(const [id,value] of [['warnings',s.options.NoWarnings],['confirmedOnly',s.options.ConfirmedOnly],['extended',s.options.ExtendedRecognition],['replacePaused',s.options.ReplacePaused],['autoUpdates',s.options.AutoUpdates]])$(id).setAttribute('aria-checked',String(!!value))
+ if(first){consoleMode(s.options.AdvancedLog);$('app').value=s.id;$('config').open=!s.id;first=false}
  put('pause',s.paused?'Включить показ':'Скрыть в Discord')
  $('pause').classList.toggle('blue',s.paused)
- put('label',s.paused?'ПОКАЗ СКРЫТ':s.idle?'Ⅱ  ПАУЗА  ·  ПОСЛЕДНИЙ ТРЕК':!s.id?'ЛОКАЛЬНЫЙ ПРОСМОТР':t.source?.startsWith('Заголовок')?t.source.toUpperCase():'СЕЙЧАС ИГРАЕТ')
- put('song',t.title||'Нет данных о треке')
+ put('label',s.paused?'ПОКАЗ СКРЫТ':s.localOnly?'ТОЛЬКО В PULSE':t.card?'АКТИВНОСТЬ':s.idle?'Ⅱ  ПАУЗА  ·  ПОСЛЕДНИЙ ТРЕК':!s.id?'ЛОКАЛЬНЫЙ ПРОСМОТР':t.source?.startsWith('Заголовок')?t.source.toUpperCase():'СЕЙЧАС ИГРАЕТ')
+ put('song',melodyPending?'Определяю музыку…':videoHidden?'Запись скрыта':t.title||'Нет данных о треке')
  const q=s.question||{}
  $('ask').hidden=!q.ID
  if(requestID!==q.ID){
  requestID=q.ID
- if(q.ID){put('why',q.Source+' · '+q.Reason+'. Проверь название перед публикацией.');$('songName').value=q.Title;$('singer').value=q.Artist}
+ if(q.ID){
+ const song=q.Mode==='song'
+ put('questionTitle',song?'Это песня?':'Это музыка?');put('yes',song?'Да, пропустить':'Да, показать трек');put('no',song?'Нет, скрыть':'Нет, пропустить')
+ put('questionHint',song?'Да — пропустить через фильтр и показать в Pulse и Discord.':'Проверь данные перед показом')
+ put('why',q.Source+' · '+q.Reason+'. Проверь название перед публикацией.');$('songName').value=q.Title;$('singer').value=q.Artist
+ }
  }
  const r=s.rich
- put('artist',t.title?[t.artist,r.service||t.player||t.source,s.idle?'Воспроизведение остановлено':s.reason].filter(Boolean).join('  ·  '):s.reason||'Включи трек на ПК или в браузере')
+ put('artist',t.title?[t.artist,r.service||t.player||t.source,s.idle?'Последний полученный трек':s.browserBackground?'Фоновая вкладка · '+(s.reason||'воспроизведение'):s.reason].filter(Boolean).join('  ·  '):s.reason||'Включи трек на ПК или в браузере')
  $('art').hidden=!r.cover||$('art').dataset.url!==r.cover||!$('art').naturalWidth
  if($('art').dataset.url!==r.cover){$('art').dataset.url=r.cover;if(r.cover)$('art').src=r.cover;else $('art').removeAttribute('src')}
  $('listen').hidden=!r.label;put('listen',r.label+' ↗︎')
  $('timeline').hidden=!t.title||!(t.duration>0&&t.duration<86400)
- if(!$('timeline').hidden){const pos=Math.max(0,Math.min(r.position,t.duration));$('progress').max=t.duration;$('progress').value=pos;put('elapsed',timecode(pos));put('duration',timecode(t.duration))}
- $('catalog').setAttribute('aria-checked',String(s.options.Catalog));$('focusOnly').setAttribute('aria-checked',String(s.options.ActiveOnly))
- state('win',s.win,'На связи','Нет данных')
+ renderTransport(s,t,r)
+ $('catalog').setAttribute('aria-checked',String(s.options.Catalog));$('focusOnly').setAttribute('aria-checked',String(!s.options.ActiveOnly));$('backgroundReaction').setAttribute('aria-checked',String(!!s.options.BackgroundReaction))
+ state('win',s.win,'На связи','Нет данных');put('winInfo',s.winInfo||'Треки из системных медиасеансов')
  state('meter',s.meter,'Микшер доступен','Нет данных')
  state('browser',s.browser,'На связи','Нет связи')
  state('linked',s.linked,'Подключён','Не подключён')
@@ -412,7 +1633,7 @@ async function update(){
  $('browserBtn').disabled=s.options.Mode!=='browser';$('system').disabled=s.options.Mode!=='windows'
  for(const [id,val] of [['system',s.systemOn],['browserBtn',s.browserOn]])$(id).setAttribute('aria-checked',String(val))
  state('sideStatus',s.linked&&!s.paused,'Discord на связи',s.paused?'Показ скрыт':'Нет связи с Discord')
- for(const [id,value] of [['toTray',!s.options.ShowOnLogin],['startPaused',s.options.StartPaused],['logTitles',s.options.LogTitles]])$(id).setAttribute('aria-checked',String(!!value))
+ for(const [id,value] of [['toTray',!s.options.ShowOnLogin],['startPaused',true],['logTitles',s.options.LogTitles]])$(id).setAttribute('aria-checked',String(!!value))
  renderSources(s)
  await refreshLog()
 }

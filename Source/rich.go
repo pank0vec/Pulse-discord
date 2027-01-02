@@ -31,11 +31,15 @@ func platform(t Track) service {
 var publicPath = regexp.MustCompile(`^(/[a-zA-Z0-9._~-]+)+/?$`)
 var videoID = regexp.MustCompile(`^[a-zA-Z0-9_-]{11}$`)
 var songID = regexp.MustCompile(`^[a-zA-Z0-9]{22}$`)
+var soundCloudID = regexp.MustCompile("^[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+$")
 var yandexID = regexp.MustCompile(`^[0-9]{1,14}/[0-9]{1,14}$`)
 
 func artwork(t Track) string {
 	if t.Cover != "" && coverFormat.MatchString(t.Cover) {
 		return t.Cover
+	}
+	if t.Provider == "YouTube" && videoID.MatchString(t.ExternalID) {
+		return "https://i.ytimg.com/vi/" + t.ExternalID + "/hqdefault.jpg"
 	}
 	if t.Caption || t.Source != "Браузер" {
 		return ""
@@ -66,6 +70,10 @@ func destination(t Track) (string, string) {
 			if videoID.MatchString(t.MediaID) {
 				return "Послушать", "https://" + t.Player + "/watch?v=" + t.MediaID
 			}
+		case "soundcloud.com", "www.soundcloud.com":
+			if soundCloudID.MatchString(t.MediaID) {
+				return "Послушать", "https://soundcloud.com/" + t.MediaID
+			}
 		case "open.spotify.com":
 			if songID.MatchString(t.MediaID) {
 				return "Послушать", "https://open.spotify.com/track/" + t.MediaID
@@ -75,6 +83,9 @@ func destination(t Track) (string, string) {
 				return "Послушать", "https://" + t.Player + "/album/" + strings.Replace(t.MediaID, "/", "/track/", 1)
 			}
 		}
+	}
+	if t.Provider == "YouTube" && videoID.MatchString(t.ExternalID) {
+		return "Послушать", "https://www.youtube.com/watch?v=" + t.ExternalID
 	}
 	if t.CatalogID > 0 {
 		return "Послушать", "https://www.deezer.com/track/" + strconv.FormatInt(t.CatalogID, 10)
@@ -120,6 +131,9 @@ func enrich(a map[string]any, t Track) {
 	}
 }
 func preview(t Track) map[string]any {
+	if t.Card {
+		return map[string]any{"cover": "", "service": "Карточка активности", "position": 0, "label": "", "url": ""}
+	}
 	label, link := destination(t)
 	position := positionNow(t)
 	cover := artwork(t)

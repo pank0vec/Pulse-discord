@@ -1,0 +1,187 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {pathToFileURL}=require('node:url'),{chromium}=require('playwright');
+(async()=>{
+ const root=path.resolve(__dirname,'../Source/official_scene');
+ const pack=JSON.parse(fs.readFileSync(path.join(root,'mod.json'),'utf8'));
+ const makeImage=name=>'data:image/png;base64,'+fs.readFileSync(path.join(root,name)).toString('base64');
+ const scene=Object.fromEntries(Object.entries(pack.mascot.scene).map(([k,v])=>[k,makeImage(v)]));
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ try{
+ const page=await browser.newPage({viewport:{width:1760,height:1000}});
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.addInitScript(({pack,scene})=>{
+  const opts={Mode:'browser',ActiveOnly:false,BackgroundReaction:true,MasterMode:true,VisualStyle:'dots',NoWarnings:true,Appearance:{Theme:1},Muted:{},Skips:[],Cards:[]};
+  const selection={mascot:'',theme:'',sideMascot:'',sidesEnabled:false,mascotColors:{}},settings={styles:{},centerMode:'icon'};
+  let icon=scene.center;
+  const sample={Level:'ERROR',Source:'Windows',Text:'Не удалось прочитать кадр медиасеанса',Detail:'Диагностика',At:'15:45:33.203'};
+  window.snapshot=async()=>({track:{title:'heartbeat | dante',artist:'NObra1n · YouTube',player:'www.youtube.com',source:'Браузер',duration:187,position:87,playing:true},options:opts,idle:false,browserBackground:false,backgroundSound:false,rich:{service:'YouTube',position:87,cover:'',label:'',url:'https://example.com'},transport:'',displayID:'t1',browser:true,browserOn:true,systemOn:true,win:false,meter:true,appsList:[],sources:[],question:{},linked:true,status:'OK',accepted:'',reason:'',id:'123456789012345678'});
+  window.settings=async k=>{if(k==='masterMode')opts.MasterMode=!opts.MasterMode;if(k==='motionOff')opts.MotionOff=!opts.MotionOff;return ''};
+  window.readPulseLevel=async()=>[.5,.3,1,0];window.readConsole=async()=>({revision:1,lines:Array.from({length:8},()=>sample),limit:100,partial:false});window.updateStatus=async()=>({message:'',ready:false,running:false,armed:false});window.autoState=async()=>'off';window.uiFailure=async()=>{};
+  const active=()=>({name:pack.name,idle:scene.center,size:180,reaction:'pulse',scene:{...scene,center:icon},sceneSettings:structuredClone(settings)});
+  window.readMods=async()=>({selected:{...selection},packs:[pack],warnings:[],mascot:selection.mascot?active():null,sides:selection.sidesEnabled?active():null,theme:selection.theme?pack.theme:null});
+  window.chooseMod=async(kind,id)=>{if(kind==='all'){selection.mascot=selection.theme='';selection.sidesEnabled=false}
+   else if(kind==='sides'){selection.sidesEnabled=!!id;if(id)selection.sideMascot=id}
+   else selection[kind]=id;return ''};
+  window.selectionForTest=()=>({...selection});
+  window.changeSceneStyle=async(id,slot,color,size,glow,reset)=>{if(reset)delete settings.styles[slot];else settings.styles[slot]={color,size,glow};return ''};
+  window.changeSceneCenter=async(id,mode)=>{settings.centerMode=mode;return ''};
+  window.changeSceneIcon=async(id,encoded)=>{icon=encoded?'data:image/png;base64,'+encoded:scene.center;return ''};
+  window.saveAppearance=async(i,c)=>{opts.Appearance={...opts.Appearance,Theme:i,Colors:[...(opts.Appearance.Colors||Array(5).fill(''))]};opts.Appearance.Colors[i]=c;return ''};
+  window.customTheme=async(i,c,d)=>{await window.saveAppearance(i,c);opts.Appearance.Custom=opts.Appearance.Custom||Array(5).fill(null);opts.Appearance.Custom[i]=d;return ''};
+  window.testScene=scene;
+ },{pack,scene});
+ await page.goto(pathToFileURL(path.resolve(__dirname,'../Source/dashboard.html')).href);
+ await page.waitForFunction(()=>!document.body.classList.contains('easy'));
+ await page.locator('#themeTab').click();
+ assert.equal(await page.locator('#now').isVisible(),false,'player must not occupy appearance');
+ assert.equal(await page.locator('#visualTools').isVisible(),false);
+ assert.equal(await page.locator('#palette .themeList').isVisible(),true);
+ assert.equal(await page.locator('#palette .colorControls').isVisible(),false);
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance-themes.png')});
+ await page.locator('#apTabColors').click();
+ assert.equal(await page.locator('#palette .themeList').isVisible(),false);
+ assert.equal(await page.locator('#palette .colorControls').isVisible(),true);
+ await page.locator('#palette .hex').fill('#A88CFF');
+ assert.equal(await page.evaluate(()=>document.documentElement.style.getPropertyValue('--accent')),'#A88CFF');
+ await page.locator('#palette .apply').click();
+ await page.waitForFunction(()=>document.querySelector('#palette .feedback').textContent.includes('Сохранено'));
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance-colors.png')});
+ // Side function must be independently selectable, not a theme command.
+ await page.locator('#apTabCharacters').click();
+ await page.locator('#apSidesToggle').click();
+ await page.waitForFunction(()=>document.body.classList.contains('scene-active')&&document.getElementById('apSidesToggle').getAttribute('aria-checked')==='true');
+ assert.equal(await page.evaluate(()=>window.selectionForTest().theme),'');
+ assert.equal(await page.evaluate(()=>window.selectionForTest().mascot),'');
+ assert.equal(await page.locator('#apCenter').isVisible(),false);
+ assert.equal(await page.locator('#apDemoWave').isVisible(),true);
+ assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.ap-tabs')).flexDirection),'column');
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'independent-sides.png')});
+ await page.locator('#apTabThemes').click();
+ await page.locator('#apModTheme').selectOption(pack.id);
+ await page.waitForFunction(()=>document.getElementById('modsTheme').textContent.includes('!important'));
+ assert.equal(await page.evaluate(()=>window.selectionForTest().sidesEnabled),true);
+ await page.locator('#apModTheme').selectOption('');
+ await page.waitForFunction(()=>document.getElementById('modsTheme').textContent==='');
+ assert.equal(await page.evaluate(()=>window.selectionForTest().sidesEnabled),true);
+ await page.locator('#apTabIcons').click();
+ await page.locator('#apIconPackChoice').selectOption(pack.id);
+ await page.waitForFunction(()=>document.getElementById('apCenter').naturalWidth>0);
+ assert.equal(await page.evaluate(()=>window.selectionForTest().theme),'');
+ await page.locator('#apTabCharacters').click();
+ await page.locator('#apSidesToggle').click();
+ await page.waitForFunction(()=>!document.body.classList.contains('scene-active'));
+ assert.equal(await page.locator('#apCenter').isVisible(),true,'side toggle must leave center icon');
+ assert.equal(await page.locator('#apLeftBox').isVisible(),false);
+ await page.locator('#apSidesToggle').click();
+ await page.waitForFunction(()=>document.body.classList.contains('scene-active'));
+ await page.waitForFunction(()=>document.getElementById('apLeft').naturalWidth>0&&document.getElementById('apRight').naturalWidth>0);
+ assert.equal(await page.locator('#apLeft').getAttribute('src'),scene.overviewLeft);
+ assert.equal(await page.locator('#apRight').getAttribute('src'),scene.overviewRight);
+ assert.equal(await page.locator('#apCenter').getAttribute('src'),scene.center);
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance-official.png')});
+ await page.locator('#mainTab').click();
+ await page.waitForFunction(()=>document.getElementById('sceneLeft').querySelector('img').naturalWidth>0&&document.getElementById('sceneRight').querySelector('img').naturalWidth>0);
+ assert.equal(await page.locator('#sceneLeft').isVisible(),true);assert.equal(await page.locator('#sceneRight').isVisible(),true);
+ assert.equal(await page.locator('#sceneCenter').isVisible(),true);assert.equal(await page.locator('#mascotSlot').isVisible(),false);
+ assert.equal(await page.locator('#sceneLeft img').getAttribute('src'),scene.overviewLeft);
+ assert.equal(await page.locator('#sceneRight img').getAttribute('src'),scene.overviewRight);
+ const geometry=await page.evaluate(()=>{const a=document.querySelector('#sceneLeft').getBoundingClientRect(),b=document.querySelector('main').getBoundingClientRect(),c=document.querySelector('#sceneRight').getBoundingClientRect();return {left:a.right,mainLeft:b.left,mainRight:b.right,right:c.left}});
+ assert(geometry.left<=geometry.mainLeft+1&&geometry.mainRight<=geometry.right+1,'scene overlaps main');
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'overview.png')});
+ await page.locator('#logTab').click();await page.waitForFunction(()=>document.querySelectorAll('#output .entry').length===8);assert.equal(await page.locator('#sceneLeft img').getAttribute('src'),scene.consoleLeft);assert.equal(await page.locator('#sceneRight img').getAttribute('src'),scene.consoleRight);
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'console.png')});
+ for(const [tab,key] of [['mainTab','overview'],['musicTab','sources'],['prefsTab','settings'],['themeTab','appearance'],['logTab','console']]){
+  await page.locator('#'+tab).click();
+  assert.equal(await page.locator('#sceneLeft img').getAttribute('src'),scene[key+'Left']);
+  assert.equal(await page.locator('#sceneRight img').getAttribute('src'),scene[key+'Right']);
+  assert(await page.locator('#sceneLeft').isVisible()&&await page.locator('#sceneRight').isVisible(),key+' sides not visible');
+  const g=await page.evaluate(()=>{const a=document.querySelector('#sceneLeft').getBoundingClientRect(),b=document.querySelector('main').getBoundingClientRect(),c=document.querySelector('#sceneRight').getBoundingClientRect();return [a.right,b.left,b.right,c.left,document.documentElement.scrollWidth,innerWidth]});
+  assert(g[0]<=g[1]+1&&g[2]<=g[3]+1&&g[4]<=g[5]+1,key+' overlap or overflow');
+  if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'mascot-'+key+'.png')});
+ }
+ await page.locator('#themeTab').click();await page.locator('#apTabCharacters').click();
+ await page.locator('#sceneSlotChoice').selectOption('sourcesLeft');
+ assert.equal(await page.locator('#apLeft').getAttribute('src'),scene.sourcesLeft);
+ assert.equal(await page.locator('#apRight').getAttribute('src'),scene.sourcesRight);
+ assert(await page.locator('#apScreenDemo').isVisible());
+ await page.locator('#sceneOriginal').uncheck();await page.locator('#sceneColor').fill('#66ccdd');await page.locator('#sceneSize').fill('75');
+ await page.locator('#sceneSave').click();await page.waitForFunction(()=>document.getElementById('sceneMessage').textContent.includes('сохранены'));
+ await page.locator('#musicTab').click();
+ assert.equal(await page.locator('#sceneLeft img').evaluate(e=>e.style.getPropertyValue('--scene-color')),'#66ccdd');
+ assert.equal(await page.locator('#sceneLeft img').evaluate(e=>e.style.getPropertyValue('--scene-size')),'75%');
+ assert.equal(await page.locator('#sceneRight img').evaluate(e=>e.style.getPropertyValue('--scene-size')),'100%');
+ await page.setViewportSize({width:1440,height:810});await page.locator('#prefsTab').click();
+ assert.equal(await page.locator('#sceneLeft').isVisible(),false,'settings must not lose working width');
+ await page.locator('#themeTab').click();assert.equal(await page.locator('#sceneLeft').isVisible(),false,'appearance must not lose working width');
+ await page.locator('#musicTab').click();assert.equal(await page.locator('#sceneLeft').isVisible(),true);
+ await page.setViewportSize({width:1760,height:1000});
+ await page.locator('#themeTab').click();assert.equal(await page.locator('#sceneLeft img').getAttribute('src'),scene.appearanceLeft);assert.equal(await page.locator('#sceneLeft').isVisible(),true);
+ await page.locator('#apTabCharacters').click();
+ await page.locator('#sceneSlotChoice').selectOption('overviewLeft');
+ await page.locator('#sceneOriginal').uncheck();
+ await page.locator('#sceneColor').fill('#44ddaa');
+ await page.locator('#sceneSize').fill('80');await page.locator('#sceneGlow').fill('12');
+ assert.equal(await page.locator('#apLeft').evaluate(e=>e.style.getPropertyValue('--scene-color')),'#44ddaa','draft color preview');
+ assert.equal(await page.locator('#apLeft').evaluate(e=>e.style.getPropertyValue('--scene-size')),'80%');
+ assert.equal(await page.locator('#apRight').evaluate(e=>e.style.getPropertyValue('--scene-size')),'100%');
+ assert.equal(await page.locator('#sceneLeft img').evaluate(e=>e.style.getPropertyValue('--scene-size')),'100%','draft must not change actual side art');
+ await page.locator('#sceneSave').click();
+ await page.waitForFunction(()=>document.getElementById('sceneMessage').textContent.includes('сохранены'));
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance.png')});
+ await page.locator('#apTabConsole').click();
+ assert.equal(await page.locator('#sceneSlotChoice').inputValue(),'consoleLeft');
+ assert.equal(await page.locator('#apLeft').getAttribute('src'),scene.consoleLeft);
+ assert.equal(await page.locator('#apRight').getAttribute('src'),scene.consoleRight);
+ assert.equal(await page.locator('#apConsoleDemo').isVisible(),true);
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance-console.png')});
+ await page.locator('#apTabIcons').click();
+ assert.equal(await page.locator('#sceneSlotChoice').inputValue(),'center');
+ assert.equal(await page.locator('#sceneUpload').isVisible(),true);
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance-icons.png')});
+ await page.locator('#apTabCharacters').click();
+ await page.locator('#mainTab').click();
+ assert.equal(await page.locator('#sceneLeft img').evaluate(e=>e.style.getPropertyValue('--scene-color')),'#44ddaa');
+ assert.equal(await page.locator('#sceneLeft img').evaluate(e=>e.style.getPropertyValue('--scene-size')),'80%');
+ assert.equal(await page.locator('#sceneRight img').evaluate(e=>e.style.getPropertyValue('--scene-size')),'100%');
+ await page.locator('#sceneModeQuick').click();
+ await page.waitForFunction(()=>!document.getElementById('waveWrap').classList.contains('scene-icon-mode'));
+ assert.equal(await page.locator('#sceneCenter').isVisible(),false);
+ await page.locator('#sceneModeQuick').click();
+ await page.waitForFunction(()=>document.getElementById('waveWrap').classList.contains('scene-icon-mode'));
+ await page.locator('#themeTab').click();
+ await page.locator('#apTabIcons').click();
+ await page.locator('#sceneFile').setInputFiles({name:'custom.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="10" fill="#ffffff"/></svg>')});
+ await page.waitForFunction(()=>document.getElementById('sceneMessage').textContent==='Значок сохранён');
+ await page.locator('#mainTab').click();assert.notEqual(await page.locator('#sceneCenter').getAttribute('src'),scene.center);
+ await page.locator('#themeTab').click();await page.locator('#apTabIcons').click();await page.locator('#sceneIconReset').click();await page.waitForFunction(()=>document.getElementById('sceneMessage').textContent.includes('восстановлен'));
+ await page.locator('#mainTab').click();assert.equal(await page.locator('#sceneCenter').getAttribute('src'),scene.center);
+ for(const width of [1760,1591,1440,1366,1280,1070,900,760,390]){
+  await page.setViewportSize({width,height:810});
+  assert.equal(await page.locator('#sceneLeft').isVisible(),width>=1360,'visibility '+width);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'overflow '+width);
+  if(width===900&&process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'minimum.png')});
+ }
+ await page.setViewportSize({width:900,height:620});
+ for(const tab of ['mainTab','logTab','prefsTab','themeTab']){
+  await page.locator('#'+tab).click();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'minimum window overflow '+tab);
+ }
+ for(const width of [1760,1280,1070,901,900,760,390]){
+  await page.setViewportSize({width,height:620});await page.locator('#themeTab').click();
+  for(const tab of ['Themes','Characters','Icons','Colors','Console']){
+   await page.locator('#apTab'+tab).click();
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'appearance overflow '+width+' '+tab);
+   assert.equal(await page.locator('#apPanel').isVisible(),true);
+  }
+ }
+ await page.setViewportSize({width:900,height:620});await page.locator('#apTabCharacters').click();
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'appearance-minimum.png')});
+ await page.locator('#mainTab').click();
+ if(process.env.SCENE_PREVIEW_DIR)await page.screenshot({path:path.join(process.env.SCENE_PREVIEW_DIR,'minimum.png')});
+ await page.setViewportSize({width:1760,height:1000});await page.locator('#modsOpen').click();await page.locator('#modsOff').click();
+ await page.waitForFunction(()=>!document.body.classList.contains('scene-active'));
+ assert.equal(await page.locator('#sceneLeft').isVisible(),false);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: independent sides, theme and icon, vertical appearance menu, actual 11 assets, layout bounds, overview/console, separate color and size, SVG rasterization, icon/visualizer, compact width and disable');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exit(1)});

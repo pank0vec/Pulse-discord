@@ -97,6 +97,7 @@ var callback = syscall.NewCallback(trayProc)
 
 func showPulse(h uintptr) {
 	user.NewProc("ShowWindow").Call(h, 9)
+	fitPulseWindow(h)
 	user.NewProc("SetForegroundWindow").Call(h)
 }
 func installTray(h uintptr) bool {

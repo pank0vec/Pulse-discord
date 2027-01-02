@@ -9,8 +9,9 @@ import (
 type choice struct {
 	Yes           bool
 	Title, Artist string
+	SongApproval  bool
 }
-type question struct{ ID, Title, Artist, Source, Reason string }
+type question struct{ ID, Title, Artist, Source, Reason, Mode string }
 
 var decisions = map[string]choice{}
 var ask question
@@ -31,19 +32,31 @@ func manually(t Track, c choice) (Track, string) {
 	return t, "Подтверждено вручную"
 }
 func uncertain(t Track, info string) (Track, string) {
+	if options.NoWarnings {
+		if options.ConfirmedOnly {
+			return Track{}, "Неподтверждённая запись скрыта"
+		}
+		if t.Title != "" && t.Kind != "window" && !t.Caption && !strings.HasPrefix(t.Source, "Заголовок") {
+			return t, "Без подтверждения · " + info
+		}
+		return Track{}, "Нет медиаданных. Для ручного подтверждения выключи «Музыка без вопросов»"
+	}
+	queueQuestion(t, info, "")
+	return Track{}, "Жду подтверждения"
+}
+func queueQuestion(t Track, info, mode string) {
 	if !paused && askKey == "" {
 		k := playback(t)
 		askKey = k
 		questionTrack = t
-		if previousKey != k || ask.ID == "" {
+		if previousKey != k || ask.ID == "" || ask.Mode != mode {
 			sequence++
-			ask = question{fmt.Sprint(sequence), t.Title, t.Artist, identity(t), info}
+			ask = question{ID: fmt.Sprint(sequence), Title: t.Title, Artist: t.Artist, Source: identity(t), Reason: info, Mode: mode}
 			if previousKey != k {
 				alertQuestion()
 			}
 		}
 	}
-	return Track{}, "Жду подтверждения"
 }
 func answer(id string, yes bool, title, artist string) string {
 	mu.Lock()
@@ -60,7 +73,7 @@ func answerLocked(id string, yes bool, title, artist string) string {
 	if yes && strings.TrimSpace(title) == "" {
 		return "Введи название трека"
 	}
-	if options.Beta && yes && questionTrack.Title != "" && questionTrack.Kind != "window" && title == questionTrack.Title && artist == questionTrack.Artist {
+	if ask.Mode != "song" && options.Beta && yes && questionTrack.Title != "" && questionTrack.Kind != "window" && title == questionTrack.Title && artist == questionTrack.Artist {
 		v := questionTrack
 		v.Sessions = nil
 		v.LocalArt = ""
@@ -69,7 +82,15 @@ func answerLocked(id string, yes bool, title, artist string) string {
 			approved = approved[1:]
 		}
 	}
-	decisions[askKey] = choice{yes, title, artist}
+	decisions[askKey] = choice{Yes: yes, Title: title, Artist: artist, SongApproval: yes && ask.Mode == "song"}
+	if yes && options.MelodyBeta {
+		if e, ok := melodyEvidence(questionTrack); ok {
+			rememberMelodyLocked(title, artist, e.Analysis)
+		}
+	}
+	if ask.Mode == "song" && !yes {
+		forgetHeld()
+	}
 	ask = question{}
 	askKey = ""
 	previousKey = ""
@@ -86,6 +107,11 @@ func expireChoices() {
 			if s.State == "Playing" {
 				live[playback(Track{Source: "Windows", Title: clean(s.Title), Artist: clean(s.Artist), Player: s.Player})] = true
 			}
+		}
+	}
+	if options.Mode == "windows" && systemOn && time.Since(pc.seen) < 10*time.Second {
+		if t := windowsCard(); t.Title != "" {
+			live[playback(t)] = true
 		}
 	}
 	if t := mixerTrack(); t.Player != "" {

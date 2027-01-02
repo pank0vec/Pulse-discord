@@ -35,7 +35,7 @@ func alias(t Track) string {
 func ignoreMatch(t Track) bool {
 	k := alias(t)
 	for _, x := range options.Skips {
-		if time.Now().Unix() < x.Until {
+		if x.Until == -1 || time.Now().Unix() < x.Until {
 			for _, v := range x.Keys {
 				if k == v {
 					return true
@@ -49,7 +49,7 @@ func prune() {
 	now := time.Now().Unix()
 	kept := options.Skips[:0]
 	for _, s := range options.Skips {
-		if s.Until > now {
+		if s.Until == -1 || s.Until > now {
 			kept = append(kept, s)
 		}
 	}
@@ -75,7 +75,7 @@ func ignoreTrack(id string, minutes int) string {
 	return ignoreLocked(id, minutes)
 }
 func ignoreLocked(id string, minutes int) string {
-	if minutes < 1 || minutes > 525600 {
+	if minutes != -1 && (minutes < 1 || minutes > 525600) {
 		return "Укажи от 1 до 525600 минут"
 	}
 	detected()
@@ -93,14 +93,22 @@ func ignoreLocked(id string, minutes int) string {
 	if label == "" {
 		label = "Без названия · " + t.Player
 	}
-	x := Skip{fmt.Sprint(time.Now().UnixNano()), label, []string{alias(raw), alias(t)}, time.Now().Add(time.Duration(minutes) * time.Minute).Unix()}
+	until := int64(-1)
+	if minutes != -1 {
+		until = time.Now().Add(time.Duration(minutes) * time.Minute).Unix()
+	}
+	x := Skip{fmt.Sprint(time.Now().UnixNano()), label, []string{alias(raw), alias(t)}, until}
 	options.Skips = append(options.Skips, x)
 	if ignoreMatch(held) || ignoreMatch(rawDisplay) {
 		forgetHeld()
 	}
 	delete(decisions, playback(raw))
 	detected()
-	logEvent("INFO", "Фильтр", fmt.Sprintf("Трек пропущен на %d мин.", minutes))
+	if minutes == -1 {
+		logEvent("INFO", "Фильтр", "Трек пропущен до отмены")
+	} else {
+		logEvent("INFO", "Фильтр", fmt.Sprintf("Трек пропущен на %d мин.", minutes))
+	}
 	return savePrefs()
 }
 func forgetHeld() { held = Track{}; rawDisplay = Track{}; displayID = "" }
@@ -129,8 +137,13 @@ func displayTrack(t Track) (Track, bool) {
 	if t.Title != "" {
 		return t, false
 	}
-	if held.Title != "" && !ignoreMatch(held) {
+	if held.Title != "" && !ignoreMatch(held) && !options.ReplacePaused && !hasLiveCandidate() {
 		return held, true
+	}
+	if len(candidates()) == 0 {
+		if card := idleCard(); card.Title != "" {
+			return card, false
+		}
 	}
 	return Track{}, false
 }
@@ -153,6 +166,10 @@ func pickSource(mode, player string) string {
 	}
 	if mode != options.Mode || player != options.Target {
 		forgetHeld()
+		if mode != "browser" {
+			tabs = map[string]Track{}
+			browserBackground = map[string]time.Time{}
+		}
 		askKey = ""
 		previousKey = ""
 		ask = question{}
@@ -213,6 +230,11 @@ func appSources() []string {
 	return out
 }
 func mixerTrack() Track {
+	if options.Mode == "windows" && systemOn && time.Since(soundSeen) < 3*time.Second {
+		if v := legacyCard(); v.Title != "" {
+			return v
+		}
+	}
 	if options.Mode == "windows" && systemOn && time.Since(soundSeen) < 4*time.Second && len(sounds) == 1 && len(pc.Sessions) == 0 && (held.Title == "" || rawDisplay.Source == "Микшер") {
 		return Track{Source: "Микшер", Player: sounds[0].Player, Kind: "window", seen: soundSeen}
 	}
@@ -246,6 +268,20 @@ func candidates() []Track {
 		})
 	}
 	if (systemOn && options.Mode != "browser" || options.Mode == "app") && time.Since(pc.seen) < 10*time.Second {
+		if options.Mode == "windows" {
+			if card := windowsCard(); card.Title != "" {
+				cards := []Track{card}
+				if videoGuardActive() {
+					for _, s := range pc.Sessions {
+						if s.State == "Playing" && s.Title != "" && (s.Player != card.Player || s.Title != card.Title || s.Artist != card.Artist) {
+							cards = append(cards, Track{Source: "Windows", Player: s.Player, Title: s.Title, Artist: s.Artist, Kind: s.Kind, Position: s.Position, Duration: s.Duration, LocalArt: s.Thumbnail, Playing: true, seen: pc.seen})
+						}
+					}
+				}
+				return cards
+			}
+			return windowsFallback()
+		}
 		add := func(t Track) {
 			if options.Mode == "app" && !sameApp(t.Player, options.Target) {
 				return
@@ -257,6 +293,24 @@ func candidates() []Track {
 		}
 		if pc.Title != "" {
 			add(pc)
+		}
+		// If Brave/Chromium briefly returns Unknown, trust only the current OS card
+		// backed by a matching process with real audio output. Never promote Paused/Stopped.
+		if len(list) == 0 && time.Since(soundSeen) < 3*time.Second {
+			for _, s := range pc.Sessions {
+				if !s.Current || s.Title == "" || (s.State != "Unknown" && s.State != "Changing" && s.State != "Opened") {
+					continue
+				}
+				for _, audio := range sounds {
+					if sameApp(s.Player, audio.Player) {
+						add(Track{Title: s.Title, Artist: s.Artist, Player: s.Player, Source: "Windows", Kind: s.Kind, Position: s.Position, Duration: s.Duration, seen: pc.seen, LocalArt: s.Thumbnail, Playing: true})
+						break
+					}
+				}
+				if len(list) > 0 {
+					break
+				}
+			}
 		}
 		for _, s := range pc.Sessions {
 			if s.State == "Playing" && (pc.Title == "" || s.Player != pc.Player || s.Title != pc.Title) {
@@ -332,6 +386,15 @@ func similar(t Track, r result) bool {
 	return a == "" && name == title && len([]rune(name)) >= 10 && math.Abs(r.Duration-t.Duration) <= 2
 }
 
+func hasLiveCandidate() bool {
+	for _, candidate := range candidates() {
+		if candidate.Source == "Браузер" && options.ActiveOnly && !candidate.Active {
+			continue
+		}
+		return true
+	}
+	return false
+}
 func presence() Track {
 	if paused {
 		return Track{}
@@ -341,18 +404,23 @@ func presence() Track {
 		return t
 	}
 	if held.Title == "" || ignoreMatch(held) || ignoreMatch(rawDisplay) || options.Muted[identity(rawDisplay)] {
+		if len(candidates()) == 0 {
+			return idleCard()
+		}
 		return Track{}
 	}
 	if rawDisplay.Source == "Браузер" && !browserOn || rawDisplay.Source != "Браузер" && !systemOn && options.Mode != "app" {
 		return Track{}
 	}
-	for _, candidate := range candidates() {
-		if candidate.Source == "Браузер" && options.ActiveOnly && !candidate.Active {
-			continue
+	if hasLiveCandidate() {
+		// A live but unconfirmed/filtered record is not a pause. Never publish a stale held track.
+		return Track{}
+	}
+	if options.ReplacePaused {
+		if len(candidates()) == 0 {
+			return idleCard()
 		}
-		if playback(candidate) != playback(rawDisplay) {
-			return Track{}
-		}
+		return Track{}
 	}
 	t = held
 	t.Idle = true

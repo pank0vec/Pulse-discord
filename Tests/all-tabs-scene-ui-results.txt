@@ -1,0 +1,1 @@
+PASS: independent sides, theme and icon, vertical appearance menu, actual 11 assets, layout bounds, overview/console, separate color and size, SVG rasterization, icon/visualizer, compact width and disable

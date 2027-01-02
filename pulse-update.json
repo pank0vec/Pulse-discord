@@ -1,0 +1,20 @@
+{
+  "version": "5.15.1",
+  "files": {
+    "Pulse.exe": "cf38d84b619c4c8650fce269d297ce6f83788db9a57c3362f594bc12542eea8b",
+    "Extension/icon128.png": "ae79b65d72d910ad738529afa095e5685b8ad9dd8b31bee98de4e72132f7c61a",
+    "Extension/icon16.png": "ef911aa8bcda07cd565f670db8c9b8c698541a022cad9a4a7a1ca02853f0b639",
+    "Extension/icon24.png": "1c0af8171c48bef2b5f4f7ec3d3bcbf1d62366c67ccb63894aabe689cc83d658",
+    "Extension/icon32.png": "6cf86db8936b1e6fe74a9e5358bc3496d4f19fc7d4048734b687138d15f644f3",
+    "Extension/icon48.png": "72665724f038bd7149a2a5e4b2b4a6f71bc4dbe460059313fd076b008c8d2491",
+    "Extension/icon64.png": "c830c498c5d85c21f77edb723c70734017773b56f0a508c9884879d09d704c4e",
+    "Extension/manifest.json": "1ddb3ecf4400039d3c5d678973a5da70a3580648886bbb0da52ef10dfbb4fa2b",
+    "Extension/panel.html": "e5a6bceaaea9f792d8b46f5c39ce1b8007d6c3f4b4c6da209f49ba057ba3f615",
+    "Extension/panel.js": "81a54c953973100e4796743530d6343f75a05892934444807f2f6a18aea09c5f",
+    "Extension/player.js": "ea3d6841ea8937126d36861e46258c650202f17b69cc17ab3cd19718ac31692b",
+    "Extension/relay.js": "cbd784542f376b4f7354946a41154650e14aa61f446afea45a59f76fca44584d",
+    "Extension/theme.css": "398c728be65152b1f3348a0f98ab67a54b08260ce14a1e02b24d749c7c17fb63",
+    "Extension/theme.js": "93b6655b88e98a59c69c1e1707e006569be93404d4553ec1dd23f0df9d337a2f",
+    "Extension/worker.js": "9862a526ee8dc948ee95f96becb8e42c6f4cf54007bac683b42bd7aa907c703d"
+  }
+}
